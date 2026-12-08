@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쉽게 따라 하는 ChatGPT 홈페이지 만들기 | 프로그램 수업 · Beflower</title>
+<meta name="description" content="CLI 없이 ChatGPT에 GitHub를 연결해 홈페이지를 만들고 GitHub Pages로 공개하는 중학교 1학년용 쉬운 프로그램 수업 자료">
+<link rel="stylesheet" href="../../assets/css/beflower.css">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('bf-theme');
+    var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = saved || (sysDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-bf-theme', theme);
+    if (theme === 'dark') document.documentElement.classList.add('bf-theme-dark');
+    else document.documentElement.classList.add('bf-theme-light');
+  } catch(e) {}
+})();
+</script>
+<style>
+body{font-family:var(--bf-font-sans);background:var(--bf-bg);color:var(--bf-ink);line-height:1.7;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:88px 18px 56px}
+h1{font-size:clamp(26px,4.4vw,40px);color:var(--bf-main);margin:10px 0 8px;letter-spacing:-.4px}
+h2{font-size:clamp(20px,3vw,27px);color:var(--bf-main);margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--bf-line)}
+p,li{font-size:clamp(15px,1.9vw,18px)}
+ol li{margin:8px 0}
+.kicker{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--bf-surface-soft);border:1px solid var(--bf-line);color:var(--bf-main);font-weight:700;font-size:14px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--bf-surface);border:1px solid var(--bf-line);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:var(--bf-shadow-sm,none)}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--bf-main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0 0 4px;font-size:clamp(17px,2.2vw,20px)}
+.step p{margin:4px 0}
+.prompt{white-space:pre-wrap;background:var(--bf-surface-soft);border-left:6px solid var(--bf-main);border-radius:12px;padding:14px 16px;font-size:15px;margin:10px 0}
+.warn{border-left:6px solid var(--bf-amber);background:var(--bf-amber-soft);border-radius:12px;padding:6px 16px;margin:14px 0}
+.ok{border-left:6px solid var(--bf-main);background:var(--bf-main-soft);border-radius:12px;padding:6px 16px;margin:14px 0}
+.check label{display:block;margin:8px 0;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;border:1px solid var(--bf-line-strong);color:var(--bf-main);text-decoration:none;font-weight:700;background:var(--bf-surface)}
+a{color:var(--bf-main)}
+@media print{.bf-topbar{display:none}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<nav class="bf-topbar bf-topbar-fixed bf-topbar-dark" aria-label="전역 상단 네비게이션">
+  <div class="bf-topbar-inner">
+    <a class="bf-brand" href="../../index.html">
+      <span class="bf-brand-logo" aria-hidden="true">🌸</span>
+      <span class="bf-brand-text">
+        <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
+        <span class="bf-brand-sub">프로그램 수업 · 쉬운 ChatGPT 홈페이지 만들기</span>
+      </span>
+    </a>
+    <div class="bf-nav">
+      <a href="../../index.html">🏠 홈</a>
+      <a href="../../index.html#sims">🧪 시뮬레이션</a>
+      <a class="active" href="../../index.html#coding">💻 프로그램 수업</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <span class="kicker">중학교 1학년 · 프로그램 수업 (1차시 50분)</span>
+  <h1>쉽게 따라 하는 ChatGPT 홈페이지 만들기</h1>
+  <p>이 수업에서는 <strong>코딩 프로그램을 설치하지 않고</strong>, ChatGPT와 대화하며 내 홈페이지를 만들고 인터넷에 공개해요. 명령어를 입력할 일은 없어요.</p>
+
+  <div class="ok">목표: ① GitHub 계정 만들기 → ② ChatGPT에 GitHub 연결하기 → ③ 대화로 홈페이지 만들기 → ④ 저장소에 올리고 홈페이지 켜기</div>
+
+  <h2>1단계. GitHub 계정 만들기</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>github.com에 접속해 가입하기</h3>
+    <p>이미 계정이 있으면 로그인만 하면 돼요. 아이디는 나중에 홈페이지 주소가 되므로 <strong>영어 소문자와 숫자</strong>로 짧게 정하세요. 예: yunsoo2026</p>
+  </div></div>
+  <div class="warn">개인정보 주의: 이름, 학교, 전화번호, 사진 등은 홈페이지에 넣지 않아요. 이 저장소는 모두에게 공개돼요.</div>
+
+  <h2>2단계. ChatGPT에 GitHub 연결하기</h2>
+  <div class="step"><div class="num">2</div><div>
+    <h3>ChatGPT 설정에서 GitHub 앱 연결하기</h3>
+    <p>ChatGPT 화면의 앱(커넥터) 메뉴에서 GitHub를 찾아 연결하고, 내 GitHub 계정에 허용을 눌러요. 메뉴 이름은 화면마다 조금 다를 수 있어요. 잘 안 보이면 선생님께 물어보세요.</p>
+  </div></div>
+
+  <h2>3단계. 대화로 홈페이지 만들기</h2>
+  <div class="step"><div class="num">3</div><div>
+    <h3>ChatGPT에게 이렇게 부탁해요</h3>
+    <div class="prompt">나는 중학교 1학년이야. 내 GitHub 저장소에 한 페이지짜리 홈페이지(index.html)를 만들어 줘.
+주제는 내가 좋아하는 것 한 가지야. 제목, 소개 문장 세 줄, 색깔이 있는 버튼 하나를 넣어 줘.
+코드는 한 파일에 모두 담고, 어려운 용어는 쉽게 설명해 줘.</div>
+    <p>결과가 마음에 안 들면 "버튼 색을 파란색으로 바꿔 줘"처럼 짧게 고쳐 달라고 말해요. 고칠 때마다 무엇을 바꿨는지 기록해 두세요.</p>
+  </div></div>
+
+  <h2>4단계. 저장소에 올리고 홈페이지 켜기</h2>
+  <div class="step"><div class="num">4</div><div>
+    <h3>ChatGPT가 만든 파일을 내 저장소에 저장하기</h3>
+    <p>ChatGPT에게 "이 내용을 내 저장소의 index.html 파일로 저장해 줘"라고 부탁해요. 저장이 끝나면 GitHub 저장소 화면에서 파일이 생겼는지 확인해요.</p>
+  </div></div>
+  <div class="step"><div class="num">5</div><div>
+    <h3>GitHub Pages 켜기</h3>
+    <p>저장소 화면에서 Settings → Pages로 들어가요. Branch를 main, 폴더는 / (root)로 고르고 Save를 눌러요. 잠시 뒤 나타나는 주소가 내 홈페이지예요.</p>
+  </div></div>
+
+  <h2>확인 체크리스트</h2>
+  <div class="check">
+    <label>☐ GitHub 계정을 만들었다</label>
+    <label>☐ ChatGPT에 GitHub를 연결했다</label>
+    <label>☐ 홈페이지 내용을 한 번 이상 고쳤다</label>
+    <label>☐ 저장소에 index.html이 생겼다</label>
+    <label>☐ Pages 주소를 열어 내 홈페이지를 봤다</label>
+    <label>☐ 개인정보를 넣지 않았다</label>
+  </div>
+
+  <h2>막혔을 때</h2>
+  <ul>
+    <li>ChatGPT에서 GitHub 메뉴가 안 보이면: 로그인 상태와 계정 종류를 확인하고 선생님께 알려 주세요.</li>
+    <li>홈페이지 주소가 안 열리면: 몇 분 기다린 뒤 다시 열어 보세요. 그래도 안 되면 Pages 설정이 main·root인지 확인하세요.</li>
+    <li>Pages 메뉴가 없으면: 저장소가 비공개인지, 파일이 저장됐는지 확인하세요.</li>
+  </ul>
+
+  <div class="actions">
+    <a class="btn" href="../../index.html#coding">← 프로그램 수업 목록으로</a>
+    <a class="btn" href="../chatgpt-github-vibe/index.html">어려운 버전(발표 자료) 보기</a>
+  </div>
+</main>
+</body>
+</html>

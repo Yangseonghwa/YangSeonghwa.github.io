@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>처음부터 따라 하는 나만의 홈페이지 만들기 | 프로그램 수업 · Beflower</title>
+<meta name="description" content="짧은 주소의 GitHub 저장소 만들기부터 ChatGPT 연결, 저장소 권한 부여까지 순서대로 따라 하는 중학교 1학년 프로그램 수업 자료. 2단계 인증과 연결 인증의 차이도 구별한다.">
+<link rel="stylesheet" href="../../assets/css/beflower.css">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('bf-theme');
+    var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = saved || (sysDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-bf-theme', theme);
+    if (theme === 'dark') document.documentElement.classList.add('bf-theme-dark');
+    else document.documentElement.classList.add('bf-theme-light');
+  } catch(e) {}
+})();
+</script>
+<style>
+body{font-family:var(--bf-font-sans);background:var(--bf-bg);color:var(--bf-ink);line-height:1.7;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:88px 18px 56px}
+h1{font-size:clamp(26px,4.4vw,40px);color:var(--bf-main);margin:10px 0 8px;letter-spacing:-.4px}
+h2{font-size:clamp(20px,3vw,27px);color:var(--bf-main);margin:32px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--bf-line)}
+h3{font-size:clamp(17px,2.2vw,20px);margin:0 0 4px}
+p,li{font-size:clamp(15px,1.9vw,18px)}
+.kicker{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--bf-surface-soft);border:1px solid var(--bf-line);color:var(--bf-main);font-weight:700;font-size:14px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--bf-surface);border:1px solid var(--bf-line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--bf-main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step p{margin:4px 0}
+.addr{font-weight:800;color:var(--bf-main);background:var(--bf-surface-soft);border-radius:8px;padding:2px 8px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.box{border:1px solid var(--bf-line);border-radius:16px;padding:16px 18px;background:var(--bf-surface-soft)}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0 0;padding-left:1.2em}
+.prompt{white-space:pre-wrap;background:var(--bf-surface-soft);border-left:6px solid var(--bf-main);border-radius:12px;padding:14px 16px;font-size:15px;margin:10px 0}
+.warn{border-left:6px solid var(--bf-amber);background:var(--bf-amber-soft);border-radius:12px;padding:6px 16px;margin:14px 0}
+.ok{border-left:6px solid var(--bf-main);background:var(--bf-main-soft);border-radius:12px;padding:6px 16px;margin:14px 0}
+.check label{display:block;margin:8px 0;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;border:1px solid var(--bf-line-strong);color:var(--bf-main);text-decoration:none;font-weight:700;background:var(--bf-surface)}
+a{color:var(--bf-main)}
+@media print{.bf-topbar{display:none}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<nav class="bf-topbar bf-topbar-fixed bf-topbar-dark" aria-label="전역 상단 네비게이션">
+  <div class="bf-topbar-inner">
+    <a class="bf-brand" href="../../index.html">
+      <span class="bf-brand-logo" aria-hidden="true">🌸</span>
+      <span class="bf-brand-text">
+        <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
+        <span class="bf-brand-sub">프로그램 수업 · 처음부터 따라 하는 홈페이지 만들기</span>
+      </span>
+    </a>
+    <div class="bf-nav">
+      <a href="../../index.html">🏠 홈</a>
+      <a href="../../index.html#sims">🧪 시뮬레이션</a>
+      <a class="active" href="../../index.html#coding">💻 프로그램 수업</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <span class="kicker">중학교 1학년 · 프로그램 수업 (1차시 50분)</span>
+  <h1>처음부터 따라 하는 나만의 홈페이지 만들기</h1>
+  <p>순서는 <strong>① 저장소 만들기 → ② ChatGPT 연결 → ③ 저장소 권한 주기 → ④ 홈페이지 만들어 올리기</strong>예요. 앞 단계를 건너뛰면 다음 단계가 안 돼요.</p>
+
+  <h2>1단계. 짧은 주소의 GitHub 저장소 만들기</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>GitHub에 로그인하고 계정 이름 정하기</h3>
+    <p>계정 이름이 홈페이지 주소가 돼요. 영어 소문자와 숫자만 써서 짧게 정하세요. 예: 주소가 <span class="addr">yunsoo.github.io</span>이 되려면 계정 이름이 yunsoo여야 해요.</p>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>New 버튼으로 저장소 만들기</h3>
+    <p>오른쪽 위 + 버튼 → New repository를 눌러요. 저장소 이름은 <strong>계정이름.github.io</strong>로 정하면 가장 짧은 주소가 돼요. 공개(Public)로 선택하고 Create repository를 눌러요.</p>
+  </div></div>
+  <div class="warn">저장소 이름을 잘못 쓰면 주소가 길어지거나 열리지 않아요. 만들기 전에 선생님께 한 번 확인받으세요.</div>
+  <div class="warn">개인정보 주의: 이름, 학교, 전화번호, 사진은 넣지 않아요. 이 저장소는 모두에게 공개돼요.</div>
+
+  <h2>2단계. ChatGPT 계정 준비하고 GitHub 연결하기</h2>
+  <div class="step"><div class="num">3</div><div>
+    <h3>ChatGPT에 로그인하기</h3>
+    <p>ChatGPT에 로그인한 뒤 설정 메뉴에서 앱(커넥터) 항목을 찾아요. 메뉴 이름은 화면마다 다를 수 있어요.</p>
+  </div></div>
+  <div class="step"><div class="num">4</div><div>
+    <h3>GitHub 앱 연결 누르기</h3>
+    <p>GitHub를 찾아 연결을 누르면 GitHub 로그인 화면이 떠요. 여기서 내 GitHub 계정으로 로그인해요. 이 과정이 <strong>연결</strong>이에요.</p>
+  </div></div>
+
+  <h2>3단계. 저장소 권한 주기</h2>
+  <div class="step"><div class="num">5</div><div>
+    <h3>ChatGPT가 볼 저장소 고르기</h3>
+    <p>연결 후 저장소 선택 화면에서 <strong>1단계에서 만든 저장소 하나만</strong> 고르고 허용해요. 전체 저장소를 고르지 않아요. 이 과정이 <strong>권한 부여</strong>예요.</p>
+  </div></div>
+
+  <h2>헷갈리기 쉬운 세 가지, 구별하기</h2>
+  <div class="compare">
+    <div class="box">
+      <h3>① 2단계 인증 (GitHub 로그인 보안)</h3>
+      <p>내 계정에 누가 몰래 들어오지 못하게 막는 <strong>보안 장치</strong>예요.</p>
+      <ul><li>비밀번호 뒤에 휴대폰으로 받는 번호를 한 번 더 입력해요.</li><li>로그인할 때 한 번 하면 돼요.</li></ul>
+    </div>
+    <div class="box">
+      <h3>② 연결 (ChatGPT와 GitHub 잇기)</h3>
+      <p>ChatGPT가 GitHub를 <strong>이용할 수 있게 이어 주는</strong> 작업이에요.</p>
+      <ul><li>GitHub 로그인 화면에서 한 번 해요.</li><li>연결해야 권한을 줄 수 있어요.</li></ul>
+    </div>
+    <div class="box">
+      <h3>③ 권한 부여 (어떤 저장소를 볼지)</h3>
+      <p>연결된 ChatGPT가 <strong>어느 저장소에 쓸 수 있는지</strong> 정하는 작업이에요.</p>
+      <ul><li>저장소 하나만 골라요.</li><li>나중에 바꿀 수 있어요.</li></ul>
+    </div>
+  </div>
+  <div class="ok">한 줄 정리: 2단계 인증은 <strong>내 계정을 지키는 것</strong>, 연결은 <strong>ChatGPT를 GitHub에 이어 주는 것</strong>, 권한 부여는 <strong>그 ChatGPT가 쓸 저장소를 고르는 것</strong>이에요. 세 가지는 서로 다른 일이에요.</div>
+  <div class="warn">2단계 인증 화면을 보고 "이미 인증했으니 연결은 끝"이라고 생각하면 안 돼요. 연결과 권한 부여는 따로 해야 해요.</div>
+
+  <h2>4단계. 홈페이지 만들어 올리기</h2>
+  <div class="step"><div class="num">6</div><div>
+    <h3>ChatGPT에게 홈페이지 부탁하기</h3>
+    <div class="prompt">나는 중학교 1학년이야. 내가 권한을 준 GitHub 저장소에 index.html 홈페이지를 만들어 줘.
+주제는 내가 좋아하는 것 한 가지야. 제목, 소개 세 줄, 색깔 버튼 하나를 넣어 줘.
+한 파일에 모두 담고, 어려운 말은 쉽게 설명해 줘.</div>
+  </div></div>
+  <div class="step"><div class="num">7</div><div>
+    <h3>저장소에 저장하고 Pages 켜기</h3>
+    <p>저장소에 index.html이 생겼는지 확인해요. 그다음 Settings → Pages에서 Branch를 main, 폴더를 / (root)로 고르고 Save를 눌러요. 몇 분 뒤 <span class="addr">계정이름.github.io</span> 주소를 열어 봐요.</p>
+  </div></div>
+
+  <h2>확인 체크리스트</h2>
+  <div class="check">
+    <label>☐ 계정이름.github.io 저장소를 만들었다</label>
+    <label>☐ ChatGPT에 GitHub를 연결했다 (GitHub 로그인 완료)</label>
+    <label>☐ 만든 저장소 하나만 ChatGPT에 권한을 줬다</label>
+    <label>☐ 저장소에 index.html이 생겼다</label>
+    <label>☐ 홈페이지 주소를 열어 내 페이지를 봤다</label>
+    <label>☐ 개인정보를 넣지 않았다</label>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="../../index.html#coding">← 프로그램 수업 목록으로</a>
+    <a class="btn" href="../chatgpt-github-easy/index.html">쉬운 버전 보기</a>
+  </div>
+</main>
+</body>
+</html>

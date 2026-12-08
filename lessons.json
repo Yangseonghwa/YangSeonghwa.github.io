@@ -37,6 +37,20 @@
   {
     "type": "발표 자료",
     "level": "중학교 1학년",
+    "title": "처음부터 따라 하는 나만의 홈페이지 만들기 (저장소 → 연결 → 권한)",
+    "desc": "짧은 주소의 GitHub 저장소 만들기부터 ChatGPT 연결, 저장소 권한 부여까지 순서대로 따라 하고, 2단계 인증·연결·권한 부여의 차이를 구별하는 1차시 수업",
+    "url": "programming/chatgpt-github-start/index.html"
+  },
+  {
+    "type": "발표 자료",
+    "level": "중학교 1학년",
+    "title": "쉽게 따라 하는 ChatGPT 홈페이지 만들기 (CLI 없이)",
+    "desc": "GitHub 계정 만들기부터 ChatGPT 연결, 대화로 홈페이지 만들기, GitHub Pages 켜기까지 1차시 50분 쉬운 수업",
+    "url": "programming/chatgpt-github-easy/index.html"
+  },
+  {
+    "type": "발표 자료",
+    "level": "중학교 1학년",
     "title": "ChatGPT와 GitHub로 내 홈페이지 바이브 코딩하기",
     "desc": "2차시 90분 발표 자료(15장), 교사 메모와 계정·공개 안전 안내 포함",
     "url": "programming/chatgpt-github-vibe/index.html"
