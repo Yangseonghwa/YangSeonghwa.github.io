@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beflower의 과학 시뮬레이션 랩</title>
-<meta name="description" content="과학 교사 Beflower가 만드는 중학교 학년별 과학 웹 시뮬레이션과 프로그램(바이브 코딩) 수업 모음">
-<meta property="og:title" content="Beflower의 과학 시뮬레이션 랩">
-<meta property="og:description" content="눈으로 보고 손으로 조작하며 배우는 중학교 과학 시뮬레이션 & AI 바이브 코딩 수업 연구실">
+<title>나의 꿈 &amp; UN SDGs 구현·실행 강화 | Beflower 프로그램 수업 종합</title>
+<meta name="description" content="프로그램 수업을 마무리하며 나의 꿈과 UN 지속가능발전목표(SDGs)의 구현 및 실행 강화를 표현한 인터랙티브 웹페이지">
+<meta property="og:title" content="나의 꿈 &amp; UN SDGs 구현·실행 강화 | Beflower">
+<meta property="og:description" content="나의 꿈을 코딩하고, 17개 UN 지속가능발전목표(SDGs)의 구현과 실행 강화를 탐구·실천하는 인터랙티브 웹페이지">
 <meta property="og:image" content="images/hero.png">
 <script>
   (function() {
@@ -25,25 +25,19 @@
 </script>
 <link rel="stylesheet" href="assets/css/beflower.css">
 <style>
-  /* ==========================================================================
-     Main Hub Custom Layout & Component Styles (index.html v2.0)
-     ========================================================================== */
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
+  a { color: inherit; text-decoration: none; }
 
   /* 1. Hero Banner */
   .hero {
     position: relative;
-    min-height: 500px;
+    min-height: 520px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: #ffffff;
-    padding: 76px 20px 124px;
-    background: linear-gradient(135deg, #07192d 0%, #114b5f 48%, #188067 78%, #d96b98 100%);
+    padding: 76px 20px 120px;
+    background: linear-gradient(135deg, #06182c 0%, #0e4a5e 45%, #167c66 75%, #c95b8b 100%);
     overflow: hidden;
   }
 
@@ -52,9 +46,8 @@
     position: absolute;
     inset: 0;
     background: url("images/hero.png") center / cover no-repeat;
-    opacity: 0.42;
+    opacity: 0.36;
     transform: scale(1.03);
-    transition: transform 8s ease, opacity 0.4s ease;
   }
 
   .hero::after {
@@ -62,43 +55,28 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(circle at 18% 22%, rgba(52, 211, 153, 0.28) 0%, transparent 42%),
-      radial-gradient(circle at 82% 28%, rgba(244, 114, 182, 0.26) 0%, transparent 45%),
-      linear-gradient(180deg, rgba(6, 15, 29, 0.48) 0%, rgba(7, 18, 34, 0.82) 100%);
+      radial-gradient(circle at 16% 24%, rgba(52, 211, 153, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at 84% 28%, rgba(56, 189, 248, 0.26) 0%, transparent 45%),
+      linear-gradient(180deg, rgba(6, 15, 29, 0.48) 0%, rgba(7, 18, 34, 0.84) 100%);
   }
 
-  /* Floating Ambient Orbs */
   .hero-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(42px);
+    filter: blur(44px);
     opacity: 0.45;
     pointer-events: none;
     z-index: 1;
     animation: bfFloat 6s ease-in-out infinite;
   }
 
-  .hero-orb.orb-1 {
-    width: 240px;
-    height: 240px;
-    background: #34d399;
-    top: -40px;
-    left: 6%;
-  }
-
-  .hero-orb.orb-2 {
-    width: 280px;
-    height: 280px;
-    background: #f472b6;
-    bottom: 20px;
-    right: 8%;
-    animation-delay: -3s;
-  }
+  .hero-orb.orb-1 { width: 250px; height: 250px; background: #34d399; top: -40px; left: 6%; }
+  .hero-orb.orb-2 { width: 280px; height: 280px; background: #38bdf8; bottom: 20px; right: 8%; animation-delay: -3s; }
 
   .hero-inner {
     position: relative;
     z-index: 2;
-    max-width: 820px;
+    max-width: 860px;
     width: 100%;
     animation: bfFadeUp 0.7s var(--bf-ease-out) both;
   }
@@ -117,7 +95,6 @@
     font-weight: 700;
     color: #f8fafc;
     margin-bottom: 18px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
   }
 
   .hero-kicker-dot {
@@ -130,7 +107,7 @@
 
   .hero h1 {
     margin: 0 0 14px;
-    font-size: clamp(30px, 5.6vw, 54px);
+    font-size: clamp(30px, 5.4vw, 54px);
     font-weight: 900;
     letter-spacing: -0.035em;
     line-height: 1.18;
@@ -138,7 +115,7 @@
   }
 
   .hero h1 .hero-accent {
-    background: linear-gradient(120deg, #a7f3d0 0%, #fbcfe8 55%, #bae6fd 100%);
+    background: linear-gradient(120deg, #a7f3d0 0%, #bae6fd 52%, #fbcfe8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -146,12 +123,11 @@
 
   .hero-lead {
     margin: 0 auto 8px;
-    max-width: 640px;
-    font-size: clamp(15.5px, 2.2vw, 19px);
+    max-width: 680px;
+    font-size: clamp(15.5px, 2.1vw, 19px);
     font-weight: 500;
     color: rgba(248, 250, 252, 0.92);
-    line-height: 1.6;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    line-height: 1.62;
   }
 
   .hero-actions {
@@ -172,7 +148,6 @@
     border-radius: var(--bf-radius-pill);
     font-size: 15px;
     font-weight: 800;
-    letter-spacing: -0.01em;
     transition: transform 0.22s var(--bf-ease-out), box-shadow 0.22s var(--bf-ease-out), background-color 0.2s ease;
   }
 
@@ -183,10 +158,7 @@
     border: 1px solid rgba(255, 255, 255, 0.25);
   }
 
-  .cta-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.55);
-  }
+  .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(16, 185, 129, 0.55); }
 
   .cta-secondary {
     background: rgba(255, 255, 255, 0.15);
@@ -194,712 +166,504 @@
     border: 1px solid rgba(255, 255, 255, 0.38);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
   }
 
-  .cta-secondary:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.24);
-    border-color: #ffffff;
-  }
+  .cta-secondary:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.24); border-color: #ffffff; }
 
-  /* Hero Live Metrics Strip */
   .hero-stats {
     display: inline-grid;
-    grid-template-columns: repeat(2, minmax(96px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(92px, 1fr));
+    gap: 8px;
     margin-top: 32px;
-    padding: 12px 20px;
+    padding: 12px 18px;
     border-radius: var(--bf-radius-lg);
-    background: rgba(9, 20, 38, 0.52);
+    background: rgba(9, 20, 38, 0.54);
     border: 1px solid rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 
-  .hero-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2px 12px;
-  }
+  .hero-stat { display: flex; flex-direction: column; align-items: center; padding: 2px 10px; }
+  .hero-stat + .hero-stat { border-left: 1px solid rgba(255, 255, 255, 0.15); }
+  .hero-stat-num { font-size: 21px; font-weight: 900; color: #6ee7b7; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .hero-stat-label { font-size: 12px; font-weight: 600; color: rgba(241, 245, 249, 0.84); }
 
-  .hero-stat + .hero-stat {
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-  }
+  .wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 68px; fill: var(--bf-bg); }
 
-  .hero-stat-num {
-    font-size: 22px;
-    font-weight: 900;
-    color: #6ee7b7;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-  }
-
-  .hero-stat-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(241, 245, 249, 0.82);
-  }
-
-  .wave {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 68px;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .wave path {
-    fill: var(--bf-bg);
-    transition: fill 0.28s ease;
-  }
-
-  /* 2. Main Layout & Sticky Quick-Tabs */
+  /* 2. Main Container & Sections */
   main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 8px 18px 68px;
+    max-width: 1120px;
+    margin: -34px auto 48px;
+    padding: 0 18px;
+    position: relative;
+    z-index: 3;
   }
 
   .site-tabs {
-    position: sticky;
-    top: calc(var(--bf-topbar-height, 62px) + 10px);
-    z-index: 30;
     display: flex;
-    justify-content: center;
-    gap: 8px;
     flex-wrap: wrap;
-    padding: 10px 14px;
-    margin: -28px auto 26px;
-    max-width: 680px;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+    padding: 8px;
     border-radius: var(--bf-radius-pill);
-    background: var(--bf-glass);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid var(--bf-line-strong);
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
     box-shadow: var(--bf-shadow-md);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 
   .site-tabs a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    border: 1px solid transparent;
+    padding: 9px 18px;
     border-radius: var(--bf-radius-pill);
-    background: transparent;
-    color: var(--bf-sub);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
+    color: var(--bf-sub);
     transition: all 0.2s var(--bf-ease-out);
   }
 
-  .site-tabs a:hover,
-  .site-tabs a:focus-visible {
-    color: var(--bf-main);
-    background: var(--bf-main-soft);
-    outline: none;
-  }
+  .site-tabs a:hover { color: var(--bf-main); background: var(--bf-main-soft); }
 
-  .site-tabs a.is-active {
-    background: var(--bf-main);
-    color: #ffffff;
-    box-shadow: 0 4px 12px var(--bf-main-glow);
-  }
-
-  /* 3. Section Containers */
   section.hub-section {
     background: var(--bf-surface);
     border: 1px solid var(--bf-line);
     border-radius: var(--bf-radius-xl);
-    padding: 32px;
+    padding: 30px 28px;
     margin-bottom: 26px;
-    box-shadow: var(--bf-shadow-md);
-    scroll-margin-top: 130px;
-    transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    box-shadow: var(--bf-shadow-sm);
   }
 
-  .section-head {
+  .sec-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 14px;
     flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 20px;
   }
 
-  .section-title-group h2 {
-    margin: 0;
-    font-size: clamp(20px, 2.6vw, 24px);
+  .sec-kicker {
+    display: inline-block;
+    font-size: 12.5px;
     font-weight: 800;
+    color: var(--bf-main);
+    background: var(--bf-main-soft);
+    padding: 4px 12px;
+    border-radius: var(--bf-radius-pill);
+    margin-bottom: 8px;
+  }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 900;
     letter-spacing: -0.025em;
     color: var(--bf-ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
 
-  .section-title-group .lead2 {
-    margin: 5px 0 0;
+  .sec-desc {
+    margin: 6px 0 0;
     color: var(--bf-sub);
-    font-size: 14.5px;
+    font-size: 15px;
+    max-width: 720px;
   }
 
-  .section-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 13px;
-    border-radius: var(--bf-radius-pill);
-    background: var(--bf-surface-soft);
-    border: 1px solid var(--bf-line);
-    color: var(--bf-main);
-    font-size: 12.5px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* 4. Grade Explorer Bento Grid */
-  .grades {
+  /* 3. Dream Vision Cards */
+  .dream-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
+    gap: 16px;
+    margin-bottom: 24px;
   }
 
-  .grade {
-    position: relative;
+  .dream-card {
     border: 1px solid var(--bf-line);
     border-radius: var(--bf-radius-lg);
-    padding: 24px 22px 20px;
-    background: var(--bf-surface-muted);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    transition: transform 0.26s var(--bf-ease-out), box-shadow 0.26s var(--bf-ease-out), border-color 0.26s ease, background-color 0.26s ease;
+    padding: 22px;
+    background: linear-gradient(165deg, var(--bf-surface) 0%, var(--bf-surface-muted) 100%);
+    transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
+    cursor: pointer;
   }
 
-  .grade::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--gc);
-  }
-
-  .grade:nth-child(1) { --gc: linear-gradient(90deg, #38bdf8, #10b981); }
-  .grade:nth-child(2) { --gc: linear-gradient(90deg, #fbbf24, #f472b6); }
-  .grade:nth-child(3) { --gc: linear-gradient(90deg, #a78bfa, #38bdf8); }
-
-  .grade:hover,
-  .grade.is-selected {
-    transform: translateY(-5px);
-    box-shadow: var(--bf-shadow-glow);
+  .dream-card:hover, .dream-card.active {
+    transform: translateY(-4px);
+    box-shadow: var(--bf-shadow-lg);
     border-color: var(--bf-main);
-    background: var(--bf-surface);
   }
 
-  .grade-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .grade .icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 15px;
-    background: var(--bf-surface);
-    border: 1px solid var(--bf-line);
+  .dream-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
-    font-size: 27px;
-    box-shadow: var(--bf-shadow-xs);
-    transition: transform 0.25s var(--bf-ease-spring);
-  }
-
-  .grade:hover .icon {
-    transform: scale(1.08) rotate(-4deg);
-  }
-
-  .grade-count-badge {
-    padding: 4px 11px;
-    border-radius: var(--bf-radius-pill);
+    font-size: 24px;
     background: var(--bf-main-soft);
-    color: var(--bf-main);
-    font-size: 12.5px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
   }
 
-  .grade .num {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--bf-main);
-    font-weight: 800;
-    text-transform: uppercase;
-  }
+  .dream-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--bf-ink); }
+  .dream-card p { margin: 0 0 12px; font-size: 14px; color: var(--bf-sub); line-height: 1.6; }
 
-  .grade h3 {
-    margin: 3px 0 8px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--bf-ink);
-  }
-
-  .grade-topics {
-    margin: 0 0 14px;
-    font-size: 13px;
-    color: var(--bf-sub);
-    line-height: 1.5;
-  }
-
-  .grade-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px dashed var(--bf-line);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--bf-sub);
-  }
-
-  .grade:hover .grade-foot {
-    color: var(--bf-main);
-  }
-
-  /* 5. Simulation Hub Controls (Search + Filter Chips) */
-  .sim-toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 18px;
-    border-radius: var(--bf-radius-md);
-    background: var(--bf-surface-muted);
-    border: 1px solid var(--bf-line);
-    margin-bottom: 20px;
-  }
-
-  .sim-toolbar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    align-items: center;
-  }
-
-  .filter-label {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--bf-muted);
-    margin-right: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .filters button {
-    border: 1px solid var(--bf-line);
-    background: var(--bf-surface);
-    color: var(--bf-sub);
-    border-radius: var(--bf-radius-pill);
-    padding: 7px 15px;
-    cursor: pointer;
-    font: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: all 0.18s var(--bf-ease-out);
-  }
-
-  .filters button:hover {
-    border-color: var(--bf-main);
-    color: var(--bf-main);
-    transform: translateY(-1px);
-  }
-
-  .filters button.on {
-    background: var(--bf-main);
-    color: #ffffff;
-    border-color: var(--bf-main);
-    box-shadow: 0 4px 12px var(--bf-main-glow);
-  }
-
-  .search-box {
-    position: relative;
-    flex: 1 1 230px;
-    max-width: 320px;
-  }
-
-  .search-box input {
-    width: 100%;
-    padding: 8px 34px 8px 34px;
-    border-radius: var(--bf-radius-pill);
-    border: 1px solid var(--bf-line);
-    background: var(--bf-surface);
-    color: var(--bf-ink);
-    font: inherit;
-    font-size: 13.5px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .search-box input::placeholder {
-    color: var(--bf-muted);
-  }
-
-  .search-box input:focus {
-    outline: none;
-    border-color: var(--bf-main);
-    box-shadow: 0 0 0 3px var(--bf-main-soft);
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 14px;
-    pointer-events: none;
-    opacity: 0.7;
-  }
-
-  .search-clear {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background: transparent;
-    color: var(--bf-muted);
-    cursor: pointer;
-    font-size: 14px;
-    padding: 2px 6px;
-    display: none;
-  }
-
-  .search-clear.visible {
-    display: inline-block;
-  }
-
-  /* 6. Simulation Cards Grid */
-  .sims {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-    gap: 16px;
-  }
-
-  .sim {
-    position: relative;
-    border: 1px solid var(--bf-line);
-    border-radius: var(--bf-radius-md);
-    padding: 20px;
-    background: var(--bf-surface);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
-    animation: bfFadeUp 0.45s var(--bf-ease-out) both;
-  }
-
-  .sim:hover {
-    box-shadow: var(--bf-shadow-lg);
-    transform: translateY(-4px);
-    border-color: var(--bf-main);
-  }
-
-  .sim-tags {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  .dream-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dream-tag {
     font-size: 12px;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: var(--bf-radius-pill);
-    border: 1px solid transparent;
-  }
-
-  .tag.물리 {
-    background: var(--bf-tag-physics);
-    color: var(--bf-tag-physics-ink);
-    border-color: var(--bf-tag-physics-border);
-  }
-  .tag.화학 {
-    background: var(--bf-tag-chem);
-    color: var(--bf-tag-chem-ink);
-    border-color: var(--bf-tag-chem-border);
-  }
-  .tag.생명 {
-    background: var(--bf-tag-bio);
-    color: var(--bf-tag-bio-ink);
-    border-color: var(--bf-tag-bio-border);
-  }
-  .tag.지구과학 {
-    background: var(--bf-tag-earth);
-    color: var(--bf-tag-earth-ink);
-    border-color: var(--bf-tag-earth-border);
-  }
-  .tag.코딩 {
-    background: var(--bf-tag-coding);
-    color: var(--bf-tag-coding-ink);
-    border-color: var(--bf-tag-coding-border);
-  }
-  .tag.발표 {
-    background: var(--bf-tag-physics);
-    color: var(--bf-tag-physics-ink);
-    border-color: var(--bf-tag-physics-border);
-  }
-  .tag.grade-tag {
-    background: var(--bf-tag-grade);
-    color: var(--bf-tag-grade-ink);
-  }
-
-  .sim h4 {
-    margin: 8px 0 6px;
-    font-size: 17.5px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--bf-ink);
-    line-height: 1.35;
-  }
-
-  .sim p {
-    margin: 0;
-    color: var(--bf-sub);
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .sim-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid var(--bf-line);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--bf-main);
-  }
-
-  .sim-arrow {
-    display: inline-block;
-    transition: transform 0.2s var(--bf-ease-out);
-  }
-
-  .sim:hover .sim-arrow {
-    transform: translate(3px, -2px);
-  }
-
-  .empty {
-    text-align: center;
-    color: var(--bf-sub);
-    padding: 40px 16px;
-    border: 2px dashed var(--bf-line-strong);
-    border-radius: var(--bf-radius-md);
-    background: var(--bf-surface-muted);
-    font-size: 15px;
-  }
-
-  /* 7. Programming / Vibe Coding Lesson Cards */
-  .lessons {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
-
-  .lesson {
+    background: var(--bf-surface);
     border: 1px solid var(--bf-line);
-    border-radius: var(--bf-radius-md);
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    background: linear-gradient(165deg, var(--bf-surface) 0%, var(--bf-surface-muted) 100%);
-    transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
-    animation: bfFadeUp 0.45s var(--bf-ease-out) both;
-  }
-
-  .lesson:hover {
-    box-shadow: var(--bf-shadow-lg);
-    transform: translateY(-4px);
-    border-color: var(--bf-pink);
-  }
-
-  .lesson h4 {
-    margin: 8px 0 6px;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--bf-ink);
-    line-height: 1.35;
-  }
-
-  .lesson p {
-    margin: 0;
-    color: var(--bf-sub);
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .lesson-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid var(--bf-line);
-    font-size: 13px;
-    font-weight: 700;
     color: var(--bf-main);
   }
 
-
-
-  /* 9. About Teacher Beflower Bento Card */
-  .about {
+  /* Dream Statement Builder */
+  .dream-builder {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 24px;
-    align-items: center;
-    padding: 24px;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+    padding: 22px;
     border-radius: var(--bf-radius-lg);
     background: var(--bf-surface-muted);
     border: 1px solid var(--bf-line);
   }
 
-  .about .avatar {
-    width: 88px;
-    height: 88px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--bf-main-soft), var(--bf-pink-soft));
+  .builder-controls { display: grid; gap: 12px; }
+  .builder-controls label { display: block; font-size: 13.5px; font-weight: 700; color: var(--bf-ink); margin-bottom: 5px; }
+  .builder-controls select,
+  .builder-controls input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--bf-radius-sm);
     border: 1px solid var(--bf-line-strong);
-    display: grid;
-    place-items: center;
-    font-size: 46px;
-    box-shadow: var(--bf-shadow-sm);
-  }
-
-  .about-title {
-    margin: 0 0 6px;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--bf-ink);
-  }
-
-  .about p {
-    margin: 4px 0;
-    color: var(--bf-sub);
-    font-size: 14.5px;
-  }
-
-  .about-pillars {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0;
-  }
-
-  .about-pillar {
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 4px 11px;
-    border-radius: var(--bf-radius-pill);
     background: var(--bf-surface);
-    border: 1px solid var(--bf-line);
-    color: var(--bf-sub);
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 14px;
   }
 
-  .links {
+  .dream-preview {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    border-radius: var(--bf-radius-md);
+    background: linear-gradient(135deg, #0b2942 0%, #135a53 100%);
+    color: #ffffff;
+    box-shadow: var(--bf-shadow-md);
   }
 
-  .links a {
+  .dream-preview-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: var(--bf-radius-pill);
+    background: rgba(255, 255, 255, 0.16);
+    width: fit-content;
+    margin-bottom: 12px;
+  }
+
+  .dream-preview-quote {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin: 0 0 16px;
+    word-break: keep-all;
+  }
+
+  .dream-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-soft {
+    padding: 9px 16px;
+    border-radius: var(--bf-radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.18s ease;
+  }
+  .btn-soft:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+  .btn-accent { background: #10b981; border-color: #34d399; }
+  .btn-accent:hover { background: #059669; }
+
+  /* 4. UN SDGs 17 Goals Explorer */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .filter-btn {
     padding: 8px 15px;
+    border-radius: var(--bf-radius-pill);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface-muted);
+    color: var(--bf-sub);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .filter-btn:hover { border-color: var(--bf-main); color: var(--bf-main); }
+  .filter-btn.active { background: var(--bf-main); color: #ffffff; border-color: var(--bf-main); }
+
+  .sdg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .sdg-tile {
+    position: relative;
+    padding: 14px;
+    border-radius: var(--bf-radius-md);
+    border: 2px solid transparent;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 0.2s var(--bf-ease-out), box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+  }
+
+  .sdg-tile:hover { transform: translateY(-3px); box-shadow: var(--bf-shadow-md); }
+  .sdg-tile.active { border-color: var(--bf-ink); box-shadow: 0 0 0 3px var(--bf-main-soft), var(--bf-shadow-lg); transform: translateY(-3px); }
+
+  .sdg-num { font-size: 22px; font-weight: 900; line-height: 1; opacity: 0.95; }
+  .sdg-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; margin-top: 8px; word-break: keep-all; }
+  .sdg-pillar-mini { font-size: 11px; font-weight: 700; opacity: 0.85; margin-top: 6px; }
+
+  .sdg-detail-panel {
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-lg);
+    padding: 22px;
+    background: var(--bf-surface-muted);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+  }
+
+  .sdg-detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .sdg-badge-lg {
+    min-width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+  }
+
+  .sdg-detail-panel h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--bf-ink); }
+  .sdg-detail-desc { margin: 8px 0 14px; color: var(--bf-sub); font-size: 14.5px; line-height: 1.6; }
+
+  .impl-box {
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 16px;
+  }
+
+  .impl-box h4 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--bf-main); }
+  .impl-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; color: var(--bf-ink); }
+
+  /* 5. Means of Implementation (SDG 17) & Action Tracker */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .pillar-card {
+    padding: 16px;
+    border-radius: var(--bf-radius-md);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface-muted);
+  }
+
+  .pillar-card h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: var(--bf-ink); }
+  .pillar-card p { margin: 0; font-size: 13.5px; color: var(--bf-sub); line-height: 1.5; }
+
+  .action-lab {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .mission-list { display: grid; gap: 10px; }
+  .mission-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--bf-radius-md);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface-muted);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .mission-item:hover { border-color: var(--bf-main); }
+  .mission-item.done { border-color: var(--bf-main); background: var(--bf-main-soft); }
+  .mission-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--bf-main); cursor: pointer; }
+  .mission-title { font-size: 15px; font-weight: 800; color: var(--bf-ink); }
+  .mission-sub { font-size: 13px; color: var(--bf-sub); margin-top: 2px; }
+
+  .impact-card {
+    padding: 22px;
+    border-radius: var(--bf-radius-lg);
+    border: 1px solid var(--bf-line);
+    background: linear-gradient(165deg, var(--bf-surface) 0%, var(--bf-surface-muted) 100%);
+  }
+
+  .progress-track {
+    height: 12px;
+    border-radius: var(--bf-radius-pill);
+    background: var(--bf-line);
+    overflow: hidden;
+    margin: 10px 0 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: var(--bf-radius-pill);
+    background: linear-gradient(90deg, #10b981, #0ea5e9);
+    transition: width 0.35s var(--bf-ease-out);
+  }
+
+  .impact-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  .impact-metric {
+    padding: 12px;
     border-radius: var(--bf-radius-sm);
     background: var(--bf-surface);
     border: 1px solid var(--bf-line);
-    color: var(--bf-ink);
-    font-size: 13.5px;
+    text-align: center;
+  }
+  .impact-metric strong { display: block; font-size: 20px; font-weight: 900; color: var(--bf-main); }
+  .impact-metric span { font-size: 12px; color: var(--bf-sub); font-weight: 600; }
+
+  .btn-outline {
+    padding: 8px 14px;
+    border-radius: var(--bf-radius-pill);
+    border: 1px solid var(--bf-line-strong);
+    background: var(--bf-surface);
+    color: var(--bf-sub);
+    font: inherit;
+    font-size: 13px;
     font-weight: 700;
-    transition: all 0.18s var(--bf-ease-out);
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--bf-main); color: var(--bf-main); }
+
+  /* 6. Science Simulations Archive */
+  .sim-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
   }
 
-  .links a:hover {
-    border-color: var(--bf-main);
-    color: var(--bf-main);
-    transform: translateY(-2px);
-    box-shadow: var(--bf-shadow-xs);
+  .sim-search {
+    padding: 9px 14px;
+    border-radius: var(--bf-radius-pill);
+    border: 1px solid var(--bf-line-strong);
+    background: var(--bf-surface-muted);
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 14px;
+    min-width: 240px;
+  }
+
+  .sims-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .sim-card {
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 18px;
+    background: var(--bf-surface-muted);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.2s var(--bf-ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .sim-card:hover { transform: translateY(-3px); border-color: var(--bf-main); box-shadow: var(--bf-shadow-md); }
+  .sim-meta { font-size: 12px; font-weight: 800; color: var(--bf-main); }
+  .sim-card h4 { margin: 4px 0; font-size: 16px; font-weight: 800; color: var(--bf-ink); }
+  .sim-card p { margin: 0; font-size: 13.5px; color: var(--bf-sub); line-height: 1.5; }
+  .sim-link { font-size: 13px; font-weight: 800; color: var(--bf-main); }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: var(--bf-radius-pill);
+    font-size: 13.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 999;
+    box-shadow: var(--bf-shadow-lg);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 820px) {
+    .dream-builder,
+    .sdg-detail-panel,
+    .action-lab { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); width: 100%; }
   }
 
   @media (max-width: 640px) {
-    .hero {
-      padding: 56px 16px 104px;
-      min-height: 440px;
-    }
-    .hero-stats {
-      grid-template-columns: repeat(2, 1fr);
-      width: 100%;
-      padding: 10px 8px;
-    }
-    section.hub-section {
-      padding: 22px 18px;
-    }
-    .about {
-      grid-template-columns: 1fr;
-      text-align: center;
-      justify-items: center;
-    }
-    .about-pillars,
-    .links {
-      justify-content: center;
-    }
+    section.hub-section { padding: 22px 18px; }
+    .hero { padding: 58px 16px 104px; min-height: 460px; }
   }
 </style>
 </head>
 <body>
-<a class="bf-skip-link" href="#sims">본문 시뮬레이션 바로가기</a>
+<a class="bf-skip-link" href="#dream">본문 바로가기</a>
 
 <nav class="bf-topbar" aria-label="전역 상단 네비게이션">
   <div class="bf-topbar-inner">
     <a class="bf-brand" href="index.html">
       <span class="bf-brand-logo" aria-hidden="true">🌸</span>
       <span class="bf-brand-text">
-        <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
-        <span class="bf-brand-sub">중학교 과학 실험실 · 프로그램(바이브 코딩) 수업</span>
+        <span class="bf-brand-title">Beflower · 나의 꿈 &amp; UN SDGs</span>
+        <span class="bf-brand-sub">프로그램 수업 종합 웹페이지 · 지속가능한 미래</span>
       </span>
     </a>
     <div class="bf-topbar-actions">
       <div class="bf-nav">
         <a class="active" href="index.html" aria-current="page">🏠 홈</a>
-        <a href="#sims">🧪 시뮬레이션</a>
-        <a href="#coding">💻 프로그램 수업</a>
-        <a href="snake-game/index.html">🐍 스네이크 게임</a>
+        <a href="#dream">✨ 나의 꿈</a>
+        <a href="#sdgs">🌍 UN SDGs</a>
+        <a href="#action-lab">⚡ 실행 강화</a>
+        <a href="#sims">🧪 과학 시뮬레이션</a>
       </div>
       <button type="button" class="bf-theme-toggle" id="themeToggle" aria-label="다크 모드 전환" title="라이트/다크 테마 전환">
         <span class="bf-theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
@@ -915,27 +679,37 @@
   <div class="hero-inner">
     <div class="hero-kicker">
       <span class="hero-kicker-dot" aria-hidden="true"></span>
-      <span>🌸 전주 · 중학교 과학 교사 Beflower의 디지털 실험실</span>
+      <span>🎓 프로그램 수업 마무리 종합 프로젝트 · Final Showcase</span>
     </div>
     <h1>
-      눈으로 보고 손으로 실험하는<br>
-      <span class="hero-accent">Beflower 과학 시뮬레이션 랩</span>
+      나의 꿈을 코딩하고,<br>
+      <span class="hero-accent">UN SDGs 구현과 실행을 강화하다</span>
     </h1>
-    <p class="hero-lead">교과서 속 추상적인 과학 개념을 직접 조작하며 깨닫는 인터랙티브 웹 실험실과<br>AI와 대화하며 나만의 프로그램을 만드는 바이브 코딩 수업을 한곳에 모았습니다.</p>
-
+    <p class="hero-lead">
+      배움과 기술로 더 나은 세상을 연결하는 <strong>나의 꿈</strong>, 그리고
+      2030 UN 지속가능발전목표(SDGs)의 <strong>구현 수단 및 실행 강화(Means of Implementation)</strong>를
+      직접 탐색하고 실천으로 옮기는 인터랙티브 웹페이지입니다.
+    </p>
     <div class="hero-actions">
-      <a class="cta cta-primary" href="#sims">🧪 시뮬레이션 실험실 탐색 →</a>
-      <a class="cta cta-secondary" href="#coding">💻 프로그램 수업 보기 →</a>
+      <a class="cta cta-primary" href="#dream">✨ 나의 꿈 비전 만들기 →</a>
+      <a class="cta cta-secondary" href="#sdgs">🌍 17개 SDGs &amp; 실행 강화 →</a>
     </div>
-
-    <div class="hero-stats" aria-label="연구실 콘텐츠 현황">
+    <div class="hero-stats" aria-label="프로젝트 주요 지표">
       <div class="hero-stat">
-        <span class="hero-stat-num" id="statSimCount">6</span>
-        <span class="hero-stat-label">과학 시뮬레이션</span>
+        <span class="hero-stat-num">17</span>
+        <span class="hero-stat-label">UN SDGs 목표</span>
       </div>
       <div class="hero-stat">
-        <span class="hero-stat-num" id="statLessonCount">2</span>
-        <span class="hero-stat-label">바이브 코딩 수업</span>
+        <span class="hero-stat-num">5Ps</span>
+        <span class="hero-stat-label">핵심 가치 영역</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="heroMissionStat">0/6</span>
+        <span class="hero-stat-label">실천 미션 달성</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="heroSimStat">11</span>
+        <span class="hero-stat-label">과학 시뮬레이션</span>
       </div>
     </div>
   </div>
@@ -945,407 +719,575 @@
 </header>
 
 <main>
-  <nav class="site-tabs" aria-label="콘텐츠 섹션 바로가기">
-    <a href="#grades" data-section="grades">📚 학년별 탐색</a>
-    <a href="#sims" data-section="sims" class="is-active">🧪 시뮬레이션</a>
-    <a href="#coding" data-section="coding">💻 프로그램 수업</a>
-    <a href="#about" data-section="about">👋 소개</a>
+  <nav class="site-tabs" aria-label="페이지 섹션 바로가기">
+    <a href="#dream">✨ 1. 나의 꿈 비전</a>
+    <a href="#sdgs">🌍 2. UN SDGs 17개 목표</a>
+    <a href="#implementation">🚀 3. SDGs 구현·실행 강화</a>
+    <a href="#action-lab">⚡ 4. 실천 미션 트래커</a>
+    <a href="#sims">🧪 5. 과학 시뮬레이션 랩</a>
   </nav>
 
-  <section id="grades" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>📚 학년별 바로가기</h2>
-        <p class="lead2">학년 카드를 클릭하면 아래 시뮬레이션 목록이 해당 학년으로 즉시 필터링됩니다.</p>
-      </div>
-      <span class="section-pill">중학교 1~3학년 교육과정</span>
-    </div>
-    <div class="grades">
-      <a class="grade" href="#sims" data-grade="1">
-        <div>
-          <div class="grade-top">
-            <div class="icon" aria-hidden="true">🌍</div>
-            <span class="grade-count-badge">실험실 <span class="cnt">0</span>개</span>
-          </div>
-          <div class="num">GRADE 1</div>
-          <h3>중학교 1학년</h3>
-          <p class="grade-topics">기체의 성질(샤를·보일 법칙) · 물질의 상태 변화 · 힘과 운동 · 빛과 파동</p>
-        </div>
-        <div class="grade-foot">
-          <span>1학년 실험실 모아보기</span>
-          <span aria-hidden="true">→</span>
-        </div>
-      </a>
-      <a class="grade" href="#sims" data-grade="2">
-        <div>
-          <div class="grade-top">
-            <div class="icon" aria-hidden="true">⚡</div>
-            <span class="grade-count-badge">실험실 <span class="cnt">0</span>개</span>
-          </div>
-          <div class="num">GRADE 2</div>
-          <h3>중학교 2학년</h3>
-          <p class="grade-topics">전기와 자기 · 별의 밝기와 등급 · 별의 색과 표면온도 · 태양계와 우주</p>
-        </div>
-        <div class="grade-foot">
-          <span>2학년 실험실 모아보기</span>
-          <span aria-hidden="true">→</span>
-        </div>
-      </a>
-      <a class="grade" href="#sims" data-grade="3">
-        <div>
-          <div class="grade-top">
-            <div class="icon" aria-hidden="true">🧬</div>
-            <span class="grade-count-badge">실험실 <span class="cnt">0</span>개</span>
-          </div>
-          <div class="num">GRADE 3</div>
-          <h3>중학교 3학년</h3>
-          <p class="grade-topics">역학적 에너지 보존 · 화학 반응의 규칙 · 세포 분열과 유전 · 기권과 날씨</p>
-        </div>
-        <div class="grade-foot">
-          <span>3학년 실험실 모아보기</span>
-          <span aria-hidden="true">→</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section id="sims" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>🧪 과학 시뮬레이션 실험실</h2>
-        <p class="lead2">변인을 직접 조절하고 그래프와 입자 모형 변화를 실시간으로 관찰해 보세요.</p>
-      </div>
-      <span class="section-pill" id="simResultCount">전체 실험실</span>
-    </div>
-
-    <div class="sim-toolbar" role="region" aria-label="시뮬레이션 필터 및 검색">
-      <div class="sim-toolbar-row">
-        <div class="filters" id="gradeFilter" aria-label="학년별 필터"></div>
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input type="search" id="simSearch" placeholder="실험 제목·키워드 검색 (예: 샤를, 별, 전기)" aria-label="시뮬레이션 검색">
-          <button type="button" class="search-clear" id="simSearchClear" aria-label="검색어 지우기">✕</button>
-        </div>
-      </div>
-      <div class="sim-toolbar-row">
-        <div class="filters" id="areaFilter" aria-label="과학 영역별 필터"></div>
-      </div>
-    </div>
-
-    <div class="sims" id="simList"></div>
-  </section>
-
-  <section id="coding" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>💻 프로그램 수업 (바이브 코딩)</h2>
-        <p class="lead2">AI와 함께 말로 설명하며 웹 앱과 시뮬레이션을 직접 만들고 배포하는 수업 자료입니다.</p>
-      </div>
-      <span class="section-pill">AI · GitHub Pages 실습</span>
-    </div>
-    <div class="lessons" id="lessonList">
-      <div class="empty">수업 자료를 불러오는 중입니다.</div>
-    </div>
-  </section>
-
-  <section id="about" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>👋 연구실 소개</h2>
-        <p class="lead2">학생들의 눈높이에서 과학의 즐거움을 디자인합니다.</p>
-      </div>
-    </div>
-    <div class="about">
-      <div class="avatar" aria-hidden="true">👨‍🏫</div>
+  <!-- Section 1: My Dream -->
+  <section id="dream" class="hub-section bf-reveal">
+    <div class="sec-head">
       <div>
-        <h3 class="about-title">Beflower · 중학교 과학 교사</h3>
-        <p>AI와 함께 바이브 코딩으로 수업용 웹 시뮬레이션과 디지털 학습 도구를 만들고 있습니다. 학생들이 공식을 외우기보다 개념을 직접 조작하며 스스로 원리를 발견하도록 돕는 것이 목표입니다.</p>
-        <div class="about-pillars">
-          <span class="about-pillar">🔬 직접 조작하는 과학 실험</span>
-          <span class="about-pillar">🤖 AI 바이브 코딩 교육</span>
-          <span class="about-pillar">🌗 다크모드 · 모바일 완벽 지원</span>
+        <span class="sec-kicker">MY DREAM &amp; VISION</span>
+        <h2>✨ 나의 꿈: 기술과 배움으로 세상을 연결하는 사람</h2>
+        <p class="sec-desc">프로그램 수업을 통해 배운 AI·웹·GitHub 기술을 바탕으로, 내가 이루고 싶은 세 가지 비전과 나만의 선언문을 만들어 보세요.</p>
+      </div>
+    </div>
+
+    <div class="dream-grid">
+      <article class="dream-card active" tabindex="0" data-dream="edu">
+        <div class="dream-icon">🔬</div>
+        <h3>모두에게 열린 과학·디지털 교실</h3>
+        <p>어려운 과학 원리와 코딩을 누구나 눈으로 보고 손으로 실험하며 배울 수 있는 무료 웹 시뮬레이션과 교육 콘텐츠를 만듭니다.</p>
+        <div class="dream-tags">
+          <span class="dream-tag">SDG 4 양질의 교육</span>
+          <span class="dream-tag">SDG 10 불평등 감소</span>
         </div>
-        <div class="links">
-          <a href="https://github.com/YangSeonghwa" target="_blank" rel="noopener">🐙 GitHub 프로필</a>
-          <a href="https://github.com/YangSeonghwa/education" target="_blank" rel="noopener">📂 education 저장소</a>
-          <a href="templates/simulation-template.html">🎨 디자인 템플릿 미리보기</a>
+      </article>
+      <article class="dream-card" tabindex="0" data-dream="eco">
+        <div class="dream-icon">🌱</div>
+        <h3>지속가능한 지구를 위한 작은 프로그램</h3>
+        <p>에너지 절약, 자원 순환, 기후 데이터 시각화처럼 일상과 학교에서 바로 실천할 수 있는 친환경 웹 도구를 설계합니다.</p>
+        <div class="dream-tags">
+          <span class="dream-tag">SDG 12 책임 있는 소비</span>
+          <span class="dream-tag">SDG 13 기후 변화 대응</span>
+        </div>
+      </article>
+      <article class="dream-card" tabindex="0" data-dream="partner">
+        <div class="dream-icon">🤝</div>
+        <h3>함께 만들고 나누는 오픈소스 파트너</h3>
+        <p>혼자만의 결과물로 끝내지 않고 GitHub Pages로 세상에 공개하며, 더 많은 사람과 아이디어를 연결하고 실행력을 높입니다.</p>
+        <div class="dream-tags">
+          <span class="dream-tag">SDG 9 산업·혁신</span>
+          <span class="dream-tag">SDG 17 파트너십</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="dream-builder" aria-label="나의 꿈 선언문 빌더">
+      <div class="builder-controls">
+        <div>
+          <label for="dreamField">1. 내가 즐겁고 잘하고 싶은 분야</label>
+          <select id="dreamField">
+            <option value="과학 시뮬레이션과 디지털 교육">과학 시뮬레이션과 디지털 교육</option>
+            <option value="AI와 웹 프로그래밍">AI와 웹 프로그래밍</option>
+            <option value="기후·환경 문제 해결">기후·환경 문제 해결</option>
+            <option value="모두를 위한 공익 디자인">모두를 위한 공익 디자인</option>
+          </select>
+        </div>
+        <div>
+          <label for="dreamSdgSelect">2. 연결할 핵심 UN SDG 목표</label>
+          <select id="dreamSdgSelect">
+            <option value="SDG 4 (모두를 위한 양질의 교육)">SDG 4 · 모두를 위한 양질의 교육</option>
+            <option value="SDG 7 (모두를 위한 깨끗한 에너지)">SDG 7 · 모두를 위한 깨끗한 에너지</option>
+            <option value="SDG 11 (지속가능한 도시와 공동체)">SDG 11 · 지속가능한 도시와 공동체</option>
+            <option value="SDG 12 (지속가능한 소비와 생산)">SDG 12 · 지속가능한 소비와 생산</option>
+            <option value="SDG 13 (기후 변화와 대응)">SDG 13 · 기후 변화와 대응</option>
+            <option value="SDG 17 (목표 달성을 위한 글로벌 파트너십)">SDG 17 · 목표 달성을 위한 파트너십</option>
+          </select>
+        </div>
+        <div>
+          <label for="dreamPromise">3. 나의 실행 다짐 한 줄</label>
+          <input type="text" id="dreamPromise" maxlength="90" value="작은 코드 한 줄로도 누군가의 배움과 지구의 내일을 밝히겠습니다.">
+        </div>
+      </div>
+
+      <div class="dream-preview" aria-live="polite">
+        <div>
+          <span class="dream-preview-badge">🌟 나의 꿈 × SDGs 비전 카드</span>
+          <p class="dream-preview-quote" id="dreamQuoteOutput"></p>
+        </div>
+        <div class="dream-preview-actions">
+          <button type="button" class="btn-soft btn-accent" id="saveDreamBtn">💾 브라우저에 저장</button>
+          <button type="button" class="btn-soft" id="copyDreamBtn">📋 선언문 복사</button>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- Section 2: UN SDGs 17 Goals -->
+  <section id="sdgs" class="hub-section bf-reveal">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">UN SUSTAINABLE DEVELOPMENT GOALS</span>
+        <h2>🌍 UN 지속가능발전목표(SDGs) 17개 목표 탐색기</h2>
+        <p class="sec-desc">2030년까지 "아무도 뒤에 남겨두지 않는다(Leave No One Behind)"는 약속을 이루기 위한 17개 목표와 각 목표의 실행 강화 전략을 클릭해 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="pillarFilters" role="tablist" aria-label="SDGs 5Ps 영역 필터">
+      <button type="button" class="filter-btn active" data-pillar="all">전체 (17)</button>
+      <button type="button" class="filter-btn" data-pillar="People">👥 사람 (People)</button>
+      <button type="button" class="filter-btn" data-pillar="Prosperity">📈 번영 (Prosperity)</button>
+      <button type="button" class="filter-btn" data-pillar="Planet">🌿 지구 (Planet)</button>
+      <button type="button" class="filter-btn" data-pillar="Peace">🕊️ 평화 (Peace)</button>
+      <button type="button" class="filter-btn" data-pillar="Partnership">🤝 파트너십 (Partnership)</button>
+    </div>
+
+    <div class="sdg-grid" id="sdgGrid"></div>
+
+    <div class="sdg-detail-panel" id="sdgDetailPanel" aria-live="polite">
+      <div>
+        <div class="sdg-detail-head">
+          <div class="sdg-badge-lg" id="detailBadge">17</div>
+          <div>
+            <h3 id="detailTitle">SDG 17 · 목표 달성을 위한 파트너십</h3>
+            <span class="dream-tag" id="detailPillar">🤝 파트너십 (Partnership)</span>
+          </div>
+        </div>
+        <p class="sdg-detail-desc" id="detailDesc"></p>
+      </div>
+      <div class="impl-box">
+        <h4>🚀 구현 및 실행 강화 전략 (Means of Implementation)</h4>
+        <ul class="impl-list" id="detailImplList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Means of Implementation -->
+  <section id="implementation" class="hub-section bf-reveal">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">STRENGTHENING IMPLEMENTATION</span>
+        <h2>🚀 SDGs 구현 및 실행 강화의 5대 핵심 축 (SDG 17)</h2>
+        <p class="sec-desc">목표를 세우는 것만큼 중요한 것은 '어떻게 실제로 구현하고 실행력을 높일 것인가'입니다. UN은 5가지 핵심 실행 수단을 강조합니다.</p>
+      </div>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h4>💰 1. 재원 (Finance)</h4>
+        <p>지속가능한 프로젝트와 공공 교육·친환경 인프라에 필요한 자원을 투명하고 효율적으로 연결합니다.</p>
+      </div>
+      <div class="pillar-card">
+        <h4>💻 2. 과학기술 (Technology)</h4>
+        <p>AI, 오픈소스 소프트웨어, 웹 시뮬레이션 등 디지털 기술을 누구나 활용할 수 있도록 확산합니다.</p>
+      </div>
+      <div class="pillar-card">
+        <h4>🎓 3. 역량 강화 (Capacity)</h4>
+        <p>학생과 시민이 스스로 문제를 정의하고 해결할 수 있도록 디지털 리터러시와 교육 역량을 기릅니다.</p>
+      </div>
+      <div class="pillar-card">
+        <h4>⚖️ 4. 공정한 제도 (Policy)</h4>
+        <p>지역·국가 간 격차를 줄이고, 데이터 기반의 투명한 정책과 개방형 표준을 마련합니다.</p>
+      </div>
+      <div class="pillar-card">
+        <h4>🤝 5. 다자간 파트너십 (Partnership)</h4>
+        <p>학교·교사·학생·개발자·지역사회가 함께 협력하여 작은 실천을 큰 변화로 확장합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Action Tracker -->
+  <section id="action-lab" class="hub-section bf-reveal">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">ACTION TRACKER</span>
+        <h2>⚡ 나의 SDGs 실행 강화 미션 트래커</h2>
+        <p class="sec-desc">오늘 내가 바로 실천할 수 있는 미션을 체크하고, 나의 작은 행동이 만드는 변화를 실시간으로 확인해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="action-lab">
+      <div class="mission-list" id="missionList"></div>
+
+      <div class="impact-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:16px;">실천 달성률</strong>
+          <strong id="missionPercent" style="font-size:20px;color:var(--bf-main);">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="missionBarWrap">
+          <div class="progress-fill" id="missionProgress"></div>
+        </div>
+        <div class="impact-metrics">
+          <div class="impact-metric">
+            <strong id="impactCo2">0 kg</strong>
+            <span>연간 CO₂ 감축 추정</span>
+          </div>
+          <div class="impact-metric">
+            <strong id="impactScore">0 pt</strong>
+            <span>SDGs 실행 임팩트</span>
+          </div>
+        </div>
+        <p id="impactMessage" style="font-size:13.5px;color:var(--bf-sub);margin:0 0 14px;">미션을 체크하면 나만의 SDGs 실행 임팩트가 계산됩니다.</p>
+        <button type="button" class="btn-outline" id="resetMissionsBtn">↺ 미션 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Science Simulations Archive -->
+  <section id="sims" class="hub-section bf-reveal">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">BEFLOWER SCIENCE LAB</span>
+        <h2>🧪 Beflower 과학 시뮬레이션 아카이브</h2>
+        <p class="sec-desc">SDG 4(양질의 교육) 실천의 일환으로 제작한 중학교 학년별 인터랙티브 과학 시뮬레이션 모음입니다.</p>
+      </div>
+    </div>
+
+    <div class="sim-toolbar">
+      <div class="filter-bar" id="gradeFilters" style="margin-bottom:0;">
+        <button type="button" class="filter-btn active" data-grade="all">전체 학년</button>
+        <button type="button" class="filter-btn" data-grade="1">중학교 1학년</button>
+        <button type="button" class="filter-btn" data-grade="2">중학교 2학년</button>
+      </div>
+      <input type="search" id="simSearch" class="sim-search" placeholder="시뮬레이션 제목·키워드 검색..." aria-label="과학 시뮬레이션 검색">
+    </div>
+
+    <div class="sims-grid" id="simsGrid"></div>
   </section>
 </main>
 
 <footer class="bf-footer">
   <div class="bf-footer-inner">
-    <div class="bf-footer-links">
-      <a href="index.html">🏠 홈</a>
+    <p><strong>🌸 Beflower의 프로그램 수업 종합 웹페이지</strong> · 나의 꿈 &amp; UN 지속가능발전목표(SDGs) 구현·실행 강화</p>
+    <p>
+      <a href="#dream">✨ 나의 꿈</a> ·
+      <a href="#sdgs">🌍 UN SDGs</a> ·
+      <a href="#action-lab">⚡ 실행 강화</a> ·
       <a href="#sims">🧪 과학 시뮬레이션</a>
-      <a href="#coding">💻 프로그램 수업</a>
-      <a href="templates/simulation-template.html">🎨 템플릿</a>
-      <a href="https://github.com/YangSeonghwa/YangSeonghwa.github.io" target="_blank" rel="noopener">GitHub 저장소</a>
-    </div>
-    <div>© <span id="y"></span> Beflower · AI와 함께 만드는 과학·프로그램 수업 연구실</div>
+    </p>
+    <p>&copy; <span id="footerYear"></span> Beflower · Built for GitHub Pages</p>
   </div>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* ==========================================================================
-   1. Theme Toggle (Light / Dark Mode with Persistence & OS Sync)
-   ========================================================================== */
-const $ = id => document.getElementById(id);
+(function() {
+  // 1. Theme Toggle
+  var themeBtn = document.getElementById("themeToggle");
+  var themeIcon = document.getElementById("themeIcon");
+  var themeLabel = document.getElementById("themeLabel");
 
-function getActiveTheme() {
-  return document.documentElement.getAttribute("data-bf-theme") === "dark" ? "dark" : "light";
-}
-
-function applyTheme(theme, save = true) {
-  const root = document.documentElement;
-  root.setAttribute("data-bf-theme", theme);
-  root.classList.toggle("bf-theme-dark", theme === "dark");
-  root.classList.toggle("bf-theme-light", theme !== "dark");
-  if (document.body) {
-    document.body.classList.toggle("bf-theme-dark", theme === "dark");
+  function syncThemeUI() {
+    var isDark = document.documentElement.classList.contains("bf-theme-dark");
+    themeIcon.textContent = isDark ? "☀️" : "🌙";
+    themeLabel.textContent = isDark ? "라이트" : "다크";
   }
-  const icon = $("themeIcon");
-  const label = $("themeLabel");
-  const btn = $("themeToggle");
-  if (icon && label && btn) {
-    if (theme === "dark") {
-      icon.textContent = "☀️";
-      label.textContent = "라이트";
-      btn.setAttribute("aria-label", "라이트 모드로 전환");
-      btn.setAttribute("aria-pressed", "true");
-    } else {
-      icon.textContent = "🌙";
-      label.textContent = "다크";
-      btn.setAttribute("aria-label", "다크 모드로 전환");
-      btn.setAttribute("aria-pressed", "false");
+  syncThemeUI();
+
+  themeBtn.addEventListener("click", function() {
+    var isDark = document.documentElement.classList.toggle("bf-theme-dark");
+    document.documentElement.classList.toggle("bf-theme-light", !isDark);
+    document.documentElement.setAttribute("data-bf-theme", isDark ? "dark" : "light");
+    try { localStorage.setItem("bf-theme", isDark ? "dark" : "light"); } catch (e) {}
+    syncThemeUI();
+  });
+
+  // 2. Toast helper
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  // 3. Dream Cards & Builder
+  var dreamCards = document.querySelectorAll(".dream-card");
+  var dreamField = document.getElementById("dreamField");
+  var dreamSdgSelect = document.getElementById("dreamSdgSelect");
+  var dreamPromise = document.getElementById("dreamPromise");
+  var dreamQuoteOutput = document.getElementById("dreamQuoteOutput");
+
+  var dreamPresets = {
+    edu: {
+      field: "과학 시뮬레이션과 디지털 교육",
+      sdg: "SDG 4 (모두를 위한 양질의 교육)",
+      promise: "누구나 무료로 실험하고 배우는 열린 과학·코딩 웹 교실을 만들겠습니다."
+    },
+    eco: {
+      field: "기후·환경 문제 해결",
+      sdg: "SDG 13 (기후 변화와 대응)",
+      promise: "데이터와 작은 웹 도구로 일상 속 탄소 감축과 자원 순환을 실천하겠습니다."
+    },
+    partner: {
+      field: "AI와 웹 프로그래밍",
+      sdg: "SDG 17 (목표 달성을 위한 글로벌 파트너십)",
+      promise: "배운 기술을 오픈소스로 공유하고 함께 성장하는 협력 생태계를 넓히겠습니다."
     }
+  };
+
+  function renderDreamQuote() {
+    var f = dreamField.value;
+    var s = dreamSdgSelect.value;
+    var p = dreamPromise.value.trim() || "오늘의 작은 실천으로 지속가능한 내일을 만들겠습니다.";
+    dreamQuoteOutput.innerHTML =
+      "나는 <strong>" + f + "</strong>에 대한 열정으로<br>" +
+      "<strong>" + s + "</strong> 실현에 동참합니다.<br>" +
+      "“" + p.replace(/</g, "&lt;").replace(/>/g, "&gt;") + "”";
   }
-  if (save) {
-    try { localStorage.setItem("bf-theme", theme); } catch (e) {}
-  }
-}
 
-applyTheme(getActiveTheme(), false);
+  try {
+    var savedDream = JSON.parse(localStorage.getItem("bf-my-dream") || "null");
+    if (savedDream) {
+      if (savedDream.field) dreamField.value = savedDream.field;
+      if (savedDream.sdg) dreamSdgSelect.value = savedDream.sdg;
+      if (savedDream.promise) dreamPromise.value = savedDream.promise;
+    }
+  } catch (e) {}
 
-if ($("themeToggle")) {
-  $("themeToggle").addEventListener("click", () => {
-    applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
-  });
-}
-
-if (window.matchMedia) {
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
-    try {
-      if (!localStorage.getItem("bf-theme")) {
-        applyTheme(e.matches ? "dark" : "light", false);
+  dreamCards.forEach(function(card) {
+    card.addEventListener("click", function() {
+      dreamCards.forEach(function(c) { c.classList.remove("active"); });
+      card.classList.add("active");
+      var preset = dreamPresets[card.getAttribute("data-dream")];
+      if (preset) {
+        dreamField.value = preset.field;
+        dreamSdgSelect.value = preset.sdg;
+        dreamPromise.value = preset.promise;
+        renderDreamQuote();
       }
-    } catch (err) {}
-  });
-}
-
-/* ==========================================================================
-   2. Science Simulations Dynamic Hub (sims.json)
-   ========================================================================== */
-/* 새 시뮬레이션은 sims.json 에 한 줄만 추가하면 됩니다.
-   { "grade":1, "area":"물리", "title":"제목", "desc":"한 줄 설명", "url":"grade1/force/index.html" } */
-let SIMS = [];
-const AREAS = ["물리", "화학", "생명", "지구과학"];
-const ICON = { "물리": "⚡", "화학": "⚗️", "생명": "🌱", "지구과학": "🪐" };
-let g = 0, a = "전체", q = "";
-
-function chip(parent, label, on, fn) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = label;
-  if (on) b.className = "on";
-  b.setAttribute("aria-pressed", on ? "true" : "false");
-  b.onclick = fn;
-  parent.appendChild(b);
-}
-
-function render() {
-  const gf = $("gradeFilter");
-  const af = $("areaFilter");
-  gf.innerHTML = '<span class="filter-label">학년</span>';
-  af.innerHTML = '<span class="filter-label">영역</span>';
-
-  [[0, "전체 학년"], [1, "중1"], [2, "중2"], [3, "중3"]].forEach(([v, l]) =>
-    chip(gf, l, g === v, () => { g = v; render(); })
-  );
-  ["전체", ...AREAS].forEach(v =>
-    chip(af, (ICON[v] || "✨") + " " + v, a === v, () => { a = v; render(); })
-  );
-
-  document.querySelectorAll(".grade").forEach(el => {
-    const gr = +el.dataset.grade;
-    el.classList.toggle("is-selected", g === gr);
-    el.querySelector(".cnt").textContent = SIMS.filter(s => s.grade === gr).length;
+    });
   });
 
-  const kw = q.trim().toLowerCase();
-  const list = SIMS.filter(s => {
-    const matchGrade = !g || s.grade === g;
-    const matchArea = a === "전체" || s.area === a;
-    const matchKw = !kw ||
-      (s.title && s.title.toLowerCase().includes(kw)) ||
-      (s.desc && s.desc.toLowerCase().includes(kw)) ||
-      (s.area && s.area.toLowerCase().includes(kw));
-    return matchGrade && matchArea && matchKw;
+  [dreamField, dreamSdgSelect, dreamPromise].forEach(function(el) {
+    el.addEventListener("input", renderDreamQuote);
+    el.addEventListener("change", renderDreamQuote);
+  });
+  renderDreamQuote();
+
+  document.getElementById("saveDreamBtn").addEventListener("click", function() {
+    try {
+      localStorage.setItem("bf-my-dream", JSON.stringify({
+        field: dreamField.value,
+        sdg: dreamSdgSelect.value,
+        promise: dreamPromise.value.trim()
+      }));
+      showToast("✨ 나의 꿈 비전이 저장되었습니다!");
+    } catch (e) {
+      showToast("저장에 실패했습니다.");
+    }
   });
 
-  const countPill = $("simResultCount");
-  if (countPill) {
-    countPill.textContent = `실험실 ${list.length}개 표시 중`;
+  document.getElementById("copyDreamBtn").addEventListener("click", function() {
+    var text = dreamQuoteOutput.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("📋 꿈 선언문이 클립보드에 복사되었습니다!");
+      });
+    } else {
+      showToast("선언문을 확인하고 복사해 주세요.");
+    }
+  });
+
+  // 4. UN SDGs 17 Goals Data & Explorer
+  var SDGS = [
+    { n: 1, title: "빈곤 종식", pillar: "People", color: "#E5243B", desc: "모든 형태의 빈곤을 종식하고 사회적 안전망을 강화합니다.", impl: ["취약계층을 위한 공공 디지털·금융 접근성 확대", "지역사회 기반의 자립 지원 프로그램과 자원 연계"] },
+    { n: 2, title: "기아 종식", pillar: "People", color: "#DDA63A", desc: "기아를 끝내고 식량 안보와 지속가능한 농업을 달성합니다.", impl: ["급식 잔반 줄이기 데이터 기록으로 음식 낭비 감소", "친환경·지역 농산물 소비 촉진 캠페인"] },
+    { n: 3, title: "건강과 웰빙", pillar: "People", color: "#4C9F38", desc: "모든 연령층의 건강한 삶과 웰빙을 증진합니다.", impl: ["정신·신체 건강 자가 점검 웹 도구 보급", "보편적 의료 접근성과 예방 교육 강화"] },
+    { n: 4, title: "양질의 교육", pillar: "People", color: "#C5192D", desc: "모두를 위한 포용적이고 공평한 양질의 교육과 평생학습 기회를 보장합니다.", impl: ["무료 웹 시뮬레이션·오픈소스 학습 자료 공개", "AI·디지털 리터러시 교육으로 학습 격차 해소"] },
+    { n: 5, title: "성평등", pillar: "People", color: "#FF3A21", desc: "성평등을 달성하고 모든 여성과 여아의 권익을 신장합니다.", impl: ["STEM·코딩 교육에서 모두에게 동등한 참여 기회 보장", "편견 없는 언어와 포용적 디지털 환경 조성"] },
+    { n: 6, title: "깨끗한 물과 위생", pillar: "Planet", color: "#26BDE2", desc: "모두를 위한 물과 위생의 이용가능성과 지속가능한 관리를 보장합니다.", impl: ["학교·가정 내 물 절약 습관 트래킹", "수질 오염 예방을 위한 과학 탐구 및 데이터 공유"] },
+    { n: 7, title: "깨끗한 에너지", pillar: "Prosperity", color: "#FCC30B", desc: "적정 가격의 신뢰할 수 있고 지속가능한 현대적 에너지에 대한 접근을 보장합니다.", impl: ["빈 교실 소등·디지털 절전 모드 생활화", "태양광·풍력 등 재생에너지 원리 시뮬레이션 교육"] },
+    { n: 8, title: "양질의 일자리와 경제성장", pillar: "Prosperity", color: "#A21942", desc: "포용적이고 지속가능한 경제성장 및 모두를 위한 양질의 일자리를 증진합니다.", impl: ["미래 디지털 역량과 창의적 문제해결 교육 강화", "공정하고 안전한 노동 가치 존중 문화 확산"] },
+    { n: 9, title: "산업·혁신과 사회기반시설", pillar: "Prosperity", color: "#FD6925", desc: "회복력 있는 인프라를 구축하고 포용적·지속가능한 산업화와 혁신을 촉진합니다.", impl: ["GitHub·웹 기술을 활용한 개방형 소프트웨어 혁신", "누구나 접근 가능한 디지털 공공 인프라 확대"] },
+    { n: 10, title: "불평등 감소", pillar: "Prosperity", color: "#DD1367", desc: "국내 및 국가 간 불평등을 감소시킵니다.", impl: ["웹 접근성(다크 모드·모바일·오프라인 안전) 준수", "정보·교육 기회의 지역 격차를 줄이는 온라인 허브 운영"] },
+    { n: 11, title: "지속가능한 도시와 공동체", pillar: "Prosperity", color: "#FD9D24", desc: "포용적이고 안전하며 회복력 있는 지속가능한 도시와 주거지를 만듭니다.", impl: ["대중교통·자전거 이용 장려 및 안전한 통학로 제안", "지역 공동체 문제를 해결하는 시민 참여 프로젝트"] },
+    { n: 12, title: "책임 있는 소비와 생산", pillar: "Planet", color: "#BF8B2E", desc: "지속가능한 소비와 생산 양식을 보장합니다.", impl: ["일회용품 줄이기 및 올바른 분리배출 안내 서비스", "필요한 만큼만 소비하고 오래 쓰는 순환 경제 실천"] },
+    { n: 13, title: "기후 변화와 대응", pillar: "Planet", color: "#3F7E44", desc: "기후변화와 그 영향에 대처하기 위한 긴급 행동을 취합니다.", impl: ["탄소 발자국 계산 및 일상 감축 미션 실행", "기후·천문·지구과학 데이터 기반의 환경 감수성 교육"] },
+    { n: 14, title: "해양 생태계 보전", pillar: "Planet", color: "#0A97D9", desc: "지속가능발전을 위한 대양, 바다, 해양자원을 보전하고 지속가능하게 이용합니다.", impl: ["미세플라스틱 저감 캠페인과 해양 환경 보호 실천", "해양 산성화·기후 변화 연계 탐구 활동"] },
+    { n: 15, title: "육상 생태계 보전", pillar: "Planet", color: "#56C02B", desc: "육상 생태계를 보호·복원하고 생물다양성 손실을 중단시킵니다.", impl: ["종이 사용 줄이기(디지털 학습지 활용)로 산림 보호", "우리 동네 생물다양성 관찰 및 기록 공유"] },
+    { n: 16, title: "평화·정의와 제도", pillar: "Peace", color: "#00689D", desc: "평화롭고 포용적인 사회를 증진하고 모두에게 정의와 효과적인 제도를 제공합니다.", impl: ["존중과 배려의 온라인 소통·저작권 윤리 준수", "투명한 정보 공개와 민주적 의사결정 참여"] },
+    { n: 17, title: "목표 달성을 위한 파트너십", pillar: "Partnership", color: "#19486A", desc: "지속가능발전을 위한 글로벌 파트너십을 활성화하고 이행 수단(재원·기술·역량·제도)을 강화합니다.", impl: ["재원·기술·역량·정책·파트너십 5대 실행 수단의 통합 강화", "오픈소스·GitHub Pages 기반 지식 공유와 협업 네트워크 구축"] }
+  ];
+
+  var pillarLabelMap = {
+    People: "👥 사람 (People)",
+    Prosperity: "📈 번영 (Prosperity)",
+    Planet: "🌿 지구 (Planet)",
+    Peace: "🕊️ 평화 (Peace)",
+    Partnership: "🤝 파트너십 (Partnership)"
+  };
+
+  var sdgGrid = document.getElementById("sdgGrid");
+  var activePillar = "all";
+  var activeSdgNum = 17;
+
+  function renderSdgDetail(num) {
+    var item = SDGS.find(function(s) { return s.n === num; }) || SDGS[16];
+    activeSdgNum = item.n;
+    var badge = document.getElementById("detailBadge");
+    badge.textContent = item.n;
+    badge.style.background = item.color;
+    document.getElementById("detailTitle").textContent = "SDG " + item.n + " · " + item.title;
+    document.getElementById("detailPillar").textContent = pillarLabelMap[item.pillar];
+    document.getElementById("detailDesc").textContent = item.desc;
+    var list = document.getElementById("detailImplList");
+    list.innerHTML = item.impl.map(function(txt) { return "<li>" + txt + "</li>"; }).join("");
   }
 
-  const box = $("simList");
-  box.innerHTML = "";
-  if (!list.length) {
-    box.style.display = "block";
-    box.innerHTML = '<div class="empty">🌱 조건에 맞는 시뮬레이션이 아직 없어요.<br>다른 학년이나 영역을 선택하거나 검색어를 지워 보세요!</div>';
-  } else {
-    box.style.display = "grid";
-    list.forEach((s, idx) => {
-      const el = document.createElement("a");
-      el.className = "sim";
-      el.href = s.url;
-      el.style.animationDelay = `${Math.min(idx * 45, 250)}ms`;
-      el.innerHTML = `
-        <div>
-          <div class="sim-tags">
-            <span class="tag ${s.area}">${ICON[s.area] || "🔬"} ${s.area}</span>
-            <span class="tag grade-tag">중학교 ${s.grade}학년</span>
-          </div>
-          <h4></h4>
-          <p></p>
-        </div>
-        <div class="sim-footer">
-          <span>실험실 열기</span>
-          <span class="sim-arrow" aria-hidden="true">↗</span>
-        </div>
-      `;
-      el.querySelector("h4").textContent = s.title;
-      el.querySelector("p").textContent = s.desc || "";
-      box.appendChild(el);
+  function renderSdgGrid() {
+    var filtered = SDGS.filter(function(s) {
+      return activePillar === "all" || s.pillar === activePillar;
+    });
+    sdgGrid.innerHTML = filtered.map(function(s) {
+      var isAct = s.n === activeSdgNum ? " active" : "";
+      return '<button type="button" class="sdg-tile' + isAct + '" data-sdg="' + s.n + '" style="background:' + s.color + ';">' +
+        '<span class="sdg-num">' + s.n + '</span>' +
+        '<div><div class="sdg-title">' + s.title + '</div><div class="sdg-pillar-mini">' + s.pillar + '</div></div>' +
+      '</button>';
+    }).join("");
+
+    sdgGrid.querySelectorAll(".sdg-tile").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var n = Number(btn.getAttribute("data-sdg"));
+        renderSdgDetail(n);
+        renderSdgGrid();
+      });
     });
   }
-}
 
-document.querySelectorAll(".grade").forEach(el =>
-  el.addEventListener("click", () => {
-    g = +el.dataset.grade;
-    a = "전체";
-    render();
-  })
-);
-
-const searchInput = $("simSearch");
-const searchClear = $("simSearchClear");
-if (searchInput && searchClear) {
-  searchInput.addEventListener("input", e => {
-    q = e.target.value || "";
-    searchClear.classList.toggle("visible", q.length > 0);
-    render();
+  document.getElementById("pillarFilters").addEventListener("click", function(e) {
+    var btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll("#pillarFilters .filter-btn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    activePillar = btn.getAttribute("data-pillar");
+    renderSdgGrid();
   });
-  searchClear.addEventListener("click", () => {
-    q = "";
-    searchInput.value = "";
-    searchClear.classList.remove("visible");
-    searchInput.focus();
-    render();
+
+  renderSdgDetail(17);
+  renderSdgGrid();
+
+  // 5. Action Tracker
+  var MISSIONS = [
+    { id: "m1", title: "💡 빈 교실 소등 & 화면 절전 모드 켜기", sub: "SDG 7·13 | 불필요한 대기전력과 디스플레이 소비전력 줄이기", co2: 18, pts: 20 },
+    { id: "m2", title: "🍚 급식 잔반 제로(Zero Waste) 실천하기", sub: "SDG 2·12 | 먹을 만큼만 담고 음식물 쓰레기 줄이기", co2: 24, pts: 20 },
+    { id: "m3", title: "♻️ 개인 텀블러 사용 & 올바른 분리배출", sub: "SDG 12·14 | 일회용 플라스틱 줄이고 자원 순환 돕기", co2: 15, pts: 15 },
+    { id: "m4", title: "💻 내가 만든 웹페이지·지식을 무료로 공유하기", sub: "SDG 4·17 | GitHub Pages와 오픈소스로 배움의 장벽 낮추기", co2: 5, pts: 25 },
+    { id: "m5", title: "🚲 가까운 거리는 걷거나 자전거·대중교통 이용", sub: "SDG 11·13 | 수송 부문 온실가스 감축과 건강한 생활", co2: 32, pts: 20 },
+    { id: "m6", title: "📢 친구·가족과 SDGs 목표 1가지 이야기 나누기", sub: "SDG 16·17 | 인식 확산과 지역사회 파트너십 시작하기", co2: 4, pts: 15 }
+  ];
+
+  var missionState = {};
+  try { missionState = JSON.parse(localStorage.getItem("bf-sdg-missions") || "{}"); } catch (e) {}
+
+  var missionListEl = document.getElementById("missionList");
+  function renderMissions() {
+    var doneCount = 0;
+    var totalCo2 = 0;
+    var totalPts = 0;
+
+    missionListEl.innerHTML = MISSIONS.map(function(m) {
+      var checked = Boolean(missionState[m.id]);
+      if (checked) {
+        doneCount++;
+        totalCo2 += m.co2;
+        totalPts += m.pts;
+      }
+      return '<label class="mission-item' + (checked ? " done" : "") + '">' +
+        '<input type="checkbox" data-mid="' + m.id + '"' + (checked ? " checked" : "") + '>' +
+        '<div><div class="mission-title">' + m.title + '</div><div class="mission-sub">' + m.sub + '</div></div>' +
+      '</label>';
+    }).join("");
+
+    var pct = Math.round((doneCount / MISSIONS.length) * 100);
+    document.getElementById("missionPercent").textContent = pct + "%";
+    document.getElementById("missionProgress").style.width = pct + "%";
+    document.getElementById("missionBarWrap").setAttribute("aria-valuenow", String(pct));
+    document.getElementById("impactCo2").textContent = totalCo2 + " kg";
+    document.getElementById("impactScore").textContent = totalPts + " pt";
+    document.getElementById("heroMissionStat").textContent = doneCount + "/" + MISSIONS.length;
+
+    var msg = "미션을 체크하면 나만의 SDGs 실행 임팩트가 계산됩니다.";
+    if (doneCount > 0 && doneCount < MISSIONS.length) {
+      msg = "좋아요! " + doneCount + "개의 실천이 지구를 조금 더 지속가능하게 만들고 있습니다.";
+    } else if (doneCount === MISSIONS.length) {
+      msg = "🎉 모든 SDGs 실행 미션을 달성했습니다! 지속가능한 미래의 주역입니다.";
+    }
+    document.getElementById("impactMessage").textContent = msg;
+  }
+
+  missionListEl.addEventListener("change", function(e) {
+    if (e.target && e.target.matches("input[data-mid]")) {
+      var id = e.target.getAttribute("data-mid");
+      missionState[id] = e.target.checked;
+      try { localStorage.setItem("bf-sdg-missions", JSON.stringify(missionState)); } catch (err) {}
+      renderMissions();
+    }
   });
-}
 
-$("y").textContent = new Date().getFullYear();
-render();
+  document.getElementById("resetMissionsBtn").addEventListener("click", function() {
+    missionState = {};
+    try { localStorage.removeItem("bf-sdg-missions"); } catch (err) {}
+    renderMissions();
+    showToast("미션 기록이 초기화되었습니다.");
+  });
+  renderMissions();
 
-fetch("sims.json", { cache: "no-cache" })
-  .then(r => r.json())
-  .then(d => {
-    SIMS = Array.isArray(d) ? d : [];
-    if ($("statSimCount")) $("statSimCount").textContent = SIMS.length;
-    render();
-  })
-  .catch(() => {});
+  // 6. Load sims.json for Science Archive
+  var allSims = [];
+  var activeGrade = "all";
+  var simSearchInput = document.getElementById("simSearch");
+  var simsGridEl = document.getElementById("simsGrid");
 
-/* ==========================================================================
-   3. Programming Lessons (lessons.json)
-   ========================================================================== */
-fetch("lessons.json", { cache: "no-cache" })
-  .then(r => r.json())
-  .then(list => {
-    const box = $("lessonList");
-    if (!Array.isArray(list) || !list.length) {
-      box.innerHTML = '<div class="empty">아직 올라온 수업 자료가 없어요.</div>';
+  function renderSims() {
+    var q = simSearchInput.value.trim().toLowerCase();
+    var filtered = allSims.filter(function(item) {
+      var gradeOk = activeGrade === "all" || String(item.grade) === activeGrade;
+      var textOk = !q || (item.title + " " + item.desc + " " + item.area).toLowerCase().includes(q);
+      return gradeOk && textOk;
+    });
+
+    if (!filtered.length) {
+      simsGridEl.innerHTML = '<p style="color:var(--bf-sub);grid-column:1/-1;">조건에 맞는 시뮬레이션이 없습니다.</p>';
       return;
     }
-    if ($("statLessonCount")) $("statLessonCount").textContent = list.length;
-    box.innerHTML = "";
-    list.forEach((l, idx) => {
-      const el = document.createElement("a");
-      el.className = "lesson";
-      el.href = l.url;
-      el.style.animationDelay = `${Math.min(idx * 60, 240)}ms`;
-      el.innerHTML = `
-        <div>
-          <div class="sim-tags">
-            <span class="tag 코딩">💻 프로그램</span>
-            <span class="tag 발표"></span>
-            ${l.level ? `<span class="tag grade-tag">${l.level}</span>` : ""}
-          </div>
-          <h4></h4>
-          <p></p>
-        </div>
-        <div class="lesson-footer">
-          <span>수업 자료 열기</span>
-          <span class="sim-arrow" aria-hidden="true">→</span>
-        </div>
-      `;
-      el.querySelector(".tag.발표").textContent = l.type || "수업";
-      el.querySelector("h4").textContent = l.title;
-      el.querySelector("p").textContent = l.desc || "";
-      box.appendChild(el);
-    });
-  })
-  .catch(() => {
-    $("lessonList").innerHTML = '<div class="empty">수업 자료를 불러오지 못했어요.</div>';
+
+    simsGridEl.innerHTML = filtered.map(function(s) {
+      return '<a class="sim-card" href="' + s.url + '">' +
+        '<div>' +
+          '<div class="sim-meta">중학교 ' + s.grade + '학년 · ' + s.area + '</div>' +
+          '<h4>' + s.title + '</h4>' +
+          '<p>' + s.desc + '</p>' +
+        '</div>' +
+        '<span class="sim-link">실험실 열기 →</span>' +
+      '</a>';
+    }).join("");
+  }
+
+  document.getElementById("gradeFilters").addEventListener("click", function(e) {
+    var btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll("#gradeFilters .filter-btn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    activeGrade = btn.getAttribute("data-grade");
+    renderSims();
   });
+  simSearchInput.addEventListener("input", renderSims);
 
-
-
-/* ==========================================================================
-   5. Scroll Reveal & Section Quick-Tab Spy (IntersectionObserver)
-   ========================================================================== */
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
+  fetch("sims.json")
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      allSims = Array.isArray(data) ? data : [];
+      document.getElementById("heroSimStat").textContent = String(allSims.length);
+      renderSims();
+    })
+    .catch(function() {
+      simsGridEl.innerHTML = '<p style="color:var(--bf-sub);grid-column:1/-1;">로컬 파일(file://)에서는 시뮬레이션 목록을 불러올 수 없습니다. 웹 서버로 실행해 주세요.</p>';
     });
-  }, { threshold: 0.08 });
 
-  document.querySelectorAll(".bf-reveal").forEach(el => revealObserver.observe(el));
-
-  const tabLinks = document.querySelectorAll(".site-tabs a[data-section]");
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        tabLinks.forEach(link => {
-          link.classList.toggle("is-active", link.dataset.section === id);
-        });
-      }
-    });
-  }, { rootMargin: "-25% 0px -60% 0px" });
-
-  document.querySelectorAll("section.hub-section[id]").forEach(sec => sectionObserver.observe(sec));
-} else {
-  document.querySelectorAll(".bf-reveal").forEach(el => el.classList.add("is-visible"));
-}
+  // 7. Scroll Reveal & Footer Year
+  document.getElementById("footerYear").textContent = String(new Date().getFullYear());
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".bf-reveal").forEach(function(el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".bf-reveal").forEach(function(el) { el.classList.add("is-visible"); });
+  }
+})();
 </script>
 </body>
 </html>
