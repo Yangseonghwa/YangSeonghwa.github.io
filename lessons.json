@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "type": "통합 수업",
+    "level": "중학교 1~3학년",
+    "title": "SDGs와 내 꿈과 흥미를 결합한 홈페이지 만들기",
+    "desc": "나의 꿈과 흥미를 UN 지속가능발전목표(SDGs) 17개 목표와 연결하고, AI 바이브 코딩 프롬프트 생성기·GitHub Pages 배포 가이드·공개 전 안전 점검까지 한 번에 진행하는 통합 프로그램 수업",
+    "url": "programming/sdgs-dream-homepage/index.html"
+  }
+]

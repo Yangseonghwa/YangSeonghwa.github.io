@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDGs와 내 꿈·흥미를 결합한 홈페이지 만들기 | 프로그램 수업 · Beflower</title>
+<meta name="description" content="나의 꿈과 흥미를 UN 지속가능발전목표(SDGs)와 연결하고, AI 바이브 코딩과 GitHub Pages로 나만의 홈페이지를 기획·제작·배포하는 통합 프로그램 수업 페이지">
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem("bf-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-bf-theme", theme);
+      document.documentElement.classList.toggle("bf-theme-dark", theme === "dark");
+      document.documentElement.classList.toggle("bf-theme-light", theme !== "dark");
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/beflower.css">
+<style>
+  a { color: inherit; text-decoration: none; }
+  .lesson-wrap {
+    max-width: var(--bf-max-width);
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+    display: grid;
+    gap: 24px;
+  }
+
+  /* Quick Navigation Pills */
+  .step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-lg);
+    box-shadow: var(--bf-shadow-sm);
+  }
+  .step-nav a {
+    padding: 7px 14px;
+    border-radius: var(--bf-radius-pill);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--bf-sub);
+    background: var(--bf-surface-soft);
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+  }
+  .step-nav a:hover {
+    color: var(--bf-main);
+    border-color: var(--bf-main);
+    background: var(--bf-main-soft);
+  }
+
+  /* Section Card */
+  .sec-card {
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-xl);
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: var(--bf-shadow-sm);
+  }
+  .sec-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--bf-main);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.8vw, 28px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .sec-desc {
+    margin: 0 0 20px;
+    color: var(--bf-sub);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* 4-Step Roadmap */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .roadmap-item {
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 18px;
+    background: var(--bf-surface-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .roadmap-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--bf-main);
+  }
+  .roadmap-item h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .roadmap-item p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--bf-sub);
+    line-height: 1.55;
+  }
+
+  /* Dream & Interest Cards */
+  .dream-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .dream-card {
+    border: 1.5px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 18px;
+    background: var(--bf-surface-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+  .dream-card:hover,
+  .dream-card.active {
+    border-color: var(--bf-main);
+    background: var(--bf-main-soft);
+    transform: translateY(-2px);
+    box-shadow: var(--bf-shadow-md);
+  }
+  .dream-icon { font-size: 28px; margin-bottom: 8px; }
+  .dream-card h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 800; }
+  .dream-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--bf-sub); line-height: 1.5; }
+  .dream-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dream-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--bf-radius-pill);
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    color: var(--bf-ink);
+  }
+
+  /* Builder Form */
+  .builder-box {
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-lg);
+    padding: 20px;
+    background: var(--bf-surface-soft);
+    display: grid;
+    gap: 16px;
+  }
+  .builder-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--bf-ink);
+  }
+  .field-group select,
+  .field-group input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--bf-radius-sm);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface);
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 14px;
+  }
+  .field-group select:focus,
+  .field-group input[type="text"]:focus {
+    outline: none;
+    border-color: var(--bf-main);
+    box-shadow: 0 0 0 3px var(--bf-main-soft);
+  }
+
+  .dream-preview {
+    background: var(--bf-surface);
+    border: 1.5px solid var(--bf-main);
+    border-radius: var(--bf-radius-md);
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .dream-preview-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--bf-main);
+    margin-bottom: 6px;
+  }
+  .dream-preview-quote {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bf-ink);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-bf {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: var(--bf-radius-pill);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface);
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .btn-bf:hover { border-color: var(--bf-main); color: var(--bf-main); }
+  .btn-bf.primary {
+    background: var(--bf-main);
+    border-color: var(--bf-main);
+    color: #fff;
+  }
+  .btn-bf.primary:hover { background: var(--bf-main-dark); color: #fff; }
+
+  /* SDGs Explorer */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface-soft);
+    color: var(--bf-sub);
+    border-radius: var(--bf-radius-pill);
+    padding: 7px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--bf-main);
+    color: #fff;
+    border-color: var(--bf-main);
+  }
+  .sdg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .sdg-tile {
+    border: 2px solid transparent;
+    border-radius: var(--bf-radius-md);
+    padding: 12px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .sdg-tile:hover { transform: translateY(-2px); box-shadow: var(--bf-shadow-md); }
+  .sdg-tile.active { border-color: var(--bf-ink); box-shadow: 0 0 0 3px var(--bf-main-soft); }
+  .sdg-num {
+    font-size: 20px;
+    font-weight: 900;
+    min-width: 26px;
+    text-align: center;
+  }
+  .sdg-title { font-size: 13px; font-weight: 800; line-height: 1.25; }
+  .sdg-pillar-mini { font-size: 11px; opacity: 0.88; }
+
+  .sdg-detail-panel {
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-lg);
+    padding: 20px;
+    background: var(--bf-surface-soft);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .sdg-detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .sdg-badge-lg {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    flex: none;
+  }
+  .sdg-detail-head h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
+  .sdg-detail-desc { margin: 0 0 14px; color: var(--bf-sub); font-size: 14.5px; line-height: 1.55; }
+  .impl-box {
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 14px 16px;
+  }
+  .impl-box h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--bf-main); }
+  .impl-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--bf-sub); line-height: 1.6; }
+
+  /* Prompt Box */
+  .prompt-code {
+    background: var(--bf-surface-soft);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 16px 18px;
+    font-family: var(--bf-font-mono);
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--bf-ink);
+    margin: 0 0 14px;
+  }
+
+  /* Deploy Tabs */
+  .track-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .track-panel { display: none; }
+  .track-panel.active { display: block; }
+  .steps-list {
+    list-style: none;
+    counter-reset: st;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .steps-list li {
+    counter-increment: st;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: var(--bf-radius-md);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface-soft);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .steps-list li::before {
+    content: counter(st);
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bf-main);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+  .callout-note {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--bf-main);
+    background: var(--bf-main-soft);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--bf-ink);
+  }
+
+  /* Safety & Self-Check */
+  .check-grid {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--bf-radius-md);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface-soft);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .check-item.done {
+    border-color: var(--bf-main);
+    background: var(--bf-main-soft);
+  }
+  .check-item input { margin-top: 3px; accent-color: var(--bf-main); }
+  .prog-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .prog-track {
+    flex: 1 1 240px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bf-surface-soft);
+    border: 1px solid var(--bf-line);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--bf-main), #38bdf8);
+    transition: width 0.25s ease;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bf-navy);
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: var(--bf-radius-pill);
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: var(--bf-shadow-lg);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media print {
+    .bf-topbar, .step-nav, .btn-row, .toast, .bf-footer { display: none !important; }
+    .sec-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bf-topbar">
+  <div class="bf-topbar-inner">
+    <a class="bf-brand" href="../../index.html">
+      <span class="bf-brand-logo" aria-hidden="true">🌸</span>
+      <span class="bf-brand-text">
+        <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
+        <span class="bf-brand-sub">프로그램 수업 · SDGs × 내 꿈과 흥미 홈페이지 만들기</span>
+      </span>
+    </a>
+    <div class="bf-topbar-actions">
+      <nav class="bf-nav" aria-label="주요 메뉴">
+        <a href="../../index.html">🏠 홈</a>
+        <a href="../../index.html#sims">🧪 시뮬레이션</a>
+        <a class="active" href="../../index.html#coding" aria-current="page">💻 프로그램 수업</a>
+      </nav>
+      <button type="button" class="bf-theme-toggle" id="themeToggle" aria-label="다크 모드 전환" title="라이트/다크 테마 전환">
+        <span class="bf-theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+        <span class="bf-theme-label" id="themeLabel">다크</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="lesson-wrap">
+  <section class="bf-page-header">
+    <div class="bf-badge-row">
+      <span class="bf-badge 프로그래밍">💻 프로그램 수업 · 통합 프로젝트</span>
+      <span class="bf-badge">AI 바이브 코딩 × GitHub Pages</span>
+      <span class="bf-badge">중학교 1~3학년 · 2차시(90분)</span>
+    </div>
+    <h1 class="bf-page-title">SDGs와 내 꿈과 흥미를 결합한 홈페이지 만들기</h1>
+    <p class="bf-page-desc">
+      내가 좋아하는 관심사와 미래의 꿈을 UN 지속가능발전목표(SDGs)와 연결하고,
+      AI(ChatGPT·Copilot)와 GitHub Pages로 나만의 웹페이지를 직접 기획·제작·배포하는 통합 수업입니다.
+    </p>
+  </section>
+
+  <nav class="step-nav" aria-label="수업 단계 바로가기">
+    <a href="#roadmap">1️⃣ 수업 흐름</a>
+    <a href="#dream">2️⃣ 내 꿈·흥미 찾기</a>
+    <a href="#sdgs">3️⃣ SDGs 17개 목표</a>
+    <a href="#prompt">4️⃣ AI 프롬프트 생성기</a>
+    <a href="#deploy">5️⃣ GitHub Pages 제작·배포</a>
+    <a href="#checklist">6️⃣ 공개 전 안전 점검</a>
+  </nav>
+
+  <!-- Step 1: Roadmap -->
+  <section id="roadmap" class="sec-card">
+    <span class="sec-kicker">STEP 1 · LESSON ROADMAP</span>
+    <h2 class="sec-title">1. 전체 수업 흐름 한눈에 보기</h2>
+    <p class="sec-desc">아이디어 구상부터 AI 코드 생성, 인터넷 공개까지 4단계로 나만의 웹사이트를 완성합니다.</p>
+    <div class="roadmap-grid">
+      <article class="roadmap-item">
+        <span class="roadmap-step">STAGE 01 · 발견</span>
+        <h3>내 꿈과 흥미 찾기</h3>
+        <p>내가 즐겁고 잘하고 싶은 분야(과학, 환경, 게임, 디자인 등)와 만들고 싶은 웹 유형을 정합니다.</p>
+      </article>
+      <article class="roadmap-item">
+        <span class="roadmap-step">STAGE 02 · 연결</span>
+        <h3>UN SDGs와 연결하기</h3>
+        <p>17개 지속가능발전목표 중 내 관심사와 맞닿은 목표 1가지를 골라 실천 방향을 구체화합니다.</p>
+      </article>
+      <article class="roadmap-item">
+        <span class="roadmap-step">STAGE 03 · 생성</span>
+        <h3>AI 바이브 코딩</h3>
+        <p>완성된 아이디어를 프롬프트로 정리해 ChatGPT나 Copilot에게 HTML/CSS/JS 제작을 요청합니다.</p>
+      </article>
+      <article class="roadmap-item">
+        <span class="roadmap-step">STAGE 04 · 공유</span>
+        <h3>GitHub Pages 배포</h3>
+        <p><code>내아이디.github.io</code> 저장소에 올리고 안전 점검을 거쳐 누구나 접속할 수 있게 공개합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Step 2: My Dream & Interest Builder -->
+  <section id="dream" class="sec-card">
+    <span class="sec-kicker">STEP 2 · MY DREAM &amp; INTEREST</span>
+    <h2 class="sec-title">2. 내 꿈과 흥미 × SDGs 비전 만들기</h2>
+    <p class="sec-desc">예시 카드를 눌러 보거나, 아래 항목을 직접 선택해 나만의 프로젝트 선언문을 완성하세요.</p>
+
+    <div class="dream-grid">
+      <button type="button" class="dream-card active" data-preset="edu">
+        <div class="dream-icon">🔬</div>
+        <h3>과학·디지털 배움 놀이터</h3>
+        <p>어려운 과학 원리나 코딩을 누구나 눈으로 보고 손으로 실험할 수 있는 열린 웹 교실을 만듭니다.</p>
+        <div class="dream-tags">
+          <span class="dream-tag">SDG 4 양질의 교육</span>
+          <span class="dream-tag">인터랙티브 서비스</span>
+        </div>
+      </button>
+      <button type="button" class="dream-card" data-preset="eco">
+        <div class="dream-icon">🌱</div>
+        <h3>기후·환경 실천 캠페인</h3>
+        <p>급식 잔반 줄이기, 에너지 절약, 분리배출 안내처럼 학교와 일상에서 바로 쓰는 도구를 만듭니다.</p>
+        <div class="dream-tags">
+          <span class="dream-tag">SDG 13 기후 변화 대응</span>
+          <span class="dream-tag">실천 캠페인</span>
+        </div>
+      </button>
+      <button type="button" class="dream-card" data-preset="game">
+        <div class="dream-icon">🎮</div>
+        <h3>세상을 바꾸는 미니 게임</h3>
+        <p>해양 플라스틱 줍기, 올바른 분리수거 퀴즈처럼 재미있게 즐기며 메시지를 전하는 게임을 만듭니다.</p>
+        <div class="dream-tags">
+          <span class="dream-tag">SDG 14 해양 생태계</span>
+          <span class="dream-tag">미니 게임·퀴즈</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="builder-box">
+      <div class="builder-controls">
+        <div class="field-group">
+          <label for="dreamField">1. 내가 즐겁고 관심 있는 분야</label>
+          <select id="dreamField">
+            <option value="과학 시뮬레이션과 디지털 교육">과학 시뮬레이션과 디지털 교육</option>
+            <option value="AI와 웹 프로그래밍">AI와 웹 프로그래밍</option>
+            <option value="기후·환경 문제 해결">기후·환경 문제 해결</option>
+            <option value="미니 게임과 인터랙티브 퀴즈">미니 게임과 인터랙티브 퀴즈</option>
+            <option value="건강·웰빙과 우리 동네 안전">건강·웰빙과 우리 동네 안전</option>
+            <option value="디자인·음악·스토리텔링">디자인·음악·스토리텔링</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="dreamType">2. 만들고 싶은 홈페이지 유형</label>
+          <select id="dreamType">
+            <option value="직접 조작하고 체험하는 인터랙티브 서비스">인터랙티브 서비스 (계산기·트래커·실험실)</option>
+            <option value="이야기와 실천 방법을 알리는 캠페인 페이지">캠페인·소개 페이지 (포스터·안내)</option>
+            <option value="재미있게 배우는 미니 게임·퀴즈">미니 게임·퀴즈 (점수·단계 도전)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="dreamSdgSelect">3. 연결할 핵심 UN SDG 목표</label>
+          <select id="dreamSdgSelect"></select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="dreamPromise">4. 나의 실행 다짐 한 줄 (방문자에게 전하고 싶은 메시지)</label>
+        <input type="text" id="dreamPromise" maxlength="100" value="작은 코드 한 줄로도 누군가의 배움과 지구의 내일을 밝히겠습니다.">
+      </div>
+
+      <div class="dream-preview" aria-live="polite">
+        <div>
+          <span class="dream-preview-badge">🌟 나의 꿈 × 흥미 × SDGs 비전 선언문</span>
+          <p class="dream-preview-quote" id="dreamQuoteOutput"></p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-bf primary" id="saveDreamBtn">💾 브라우저에 저장</button>
+          <button type="button" class="btn-bf" id="copyDreamBtn">📋 선언문 복사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 3: UN SDGs 17 Goals Explorer -->
+  <section id="sdgs" class="sec-card">
+    <span class="sec-kicker">STEP 3 · UN SDGS EXPLORER</span>
+    <h2 class="sec-title">3. UN 지속가능발전목표(SDGs) 17개 목표 탐색기</h2>
+    <p class="sec-desc">2030년까지 "아무도 뒤에 남겨두지 않는다(Leave No One Behind)"는 약속을 이루기 위한 17개 목표를 영역(5Ps)별로 살펴보고 내 프로젝트에 연결해 보세요.</p>
+
+    <div class="filter-bar" id="pillarFilters" role="tablist" aria-label="SDGs 5Ps 영역 필터">
+      <button type="button" class="filter-btn active" data-pillar="all">전체 (17)</button>
+      <button type="button" class="filter-btn" data-pillar="People">👥 사람 (People)</button>
+      <button type="button" class="filter-btn" data-pillar="Prosperity">📈 번영 (Prosperity)</button>
+      <button type="button" class="filter-btn" data-pillar="Planet">🌿 지구 (Planet)</button>
+      <button type="button" class="filter-btn" data-pillar="Peace">🕊️ 평화 (Peace)</button>
+      <button type="button" class="filter-btn" data-pillar="Partnership">🤝 파트너십 (Partnership)</button>
+    </div>
+
+    <div class="sdg-grid" id="sdgGrid"></div>
+
+    <div class="sdg-detail-panel" aria-live="polite">
+      <div>
+        <div class="sdg-detail-head">
+          <div class="sdg-badge-lg" id="detailBadge">4</div>
+          <div>
+            <h3 id="detailTitle">SDG 4 · 양질의 교육</h3>
+            <span class="dream-tag" id="detailPillar">👥 사람 (People)</span>
+          </div>
+        </div>
+        <p class="sdg-detail-desc" id="detailDesc"></p>
+        <button type="button" class="btn-bf primary" id="applySdgBtn">✨ 이 목표를 내 프로젝트에 적용하기</button>
+      </div>
+      <div class="impl-box">
+        <h4>🚀 구현 및 실행 강화 아이디어 (웹 프로젝트 예시)</h4>
+        <ul class="impl-list" id="detailImplList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 4: AI Prompt Generator -->
+  <section id="prompt" class="sec-card">
+    <span class="sec-kicker">STEP 4 · AI VIBE CODING PROMPT</span>
+    <h2 class="sec-title">4. 내 홈페이지를 만들어 줄 AI 프롬프트</h2>
+    <p class="sec-desc">위에서 고른 나의 꿈·흥미·SDGs 목표가 자동으로 반영된 프롬프트입니다. 복사해서 ChatGPT나 GitHub Copilot에게 붙여넣어 보세요!</p>
+
+    <pre class="prompt-code" id="promptOutput"></pre>
+    <div class="btn-row">
+      <button type="button" class="btn-bf primary" id="copyPromptBtn">📋 AI 프롬프트 복사하기</button>
+    </div>
+    <div class="callout-note">
+      💡 <strong>바이브 코딩 팁:</strong> 한 번에 완벽하지 않아도 괜찮아요! 결과를 열어 본 뒤 <em>"버튼 색깔을 더 밝게 해 줘"</em>, <em>"퀴즈 문제 3개를 추가해 줘"</em>처럼 대화하듯 수정하면 점점 더 멋진 홈페이지가 됩니다.
+    </div>
+  </section>
+
+  <!-- Step 5: GitHub & Pages Deploy Guide -->
+  <section id="deploy" class="sec-card">
+    <span class="sec-kicker">STEP 5 · GITHUB &amp; PAGES DEPLOYMENT</span>
+    <h2 class="sec-title">5. GitHub 저장소 만들기 &amp; 홈페이지 공개하기</h2>
+    <p class="sec-desc">수업 환경에 맞춰 쉬운 웹 브라우저 방식(Track A) 또는 VS Code + GitHub CLI 방식(Track B) 중 하나를 따라 하세요.</p>
+
+    <div class="track-tabs" role="tablist">
+      <button type="button" class="filter-btn active" data-track="trackA">🌐 Track A · CLI 없이 쉽게 (웹 + ChatGPT)</button>
+      <button type="button" class="filter-btn" data-track="trackB">💻 Track B · VS Code + Copilot + GitHub CLI</button>
+    </div>
+
+    <div id="trackA" class="track-panel active">
+      <ol class="steps-list">
+        <li><div><strong>GitHub 계정 로그인 &amp; 2단계 인증(2FA) 확인:</strong> GitHub에 로그인합니다. <em>비밀번호 + 인증 앱/코드</em>로 본인 확인을 하는 것이 2단계 인증입니다.</div></li>
+        <li><div><strong>새 저장소(Repository) 만들기:</strong> 오른쪽 위 <code>+</code> → <code>New repository</code>를 누르고 이름을 <code>내아이디.github.io</code>로 정한 뒤 <strong>Public</strong>으로 생성합니다.</div></li>
+        <li><div><strong><code>index.html</code> 만들기:</strong> 저장소에서 <code>Add file → Create new file</code>을 누르거나 ChatGPT GitHub 연결 기능을 이용해 파일 이름을 <code>index.html</code>로 저장합니다. (ChatGPT 연결 메뉴 이름은 업데이트에 따라 다를 수 있습니다.)</div></li>
+        <li><div><strong>GitHub Pages 켜기:</strong> 저장소 <code>Settings → Pages</code>에서 Source를 <code>Deploy from a branch</code>, Branch를 <code>main</code> / <code>(root)</code>로 선택하고 Save합니다.</div></li>
+        <li><div><strong>내 주소로 접속 확인:</strong> 1~2분 뒤 <code>https://내아이디.github.io</code>에 접속해 내가 만든 페이지가 잘 뜨는지 확인합니다!</div></li>
+      </ol>
+    </div>
+
+    <div id="trackB" class="track-panel">
+      <ol class="steps-list">
+        <li><div><strong>웹 LLM vs 로컬 Copilot 이해하기:</strong> 웹 ChatGPT는 코드를 복사·붙여넣기 해야 하지만, VS Code Copilot은 내 컴퓨터 폴더의 <code>index.html</code> 파일을 직접 읽고 수정해 줍니다.</div></li>
+        <li><div><strong>GitHub CLI 인증 (Device Flow):</strong> 터미널에서 <code>gh auth login</code>을 실행해 8자리 일회용 코드를 브라우저에 입력하면 안전하게 로컬 인증이 완료됩니다.</div></li>
+        <li><div><strong>로컬 수정 &amp; 미리보기:</strong> VS Code에서 <code>python3 -m http.server</code>로 로컬 서버를 띄워 화면을 확인하며 AI와 함께 코드를 다듬습니다.</div></li>
+        <li><div><strong>커밋 &amp; 푸시로 즉시 배포:</strong> <code>git add .</code> → <code>git commit -m "SDGs 내 꿈 홈페이지"</code> → <code>git push</code>를 실행하면 GitHub Pages가 자동으로 새 버전을 공개합니다.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Step 6: Safety & Self-Check -->
+  <section id="checklist" class="sec-card">
+    <span class="sec-kicker">STEP 6 · SAFETY &amp; SELF-CHECK</span>
+    <h2 class="sec-title">6. 공개 전 안전 점검 &amp; 자기 평가</h2>
+    <p class="sec-desc">GitHub Pages 저장소는 전 세계 누구나 볼 수 있는 공개 공간(Public)입니다. 배포 전 아래 항목을 꼭 점검하세요.</p>
+
+    <div class="check-grid" id="checkGrid"></div>
+    <div class="prog-wrap">
+      <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkBarWrap">
+        <div class="prog-fill" id="checkFill"></div>
+      </div>
+      <strong id="checkPercent" style="color:var(--bf-main);font-size:15px;">0 / 5 완료</strong>
+      <button type="button" class="btn-bf" id="resetCheckBtn">↺ 점검 초기화</button>
+    </div>
+  </section>
+</main>
+
+<footer class="bf-footer">
+  <div class="bf-footer-inner">
+    <div class="bf-footer-brand">
+      <span>🌸</span>
+      <span>Beflower의 과학 시뮬레이션 랩 · YangSeonghwa.github.io</span>
+    </div>
+    <div class="bf-footer-links">
+      <a href="../../index.html">홈으로</a>
+      <a href="../../index.html#sims">과학 시뮬레이션</a>
+      <a href="../../index.html#coding">프로그램 수업</a>
+      <a href="https://github.com/YangSeonghwa/YangSeonghwa.github.io" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  // 1. Theme Toggle
+  var themeBtn = document.getElementById("themeToggle");
+  var themeIcon = document.getElementById("themeIcon");
+  var themeLabel = document.getElementById("themeLabel");
+  function syncTheme() {
+    var dark = document.documentElement.classList.contains("bf-theme-dark");
+    themeIcon.textContent = dark ? "☀️" : "🌙";
+    themeLabel.textContent = dark ? "라이트" : "다크";
+  }
+  syncTheme();
+  themeBtn.addEventListener("click", function() {
+    var dark = document.documentElement.classList.toggle("bf-theme-dark");
+    document.documentElement.classList.toggle("bf-theme-light", !dark);
+    document.documentElement.setAttribute("data-bf-theme", dark ? "dark" : "light");
+    try { localStorage.setItem("bf-theme", dark ? "dark" : "light"); } catch (e) {}
+    syncTheme();
+  });
+
+  // 2. Toast
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toastEl.classList.remove("show"); }, 2200);
+  }
+
+  // 3. SDGs Data
+  var SDGS = [
+    { n: 1, title: "빈곤 종식", pillar: "People", color: "#E5243B", desc: "모든 형태의 빈곤을 종식하고 사회적 안전망을 강화합니다.", impl: ["취약계층을 위한 무료 공공 정보·지원 안내 웹페이지", "나눔 장터·기부 캠페인 소개 사이트"] },
+    { n: 2, title: "기아 종식", pillar: "People", color: "#DDA63A", desc: "기아를 끝내고 식량 안보와 지속가능한 농업을 달성합니다.", impl: ["우리 학교 급식 잔반 줄이기 기록·응원 보드", "지역 농산물과 건강한 식생활 소개 페이지"] },
+    { n: 3, title: "건강과 웰빙", pillar: "People", color: "#4C9F38", desc: "모든 연령층의 건강한 삶과 웰빙을 증진합니다.", impl: ["스트레칭 타이머·수면/물 마시기 자가 점검 도구", "마음 건강 응원 메시지 카드 생성기"] },
+    { n: 4, title: "양질의 교육", pillar: "People", color: "#C5192D", desc: "모두를 위한 포용적이고 공평한 양질의 교육 기회를 보장합니다.", impl: ["내가 좋아하는 과목의 개념 퀴즈·시뮬레이션 웹앱", "누구나 무료로 볼 수 있는 학습 정리 노트 페이지"] },
+    { n: 5, title: "성평등", pillar: "People", color: "#FF3A21", desc: "성평등을 달성하고 모든 사람의 동등한 권리와 기회를 보장합니다.", impl: ["모두가 존중받는 언어 사용 캠페인 페이지", "다양한 분야의 롤모델 소개 아카이브"] },
+    { n: 6, title: "깨끗한 물과 위생", pillar: "Planet", color: "#26BDE2", desc: "모두를 위한 깨끗한 물과 위생의 지속가능한 관리를 보장합니다.", impl: ["물 절약 습관 체크리스트 및 절약량 계산기", "수질 보호 과학 탐구 정리 페이지"] },
+    { n: 7, title: "깨끗한 에너지", pillar: "Prosperity", color: "#FCC30B", desc: "적정 가격의 신뢰할 수 있고 지속가능한 에너지를 확산합니다.", impl: ["빈 교실 소등·대기전력 절약 챌린지 트래커", "태양광·풍력 등 신재생에너지 원리 안내 웹"] },
+    { n: 8, title: "양질의 일자리와 경제성장", pillar: "Prosperity", color: "#A21942", desc: "지속가능한 경제성장과 모두를 위한 양질의 일자리를 증진합니다.", impl: ["내가 꿈꾸는 미래 직업 탐구 포트폴리오", "공정무역과 착한 소비 소개 페이지"] },
+    { n: 9, title: "산업·혁신과 사회기반시설", pillar: "Prosperity", color: "#FD6925", desc: "회복력 있는 인프라를 구축하고 포용적 기술 혁신을 촉진합니다.", impl: ["AI·오픈소스 기술로 만든 생활 편의 웹 도구", "우리 학교·동네 불편함을 해결하는 아이디어 앱"] },
+    { n: 10, title: "불평등 감소", pillar: "Prosperity", color: "#DD1367", desc: "사회 내부 및 국가 간의 불평등을 줄입니다.", impl: ["다크모드·큰 글씨 등 웹 접근성을 지킨 안내 페이지", "정보 격차를 줄이는 쉬운 설명 웹 가이드"] },
+    { n: 11, title: "지속가능한 도시와 공동체", pillar: "Prosperity", color: "#FD9D24", desc: "포용적이고 안전하며 회복력 있는 도시와 공동체를 만듭니다.", impl: ["우리 동네 자전거길·안전 통학로 소개 지도", "이웃과 함께하는 마을 공동체 캠페인"] },
+    { n: 12, title: "책임 있는 소비와 생산", pillar: "Planet", color: "#BF8B2E", desc: "지속가능한 소비와 생산 양식을 보장합니다.", impl: ["헷갈리는 분리배출 품목 검색·퀴즈 웹앱", "일회용품 대신 다회용기 실천 서약 페이지"] },
+    { n: 13, title: "기후 변화와 대응", pillar: "Planet", color: "#3F7E44", desc: "기후변화와 그 영향에 대처하기 위한 긴급 행동을 취합니다.", impl: ["일상 속 탄소 발자국 계산기 & 감축 미션", "기후 위기 데이터와 대응 수칙 인포그래픽 웹"] },
+    { n: 14, title: "해양 생태계 보전", pillar: "Planet", color: "#0A97D9", desc: "바다와 해양자원을 보전하고 지속가능하게 이용합니다.", impl: ["바다 쓰레기 줍기·해양 생물 지키기 미니 게임", "미세플라스틱 줄이기 실천 캠페인"] },
+    { n: 15, title: "육상 생태계 보전", pillar: "Planet", color: "#56C02B", desc: "육상 생태계를 보호·복원하고 생물다양성 손실을 막습니다.", impl: ["우리 학교 주변 식물·새 관찰 도감 웹페이지", "종이 절약과 산림 보호 실천 트래커"] },
+    { n: 16, title: "평화·정의와 제도", pillar: "Peace", color: "#00689D", desc: "평화롭고 포용적인 사회를 증진하고 모두에게 정의를 제공합니다.", impl: ["사이버 폭력 예방·존중 댓글 캠페인 페이지", "학급 규칙·민주적 의견 모으기 안내 웹"] },
+    { n: 17, title: "목표를 위한 파트너십", pillar: "Partnership", color: "#19486A", desc: "글로벌 파트너십을 활성화하고 실행 수단(기술·역량·협력)을 강화합니다.", impl: ["GitHub Pages로 내 작품과 지식을 세상에 공유하기", "친구들과 함께 만드는 공동 프로젝트 허브"] }
+  ];
+  var pillarLabels = {
+    People: "👥 사람 (People)",
+    Prosperity: "📈 번영 (Prosperity)",
+    Planet: "🌿 지구 (Planet)",
+    Peace: "🕊️ 평화 (Peace)",
+    Partnership: "🤝 파트너십 (Partnership)"
+  };
+
+  // Populate SDG select
+  var dreamField = document.getElementById("dreamField");
+  var dreamType = document.getElementById("dreamType");
+  var dreamSdgSelect = document.getElementById("dreamSdgSelect");
+  var dreamPromise = document.getElementById("dreamPromise");
+  var dreamQuoteOutput = document.getElementById("dreamQuoteOutput");
+  var promptOutput = document.getElementById("promptOutput");
+
+  SDGS.forEach(function(s) {
+    var opt = document.createElement("option");
+    opt.value = "SDG " + s.n + " (" + s.title + ")";
+    opt.textContent = "SDG " + s.n + " · " + s.title;
+    dreamSdgSelect.appendChild(opt);
+  });
+  dreamSdgSelect.value = "SDG 4 (양질의 교육)";
+
+  var presets = {
+    edu: {
+      field: "과학 시뮬레이션과 디지털 교육",
+      type: "직접 조작하고 체험하는 인터랙티브 서비스",
+      sdg: "SDG 4 (양질의 교육)",
+      promise: "누구나 무료로 실험하고 배우는 열린 과학·코딩 웹 교실을 만들겠습니다."
+    },
+    eco: {
+      field: "기후·환경 문제 해결",
+      type: "이야기와 실천 방법을 알리는 캠페인 페이지",
+      sdg: "SDG 13 (기후 변화와 대응)",
+      promise: "학교와 일상에서 바로 실천할 수 있는 탄소 감축·분리배출 웹 도구를 만들겠습니다."
+    },
+    game: {
+      field: "미니 게임과 인터랙티브 퀴즈",
+      type: "재미있게 배우는 미니 게임·퀴즈",
+      sdg: "SDG 14 (해양 생태계 보전)",
+      promise: "재미있는 게임과 퀴즈를 통해 바다 생태계 보호의 중요성을 널리 알리겠습니다."
+    }
+  };
+
+  function escHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function updateOutputs() {
+    var f = dreamField.value;
+    var t = dreamType.value;
+    var s = dreamSdgSelect.value;
+    var p = dreamPromise.value.trim() || "오늘의 작은 실천으로 지속가능한 내일을 만들겠습니다.";
+
+    dreamQuoteOutput.innerHTML =
+      "나는 <strong>" + escHtml(f) + "</strong>에 대한 흥미와 꿈을 담아<br>" +
+      "<strong>" + escHtml(s) + "</strong>을 실천하는 <strong>" + escHtml(t) + "</strong> 홈페이지를 만듭니다.<br>" +
+      "“" + escHtml(p) + "”";
+
+    promptOutput.textContent =
+      "중학생도 보기 쉽고 깔끔한 단일 HTML 파일(index.html) 웹페이지를 만들어 줘.\n" +
+      "- 주제: " + f + " × " + s + "\n" +
+      "- 홈페이지 유형: " + t + "\n" +
+      "- 핵심 메시지: \"" + p + "\"\n" +
+      "- 필수 구성:\n" +
+      "  1) 상단 히어로 배너에 나의 꿈·흥미 소개와 연결된 SDG 목표 뱃지 표시\n" +
+      "  2) 방문자가 직접 클릭·조작할 수 있는 인터랙티브 기능 1가지 이상(예: 퀴즈, 체크리스트, 시뮬레이션, 미니 게임)\n" +
+      "  3) 모바일과 PC 화면 모두에서 깨지지 않는 반응형 디자인 & 라이트/다크 보기 지원\n" +
+      "  4) 외부 이미지나 개인정보 없이 순수 HTML/CSS/JavaScript 단일 파일로 작성";
+  }
+
+  try {
+    var savedDream = JSON.parse(localStorage.getItem("bf-dream-homepage") || "null");
+    if (savedDream) {
+      if (savedDream.field) dreamField.value = savedDream.field;
+      if (savedDream.type) dreamType.value = savedDream.type;
+      if (savedDream.sdg) dreamSdgSelect.value = savedDream.sdg;
+      if (savedDream.promise) dreamPromise.value = savedDream.promise;
+    }
+  } catch (e) {}
+
+  document.querySelectorAll(".dream-card").forEach(function(card) {
+    card.addEventListener("click", function() {
+      document.querySelectorAll(".dream-card").forEach(function(c) { c.classList.remove("active"); });
+      card.classList.add("active");
+      var pr = presets[card.getAttribute("data-preset")];
+      if (pr) {
+        dreamField.value = pr.field;
+        dreamType.value = pr.type;
+        dreamSdgSelect.value = pr.sdg;
+        dreamPromise.value = pr.promise;
+        updateOutputs();
+      }
+    });
+  });
+
+  [dreamField, dreamType, dreamSdgSelect, dreamPromise].forEach(function(el) {
+    el.addEventListener("input", updateOutputs);
+    el.addEventListener("change", updateOutputs);
+  });
+  updateOutputs();
+
+  document.getElementById("saveDreamBtn").addEventListener("click", function() {
+    try {
+      localStorage.setItem("bf-dream-homepage", JSON.stringify({
+        field: dreamField.value,
+        type: dreamType.value,
+        sdg: dreamSdgSelect.value,
+        promise: dreamPromise.value.trim()
+      }));
+      showToast("✨ 나의 꿈·흥미 프로젝트 설정이 저장되었습니다!");
+    } catch (e) {
+      showToast("저장에 실패했습니다.");
+    }
+  });
+
+  document.getElementById("copyDreamBtn").addEventListener("click", function() {
+    var text = dreamQuoteOutput.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { showToast("📋 선언문이 복사되었습니다!"); });
+    } else {
+      showToast("선언문을 직접 선택해 복사해 주세요.");
+    }
+  });
+
+  document.getElementById("copyPromptBtn").addEventListener("click", function() {
+    var text = promptOutput.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { showToast("📋 AI 프롬프트가 복사되었습니다!"); });
+    } else {
+      showToast("프롬프트를 직접 선택해 복사해 주세요.");
+    }
+  });
+
+  // 4. SDGs Explorer
+  var sdgGrid = document.getElementById("sdgGrid");
+  var activePillar = "all";
+  var activeSdgNum = 4;
+
+  function renderSdgDetail(num) {
+    var item = SDGS.find(function(s) { return s.n === num; }) || SDGS[3];
+    activeSdgNum = item.n;
+    var badge = document.getElementById("detailBadge");
+    badge.textContent = item.n;
+    badge.style.background = item.color;
+    document.getElementById("detailTitle").textContent = "SDG " + item.n + " · " + item.title;
+    document.getElementById("detailPillar").textContent = pillarLabels[item.pillar];
+    document.getElementById("detailDesc").textContent = item.desc;
+    document.getElementById("detailImplList").innerHTML = item.impl.map(function(txt) {
+      return "<li>" + escHtml(txt) + "</li>";
+    }).join("");
+  }
+
+  function renderSdgGrid() {
+    var list = SDGS.filter(function(s) { return activePillar === "all" || s.pillar === activePillar; });
+    sdgGrid.innerHTML = list.map(function(s) {
+      var act = s.n === activeSdgNum ? " active" : "";
+      return '<button type="button" class="sdg-tile' + act + '" data-sdg="' + s.n + '" style="background:' + s.color + ';">' +
+        '<span class="sdg-num">' + s.n + '</span>' +
+        '<div><div class="sdg-title">' + escHtml(s.title) + '</div><div class="sdg-pillar-mini">' + s.pillar + '</div></div>' +
+      '</button>';
+    }).join("");
+
+    sdgGrid.querySelectorAll(".sdg-tile").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        renderSdgDetail(Number(btn.getAttribute("data-sdg")));
+        renderSdgGrid();
+      });
+    });
+  }
+
+  document.getElementById("pillarFilters").addEventListener("click", function(e) {
+    var btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll("#pillarFilters .filter-btn").forEach(function(b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    activePillar = btn.getAttribute("data-pillar");
+    renderSdgGrid();
+  });
+
+  document.getElementById("applySdgBtn").addEventListener("click", function() {
+    var item = SDGS.find(function(s) { return s.n === activeSdgNum; });
+    if (!item) return;
+    dreamSdgSelect.value = "SDG " + item.n + " (" + item.title + ")";
+    updateOutputs();
+    showToast("✨ SDG " + item.n + "번 목표가 내 프로젝트와 프롬프트에 적용되었습니다!");
+  });
+
+  renderSdgDetail(4);
+  renderSdgGrid();
+
+  // 5. Deploy Track Tabs
+  document.querySelectorAll(".track-tabs .filter-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".track-tabs .filter-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var target = btn.getAttribute("data-track");
+      document.querySelectorAll(".track-panel").forEach(function(p) {
+        p.classList.toggle("active", p.id === target);
+      });
+    });
+  });
+
+  // 6. Safety & Self-Check
+  var CHECKS = [
+    { id: "c1", text: "이름, 전화번호, 학교명, 얼굴 사진 등 개인정보가 코드에 포함되지 않았나요?" },
+    { id: "c2", text: "API 키, 비밀번호, 토큰 등 민감한 비밀 정보가 코드에 없나요?" },
+    { id: "c3", text: "내 꿈·흥미와 연결된 UN SDG 목표가 방문자에게 분명하게 전달되나요?" },
+    { id: "c4", text: "스마트폰과 컴퓨터 화면 모두에서 버튼과 글자가 깨지지 않고 잘 작동하나요?" },
+    { id: "c5", text: "외부에서 가져온 글이나 자료가 있다면 출처와 저작권을 확인했나요?" }
+  ];
+  var checkState = {};
+  try { checkState = JSON.parse(localStorage.getItem("bf-dream-checks") || "{}"); } catch (e) {}
+
+  var checkGrid = document.getElementById("checkGrid");
+  function renderChecks() {
+    var done = 0;
+    checkGrid.innerHTML = CHECKS.map(function(c) {
+      var ok = Boolean(checkState[c.id]);
+      if (ok) done++;
+      return '<label class="check-item' + (ok ? " done" : "") + '">' +
+        '<input type="checkbox" data-cid="' + c.id + '"' + (ok ? " checked" : "") + '>' +
+        '<span>' + escHtml(c.text) + '</span>' +
+      '</label>';
+    }).join("");
+    var pct = Math.round((done / CHECKS.length) * 100);
+    document.getElementById("checkFill").style.width = pct + "%";
+    document.getElementById("checkBarWrap").setAttribute("aria-valuenow", String(pct));
+    document.getElementById("checkPercent").textContent = done + " / " + CHECKS.length + " 완료";
+  }
+
+  checkGrid.addEventListener("change", function(e) {
+    if (e.target && e.target.matches("input[data-cid]")) {
+      checkState[e.target.getAttribute("data-cid")] = e.target.checked;
+      try { localStorage.setItem("bf-dream-checks", JSON.stringify(checkState)); } catch (err) {}
+      renderChecks();
+    }
+  });
+
+  document.getElementById("resetCheckBtn").addEventListener("click", function() {
+    checkState = {};
+    try { localStorage.removeItem("bf-dream-checks"); } catch (err) {}
+    renderChecks();
+    showToast("점검 목록이 초기화되었습니다.");
+  });
+
+  renderChecks();
+})();
+</script>
+</body>
+</html>
