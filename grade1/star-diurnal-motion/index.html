@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>별의 일주운동 탐구 시뮬레이션 | 중학교 1학년 과학 · Beflower</title>
+<meta name="description" content="중학교 1학년 과학 지구의 자전과 별의 일주운동(북쪽·동쪽·남쪽·서쪽 하늘 별의 이동 방향, 시간당 15도 회전, 원리 시뮬레이션, 비교표, 확인 퀴즈)을 인터랙티브로 학습하는 웹페이지">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem("bf-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-bf-theme", theme);
+      if (theme === "dark") {
+        document.documentElement.classList.add("bf-theme-dark");
+      } else {
+        document.documentElement.classList.add("bf-theme-light");
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="../../assets/css/beflower.css">
+<style>
+  :root {
+    --star-indigo: #4f46e5;
+    --star-sky: #0284c7;
+    --star-gold: #f59e0b;
+  }
+
+  .sim-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: var(--bf-max-width);
+    margin: 0 auto 18px;
+    padding: 0 16px;
+  }
+  .sim-tabs button {
+    flex: 1;
+    min-width: 170px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--bf-line);
+    background: var(--bf-surface);
+    border-radius: var(--bf-radius-pill);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bf-sub);
+    transition: all 0.16s ease;
+  }
+  .sim-tabs button:hover {
+    border-color: var(--bf-main);
+    color: var(--bf-main);
+  }
+  .sim-tabs button.on {
+    background: var(--bf-main);
+    color: #ffffff;
+    border-color: var(--bf-main);
+    box-shadow: 0 4px 14px rgba(31, 138, 112, 0.28);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+
+  .sim-grid {
+    max-width: var(--bf-max-width);
+    margin: 0 auto 20px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .sim-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .canvas-wrap {
+    position: relative;
+    border-radius: var(--bf-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--bf-line);
+    background: #05091a;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .dir-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .dir-pill {
+    flex: 1;
+    min-width: 110px;
+    padding: 8px 12px;
+    border-radius: var(--bf-radius-pill);
+    border: 1.5px solid var(--bf-line);
+    background: var(--bf-surface-soft);
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .dir-pill:hover {
+    border-color: var(--bf-astro);
+  }
+  .dir-pill.active {
+    background: linear-gradient(135deg, #4f46e5, #6d28d9);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(109, 40, 217, 0.28);
+  }
+
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .ctrl-row label.slider-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 210px;
+    color: var(--bf-ink);
+  }
+  .ctrl-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--bf-astro);
+  }
+
+  .speed-group {
+    display: inline-flex;
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-sm);
+    overflow: hidden;
+  }
+  .speed-btn {
+    border: none;
+    background: var(--bf-surface-soft);
+    color: var(--bf-ink);
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border-right: 1px solid var(--bf-line);
+  }
+  .speed-btn:last-child {
+    border-right: none;
+  }
+  .speed-btn.active {
+    background: var(--bf-main);
+    color: #ffffff;
+  }
+
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: var(--bf-radius-sm);
+    background: var(--bf-surface-soft);
+    border: 1px solid var(--bf-line);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-chip input {
+    accent-color: var(--bf-main);
+    cursor: pointer;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--bf-surface-soft);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-md);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--bf-sub);
+  }
+  .stat-box b {
+    display: block;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--bf-ink);
+    margin-top: 3px;
+  }
+
+  .dir-detail {
+    background: var(--bf-surface-soft);
+    border: 1px solid var(--bf-line);
+    border-left: 4px solid var(--bf-astro);
+    border-radius: var(--bf-radius-md);
+    padding: 14px 16px;
+  }
+  .dir-detail h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--bf-ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .dir-tag {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: var(--bf-radius-pill);
+    background: var(--bf-astro-soft);
+    color: var(--bf-astro);
+    font-weight: 800;
+  }
+  .dir-detail p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--bf-ink);
+    line-height: 1.6;
+  }
+  .dir-detail ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--bf-sub);
+    line-height: 1.6;
+  }
+
+  .dual-lab {
+    max-width: var(--bf-max-width);
+    margin: 0 auto 22px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 860px) {
+    .dual-lab {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .section-block {
+    max-width: var(--bf-max-width);
+    margin: 0 auto 24px;
+    padding: 0 16px;
+  }
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--bf-ink);
+  }
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .concept-card {
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--bf-shadow-sm);
+  }
+  .concept-card h3 {
+    margin: 8px 0 6px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--bf-ink);
+  }
+  .concept-card p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--bf-sub);
+    line-height: 1.6;
+  }
+  .concept-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .meta-pill {
+    padding: 3px 9px;
+    border-radius: var(--bf-radius-pill);
+    background: var(--bf-surface-soft);
+    border: 1px solid var(--bf-line);
+    color: var(--bf-ink);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--bf-radius-md);
+    border: 1px solid var(--bf-line);
+    background: var(--bf-surface);
+  }
+  table.bf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 620px;
+  }
+  table.bf-table th,
+  table.bf-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--bf-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.bf-table th {
+    background: var(--bf-surface-soft);
+    font-weight: 800;
+    color: var(--bf-ink);
+  }
+  table.bf-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Quiz */
+  .quiz-list {
+    display: grid;
+    gap: 14px;
+  }
+  .quiz-card {
+    background: var(--bf-surface);
+    border: 1px solid var(--bf-line);
+    border-radius: var(--bf-radius-lg);
+    padding: 16px 18px;
+  }
+  .quiz-q {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--bf-ink);
+  }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+  }
+  .quiz-opt {
+    padding: 9px 12px;
+    border-radius: var(--bf-radius-md);
+    border: 1.5px solid var(--bf-line);
+    background: var(--bf-surface-soft);
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .quiz-opt:hover {
+    border-color: var(--bf-main);
+  }
+  .quiz-opt.correct {
+    background: rgba(22, 163, 74, 0.16);
+    border-color: #16a34a;
+    color: #15803d;
+    font-weight: 800;
+  }
+  html.bf-theme-dark .quiz-opt.correct {
+    color: #86efac;
+  }
+  .quiz-opt.wrong {
+    background: rgba(220, 38, 38, 0.14);
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+  html.bf-theme-dark .quiz-opt.wrong {
+    color: #fca5a5;
+  }
+  .quiz-exp {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: var(--bf-radius-sm);
+    background: var(--bf-main-soft);
+    font-size: 13.5px;
+    color: var(--bf-ink);
+    line-height: 1.55;
+  }
+  .quiz-exp.show {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<header class="bf-topbar">
+  <div class="bf-topbar-inner">
+    <a class="bf-brand" href="../../index.html">
+      <span class="bf-brand-logo" aria-hidden="true">🌸</span>
+      <span class="bf-brand-text">
+        <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
+        <span class="bf-brand-sub">중1 과학 · 지구의 자전과 별의 일주운동</span>
+      </span>
+    </a>
+
+    <nav class="bf-nav" aria-label="주요 메뉴">
+      <a href="../../index.html">🏠 홈</a>
+      <a class="active" href="../../index.html#sims">🧪 시뮬레이션</a>
+      <a href="../../index.html#coding">💻 프로그램 수업</a>
+    </nav>
+
+    <div class="bf-topbar-actions">
+      <button type="button" class="bf-btn" id="themeToggleBtn" aria-label="테마 전환">🌙 다크 모드</button>
+    </div>
+  </div>
+</header>
+
+<section class="bf-page-header">
+  <div class="bf-page-header-inner">
+    <div class="bf-badge-row" style="margin-bottom: 8px;">
+      <span class="bf-badge 지구과학">🪐 중1 과학 · 지구과학</span>
+      <span class="bf-badge">인터랙티브 시뮬레이션</span>
+    </div>
+    <h1>✨ 별의 일주운동 탐구</h1>
+    <p>지구가 <b>서쪽에서 동쪽으로 자전</b>하기 때문에 밤하늘의 별들이 하루에 한 바퀴씩 도는 것처럼 보이는 <b>별의 일주운동</b>을 북쪽·동쪽·남쪽·서쪽 하늘에서 직접 관측해 보세요.</p>
+  </div>
+</section>
+
+<div class="sim-tabs" role="tablist" aria-label="학습 탭 선택">
+  <button type="button" class="on" data-tab="tab1">① 방위별 별의 일주운동 관측</button>
+  <button type="button" class="off" data-tab="tab2">② 지구 자전 vs 겉보기 운동</button>
+  <button type="button" class="off" data-tab="tab3">③ 핵심 정리 &amp; 방위별 비교표</button>
+  <button type="button" class="off" data-tab="tab4">④ 확인 퀴즈 (6문항)</button>
+</div>
+
+<main>
+  <!-- TAB 1: 방위별 별의 일주운동 시뮬레이션 -->
+  <section id="tab1" class="tab-panel active" aria-label="방위별 별의 일주운동 관측">
+    <div class="sim-grid">
+      <div class="bf-card">
+        <div class="dir-pills" role="group" aria-label="관측 하늘 방향 선택">
+          <button type="button" class="dir-pill active" data-dir="N">🧭 북쪽 하늘</button>
+          <button type="button" class="dir-pill" data-dir="E">🌅 동쪽 하늘</button>
+          <button type="button" class="dir-pill" data-dir="S">☀️ 남쪽 하늘</button>
+          <button type="button" class="dir-pill" data-dir="W">🌆 서쪽 하늘</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="skyCanvas" width="700" height="460"></canvas>
+        </div>
+
+        <div class="ctrl-row">
+          <label class="slider-label">
+            <span>경과 시간: <strong id="timeLabel">0.0시간 (회전 0°)</strong></span>
+            <input type="range" id="timeSlider" min="0" max="24" step="0.1" value="0">
+          </label>
+          <button type="button" class="bf-btn bf-btn-primary" id="playToggleBtn">⏸ 일시정지</button>
+          <button type="button" class="bf-btn" id="resetTimeBtn">↺ 0시로</button>
+          <div class="speed-group" role="group" aria-label="재생 배속">
+            <button type="button" class="speed-btn active" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="2">2×</button>
+            <button type="button" class="speed-btn" data-speed="4">4×</button>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <label class="toggle-chip">
+            <input type="checkbox" id="trailToggle" checked>
+            <span>✨ 별의 일주 궤적(잔상) 표시</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="labelToggle" checked>
+            <span>🏷️ 방위·각도·별 이름표 표시</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="bf-card">
+        <div class="stats-grid">
+          <div class="stat-box">🧭 관측 방향<b id="statDir">북쪽 하늘 (N)</b></div>
+          <div class="stat-box">🔄 겉보기 이동<b id="statMove">북극성 중심 반시계</b></div>
+          <div class="stat-box">⏱️ 시간당 회전각<b id="statRate">약 15° / 시간</b></div>
+          <div class="stat-box">📐 누적 회전 각도<b id="statAngle">0° (0.0시간)</b></div>
+        </div>
+
+        <div class="dir-detail" id="dirDetailBox">
+          <!-- JS로 채워짐 -->
+        </div>
+
+        <div class="bf-callout" style="margin-top: 14px;">
+          <b>💡 관측 미션:</b> <b>궤적 표시</b>를 켠 채 시간을 <b>3시간(45°)</b> 또는 <b>6시간(90°)</b> 흘려보며, 각 방향 하늘에서 별이 어느 쪽으로 이동하는지 화살표와 궤적을 비교해 보세요!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 지구 자전 vs 천구 겉보기 운동 -->
+  <section id="tab2" class="tab-panel" aria-label="지구 자전과 겉보기 운동 원리">
+    <div class="dual-lab">
+      <div class="bf-card">
+        <h2 style="margin: 0 0 6px; font-size: 18px;">🌍 1. 지구의 실제 운동 (자전)</h2>
+        <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--bf-sub);">북극 위에서 내려다보면 지구는 <b>서 → 동(반시계 방향)</b>으로 하루(24시간)에 한 바퀴(360°) 자전합니다.</p>
+        <div class="canvas-wrap">
+          <canvas id="earthCanvas" width="520" height="360"></canvas>
+        </div>
+      </div>
+
+      <div class="bf-card">
+        <h2 style="margin: 0 0 6px; font-size: 18px;">✨ 2. 지구 위 관측자가 보는 하늘 (일주운동)</h2>
+        <p style="margin: 0 0 12px; font-size: 13.5px; color: var(--bf-sub);">관측자가 함께 동쪽으로 돌기 때문에, 멀리 있는 별은 반대로 <b>동 → 서(시계 방향)</b>로 도는 것처럼 보입니다.</p>
+        <div class="canvas-wrap">
+          <canvas id="apparentCanvas" width="520" height="360"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="bf-card">
+        <div class="ctrl-row" style="margin-top: 0;">
+          <label class="slider-label">
+            <span>지구 자전 시간: <strong id="rotTimeLabel">0.0시간 · 자전 각도 0° (별 이동 0°)</strong></span>
+            <input type="range" id="rotSlider" min="0" max="24" step="0.1" value="0">
+          </label>
+          <button type="button" class="bf-btn bf-btn-primary" id="rotPlayBtn">▶ 자전 재생</button>
+          <button type="button" class="bf-btn" id="rotResetBtn">↺ 초기화</button>
+        </div>
+        <div class="bf-callout" style="margin-top: 14px;">
+          <b>📐 왜 시간당 15°씩 움직일까?</b> 지구는 <b>24시간</b> 동안 한 바퀴(<b>360°</b>)를 자전합니다.<br>
+          따라서 <b>360° ÷ 24시간 = 15°/시간</b>! 예를 들어 <b>2시간</b>이 지나면 별은 <b>30°</b>, <b>3시간</b>이 지나면 <b>45°</b> 이동한 위치에 보입니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 핵심 정리 & 비교표 -->
+  <section id="tab3" class="tab-panel" aria-label="핵심 개념 정리 및 방위별 비교표">
+    <div class="section-block">
+      <div class="section-heading">
+        <h2>✨ 1. 별의 일주운동 핵심 개념</h2>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card">
+          <span class="bf-badge 지구과학">원인</span>
+          <h3>지구의 자전 (서 → 동)</h3>
+          <p>지구가 자전축을 중심으로 하루에 한 바퀴씩 <b>서쪽에서 동쪽</b>으로 회전하는 실제 운동입니다. 북극 위에서 보면 반시계 방향입니다.</p>
+          <div class="concept-meta">
+            <span class="meta-pill">🔄 24시간에 360°</span>
+            <span class="meta-pill">🧭 서 → 동</span>
+          </div>
+        </article>
+        <article class="concept-card">
+          <span class="bf-badge 물리">현상</span>
+          <h3>별의 일주운동 (동 → 서)</h3>
+          <p>지구의 자전 때문에 관측자에게는 하늘의 모든 별이 하루에 한 바퀴씩 <b>동쪽에서 서쪽</b>으로 도는 것처럼 보이는 <b>겉보기 운동</b>입니다.</p>
+          <div class="concept-meta">
+            <span class="meta-pill">⏱️ 1시간에 약 15°</span>
+            <span class="meta-pill">👁️ 겉보기 운동</span>
+          </div>
+        </article>
+        <article class="concept-card">
+          <span class="bf-badge 화학">기준점</span>
+          <h3>북극성과 회전 중심</h3>
+          <p>북극성은 지구의 자전축을 북쪽으로 연장한 방향에 거의 일치하여, 밤새 위치가 거의 변하지 않고 북쪽 하늘 별들의 회전 중심이 됩니다.</p>
+          <div class="concept-meta">
+            <span class="meta-pill">⭐ 거의 정지</span>
+            <span class="meta-pill">🧭 북쪽 방향 기준</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-heading">
+        <h2>📊 우리나라(북반구 중위도) 방위별 별의 일주운동 비교표</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="bf-table">
+          <thead>
+            <tr>
+              <th>관측 방향</th>
+              <th>별의 이동 방향</th>
+              <th>일주 궤적 모양</th>
+              <th>핵심 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>🧭 북쪽 하늘</b></td>
+              <td>북극성을 중심으로 <b>반시계 방향</b></td>
+              <td>북극성을 중심으로 한 동심원</td>
+              <td>북극성은 거의 움직이지 않음 (자전축 연장선)</td>
+            </tr>
+            <tr>
+              <td><b>🌅 동쪽 하늘</b></td>
+              <td><b>오른쪽 위로</b> 비스듬히 떠오름</td>
+              <td>왼쪽 아래 → 오른쪽 위 대각선</td>
+              <td>지평선에서 별들이 점점 높이 올라옴</td>
+            </tr>
+            <tr>
+              <td><b>☀️ 남쪽 하늘</b></td>
+              <td><b>왼쪽(동)에서 오른쪽(서)</b>으로 이동</td>
+              <td>지평선 위를 지나는 완만한 호</td>
+              <td>남쪽 하늘 중앙 부근에서 가장 높이(남중) 뜸</td>
+            </tr>
+            <tr>
+              <td><b>🌆 서쪽 하늘</b></td>
+              <td><b>오른쪽 아래로</b> 비스듬히 짐</td>
+              <td>왼쪽 위 → 오른쪽 아래 대각선</td>
+              <td>지평선 아래로 별들이 점점 가라앉아 사라짐</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bf-callout" style="margin-top: 16px;">
+        <b>🚆 일상 비유로 이해하기:</b> 달리는 기차 안에서 창밖을 보면, 실제로는 내가 앞으로 가는데도 창밖의 나무와 전봇대가 <b>반대 방향</b>으로 지나가는 것처럼 보입니다. 별의 일주운동도 지구가 서→동으로 도는 동안 별이 반대로 동→서로 움직이는 것처럼 보이는 현상입니다!
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 확인 퀴즈 -->
+  <section id="tab4" class="tab-panel" aria-label="확인 퀴즈">
+    <div class="section-block">
+      <div class="section-heading">
+        <h2>📝 배운 내용 확인 퀴즈 (6문항)</h2>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span class="bf-badge 지구과학" id="quizScoreBadge">점수: 0 / 6</span>
+          <button type="button" class="bf-btn" id="quizResetBtn">↺ 퀴즈 다시 풀기</button>
+        </div>
+      </div>
+      <div class="quiz-list" id="quizList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="bf-footer">
+  <div class="bf-footer-inner">
+    <div class="bf-footer-links">
+      <a href="../../index.html">🏠 홈으로</a>
+      <a href="../../index.html#sims">🧪 과학 시뮬레이션</a>
+      <a href="../../index.html#coding">💻 프로그램 수업</a>
+      <a href="https://github.com/YangSeonghwa/YangSeonghwa.github.io" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© Beflower · 중학교 1학년 과학 · 별의 일주운동 탐구</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* ==========================================================================
+     1. Theme Toggle
+     ========================================================================== */
+  const themeBtn = document.getElementById("themeToggleBtn");
+  function syncThemeBtn() {
+    const isDark = document.documentElement.classList.contains("bf-theme-dark");
+    themeBtn.textContent = isDark ? "☀️ 라이트 모드" : "🌙 다크 모드";
+  }
+  syncThemeBtn();
+  themeBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("bf-theme-dark");
+    document.documentElement.classList.toggle("bf-theme-light", !isDark);
+    document.documentElement.setAttribute("data-bf-theme", isDark ? "dark" : "light");
+    try { localStorage.setItem("bf-theme", isDark ? "dark" : "light"); } catch (e) {}
+    syncThemeBtn();
+  });
+
+  /* ==========================================================================
+     2. Tab Switching
+     ========================================================================== */
+  const tabBtns = document.querySelectorAll(".sim-tabs button");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach((b) => b.classList.toggle("on", b === btn));
+      tabPanels.forEach((p) => p.classList.toggle("active", p.id === target));
+    });
+  });
+
+  /* ==========================================================================
+     3. Tab 1: Sky Direction Diurnal Motion Simulation (Spherical Projection)
+     ========================================================================== */
+  const LAT = 37.5 * Math.PI / 180; // 대한민국 중위도 (37.5° N)
+  const DIR_INFO = {
+    N: {
+      camAz: 0,
+      label: "북쪽 하늘 (N)",
+      move: "북극성 중심 반시계",
+      title: "🧭 북쪽 하늘에서의 일주운동",
+      tag: "반시계 방향 회전",
+      desc: "북쪽 하늘에서는 <b>북극성</b>을 중심으로 주변의 별들이 <b>반시계 방향</b>으로 원을 그리며 돕니다.",
+      points: [
+        "북극성은 지구의 자전축 연장선 위에 있어 거의 움직이지 않습니다.",
+        "1시간마다 모든 별이 북극성을 중심으로 약 15°씩 반시계 방향으로 회전합니다.",
+        "북두칠성, 카시오페이아자리 등 주극성은 지평선 아래로 지지 않고 계속 돌며 보입니다."
+      ],
+      leftLabel: "서 (W)",
+      centerLabel: "북 (N)",
+      rightLabel: "동 (E)"
+    },
+    E: {
+      camAz: 90,
+      label: "동쪽 하늘 (E)",
+      move: "오른쪽 위로 비스듬히",
+      title: "🌅 동쪽 하늘에서의 일주운동",
+      tag: "오른쪽 위로 떠오름",
+      desc: "동쪽 하늘에서는 지평선 아래에 있던 별들이 <b>오른쪽 위로 비스듬히</b> 떠오릅니다.",
+      points: [
+        "지구가 서에서 동으로 자전하기 때문에, 동쪽 지평선 너머의 별이 하늘 위로 올라옵니다.",
+        "북반구 중위도에서는 수직이 아니라 남쪽(오른쪽)으로 약 52.5° 기울어진 대각선으로 떠오릅니다.",
+        "시간이 지날수록 별의 고도(높이)가 점점 높아집니다."
+      ],
+      leftLabel: "북 (N)",
+      centerLabel: "동 (E)",
+      rightLabel: "남 (S)"
+    },
+    S: {
+      camAz: 180,
+      label: "남쪽 하늘 (S)",
+      move: "왼쪽 → 오른쪽 (동→서)",
+      title: "☀️ 남쪽 하늘에서의 일주운동",
+      tag: "왼쪽에서 오른쪽으로 호",
+      desc: "남쪽 하늘에서는 별들이 <b>왼쪽(동쪽)에서 오른쪽(서쪽)</b>으로 완만한 호를 그리며 이동합니다.",
+      points: [
+        "남쪽을 바라볼 때 왼쪽이 동쪽, 오른쪽이 서쪽입니다.",
+        "별이 정남쪽 자오선을 지날 때(남중) 하늘에서 가장 높은 고도에 도달합니다.",
+        "태양과 달이 낮과 밤에 동쪽에서 떠서 남쪽 하늘을 지나 서쪽으로 지는 모습과 같습니다."
+      ],
+      leftLabel: "동 (E)",
+      centerLabel: "남 (S)",
+      rightLabel: "서 (W)"
+    },
+    W: {
+      camAz: 270,
+      label: "서쪽 하늘 (W)",
+      move: "오른쪽 아래로 비스듬히",
+      title: "🌆 서쪽 하늘에서의 일주운동",
+      tag: "오른쪽 아래로 짐",
+      desc: "서쪽 하늘에서는 높이 떠 있던 별들이 <b>오른쪽 아래로 비스듬히</b> 지평선 아래로 집니다.",
+      points: [
+        "서쪽을 바라볼 때 왼쪽이 남쪽, 오른쪽이 북쪽입니다.",
+        "별들은 남쪽 위쪽에서 북쪽(오른쪽) 아래 방향을 향해 비스듬히 내려갑니다.",
+        "시간이 지나면 지평선 아래로 사라져 더 이상 보이지 않게 됩니다."
+      ],
+      leftLabel: "남 (S)",
+      centerLabel: "서 (W)",
+      rightLabel: "북 (N)"
+    }
+  };
+
+  // Star catalog: Polaris + bright guide stars + background field stars
+  const STARS = [
+    // Polaris
+    { raDeg: 37.9, decDeg: 89.26, mag: 1.9, color: "#fef08a", name: "북극성", isPolaris: true },
+    // Big Dipper (북두칠성)
+    { raDeg: 165.9, decDeg: 61.7, mag: 1.8, color: "#fde68a", name: "북두칠성" },
+    { raDeg: 165.4, decDeg: 56.4, mag: 2.3, color: "#e0f2fe" },
+    { raDeg: 178.4, decDeg: 53.7, mag: 2.4, color: "#e0f2fe" },
+    { raDeg: 183.8, decDeg: 57.0, mag: 3.3, color: "#f8fafc" },
+    { raDeg: 193.5, decDeg: 55.9, mag: 1.8, color: "#e0f2fe" },
+    { raDeg: 200.9, decDeg: 54.9, mag: 2.2, color: "#e0f2fe" },
+    { raDeg: 206.9, decDeg: 49.3, mag: 1.9, color: "#bae6fd" },
+    // Cassiopeia (카시오페이아)
+    { raDeg: 2.3, decDeg: 59.1, mag: 2.3, color: "#fed7aa", name: "카시오페이아" },
+    { raDeg: 10.1, decDeg: 56.5, mag: 2.2, color: "#fde68a" },
+    { raDeg: 14.2, decDeg: 60.7, mag: 2.4, color: "#bae6fd" },
+    { raDeg: 21.4, decDeg: 60.2, mag: 2.7, color: "#e0f2fe" },
+    { raDeg: 28.6, decDeg: 63.7, mag: 3.3, color: "#f8fafc" },
+    // Bright Equatorial / Southern / Eastern / Western stars
+    { raDeg: 88.8, decDeg: 7.4, mag: 0.5, color: "#fdba74", name: "베텔게우스" },
+    { raDeg: 78.6, decDeg: -8.2, mag: 0.2, color: "#93c5fd", name: "리겔" },
+    { raDeg: 101.3, decDeg: -16.7, mag: 0.0, color: "#e0f2fe", name: "시리우스" },
+    { raDeg: 279.2, decDeg: 38.8, mag: 0.1, color: "#bae6fd", name: "베가(직녀성)" },
+    { raDeg: 297.7, decDeg: 8.9, mag: 0.8, color: "#fef9c3", name: "알타이르(견우성)" },
+    { raDeg: 247.4, decDeg: -26.4, mag: 1.0, color: "#fca5a5", name: "안타레스" },
+    { raDeg: 213.9, decDeg: 19.2, mag: 0.1, color: "#fed7aa", name: "아크투루스" },
+    { raDeg: 79.2, decDeg: 46.0, mag: 0.2, color: "#fef08a", name: "카펠라" }
+  ];
+
+  // Deterministic pseudo-random stars covering the whole celestial sphere
+  let seed = 4219;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  }
+  for (let i = 0; i < 190; i++) {
+    const raDeg = rand() * 360;
+    const decDeg = Math.asin(rand() * 1.85 - 0.85) * 180 / Math.PI;
+    const mag = 1.6 + rand() * 2.8;
+    const colors = ["#ffffff", "#e0f2fe", "#fef3c7", "#fed7aa", "#bae6fd"];
+    STARS.push({
+      raDeg,
+      decDeg,
+      mag,
+      color: colors[i % colors.length]
+    });
+  }
+
+  // Constellation polylines (indices into STARS)
+  const CONSTELLATIONS = [
+    [1, 2, 3, 4, 5, 6, 7], // Big Dipper
+    [8, 9, 10, 11, 12]     // Cassiopeia
+  ];
+
+  const skyCv = document.getElementById("skyCanvas");
+  const skyCtx = skyCv.getContext("2d");
+  const timeSlider = document.getElementById("timeSlider");
+  const timeLabel = document.getElementById("timeLabel");
+  const playToggleBtn = document.getElementById("playToggleBtn");
+  const resetTimeBtn = document.getElementById("resetTimeBtn");
+  const trailToggle = document.getElementById("trailToggle");
+  const labelToggle = document.getElementById("labelToggle");
+
+  const statDir = document.getElementById("statDir");
+  const statMove = document.getElementById("statMove");
+  const statAngle = document.getElementById("statAngle");
+  const dirDetailBox = document.getElementById("dirDetailBox");
+
+  let currentDir = "N";
+  let simHours = 0;
+  let playing = true;
+  let speed = 1;
+  let lastFrame = performance.now();
+
+  function renderDirInfo() {
+    const info = DIR_INFO[currentDir];
+    statDir.textContent = info.label;
+    statMove.textContent = info.move;
+    dirDetailBox.innerHTML = `
+      <h3>${info.title} <span class="dir-tag">${info.tag}</span></h3>
+      <p>${info.desc}</p>
+      <ul>${info.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+    `;
+  }
+
+  function projectStar(raDeg, decDeg, hours, camAzDeg) {
+    const dec = decDeg * Math.PI / 180;
+    // LST starts at 105 deg so Big Dipper, Orion, etc. are nicely positioned across directions
+    const lstDeg = 105 + hours * 15;
+    const H = (lstDeg - raDeg) * Math.PI / 180;
+
+    const sinAlt = Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(H);
+    const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+    const cosAlt = Math.cos(alt);
+
+    const northComp = Math.cos(LAT) * Math.sin(dec) - Math.sin(LAT) * Math.cos(dec) * Math.cos(H);
+    const eastComp = -Math.cos(dec) * Math.sin(H);
+    let az = Math.atan2(eastComp, northComp); // 0=N, +PI/2=E, PI=S, -PI/2=W
+
+    let dAz = az - (camAzDeg * Math.PI / 180);
+    while (dAz > Math.PI) dAz -= Math.PI * 2;
+    while (dAz < -Math.PI) dAz += Math.PI * 2;
+
+    const altDeg = alt * 180 / Math.PI;
+    const dAzDeg = dAz * 180 / Math.PI;
+
+    // Wide-angle view: horizontal FOV ~ 118 deg, vertical altitude -4 deg to +78 deg
+    const W = skyCv.width;
+    const H_px = skyCv.height;
+    const horizonY = H_px - 58;
+    const scaleX = (W * 0.5) / 59;
+    const scaleY = (horizonY - 22) / 78;
+
+    const x = W * 0.5 + dAzDeg * scaleX;
+    const y = horizonY - altDeg * scaleY;
+    return { x, y, altDeg, dAzDeg, visible: Math.abs(dAzDeg) <= 64 && altDeg >= -2 && altDeg <= 82 };
+  }
+
+  function drawSky() {
+    const W = skyCv.width;
+    const H = skyCv.height;
+    const horizonY = H - 58;
+    const info = DIR_INFO[currentDir];
+
+    // Sky gradient
+    const skyGrad = skyCtx.createLinearGradient(0, 0, 0, horizonY);
+    skyGrad.addColorStop(0, "#020617");
+    skyGrad.addColorStop(0.6, "#0b1332");
+    skyGrad.addColorStop(1, "#172554");
+    skyCtx.fillStyle = skyGrad;
+    skyCtx.fillRect(0, 0, W, horizonY);
+
+    // Subtle azimuth & altitude grid
+    skyCtx.save();
+    skyCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+    skyCtx.lineWidth = 1;
+    [15, 30, 45, 60].forEach((altDeg) => {
+      const y = horizonY - altDeg * ((horizonY - 22) / 78);
+      skyCtx.beginPath();
+      skyCtx.moveTo(0, y);
+      skyCtx.lineTo(W, y);
+      skyCtx.stroke();
+    });
+    skyCtx.restore();
+
+    // Star trails (from 0h up to current simHours, or last 4 hours window if > 4h)
+    if (trailToggle.checked && simHours > 0.05) {
+      const startH = Math.max(0, simHours - 4.5);
+      const steps = Math.max(8, Math.ceil((simHours - startH) * 10));
+      STARS.forEach((s, idx) => {
+        if (s.mag > 2.8 && idx > 20) return; // Keep trails clean on bright stars
+        skyCtx.save();
+        skyCtx.beginPath();
+        let started = false;
+        for (let i = 0; i <= steps; i++) {
+          const h = startH + ((simHours - startH) * i) / steps;
+          const p = projectStar(s.raDeg, s.decDeg, h, info.camAz);
+          if (p.visible && p.y <= horizonY) {
+            if (!started) {
+              skyCtx.moveTo(p.x, p.y);
+              started = true;
+            } else {
+              skyCtx.lineTo(p.x, p.y);
+            }
+          } else {
+            started = false;
+          }
+        }
+        skyCtx.strokeStyle = s.isPolaris ? "rgba(253, 224, 71, 0.7)" : "rgba(125, 211, 252, 0.42)";
+        skyCtx.lineWidth = s.mag < 1.2 ? 2.1 : 1.3;
+        skyCtx.stroke();
+        skyCtx.restore();
+      });
+    }
+
+    // Constellation lines
+    skyCtx.save();
+    skyCtx.strokeStyle = "rgba(147, 197, 253, 0.35)";
+    skyCtx.lineWidth = 1.2;
+    CONSTELLATIONS.forEach((group) => {
+      skyCtx.beginPath();
+      let prevVis = false;
+      group.forEach((idx) => {
+        const s = STARS[idx];
+        const p = projectStar(s.raDeg, s.decDeg, simHours, info.camAz);
+        if (p.visible && p.y <= horizonY) {
+          if (!prevVis) skyCtx.moveTo(p.x, p.y);
+          else skyCtx.lineTo(p.x, p.y);
+          prevVis = true;
+        } else {
+          prevVis = false;
+        }
+      });
+      skyCtx.stroke();
+    });
+    skyCtx.restore();
+
+    // Stars
+    STARS.forEach((s) => {
+      const p = projectStar(s.raDeg, s.decDeg, simHours, info.camAz);
+      if (!p.visible || p.y > horizonY) return;
+      const r = Math.max(1.1, (4.4 - s.mag) * 1.15);
+
+      if (s.mag < 1.5 || s.isPolaris) {
+        const glow = skyCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.8);
+        glow.addColorStop(0, s.color);
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+        skyCtx.fillStyle = glow;
+        skyCtx.beginPath();
+        skyCtx.arc(p.x, p.y, r * 3.8, 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+
+      skyCtx.fillStyle = s.color;
+      skyCtx.beginPath();
+      skyCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      skyCtx.fill();
+
+      if (labelToggle.checked && s.name) {
+        skyCtx.fillStyle = s.isPolaris ? "#fde047" : "#e2e8f0";
+        skyCtx.font = s.isPolaris ? "bold 12.5px Pretendard, sans-serif" : "600 11.5px Pretendard, sans-serif";
+        skyCtx.textAlign = "left";
+        skyCtx.fillText(s.name, p.x + r + 5, p.y + 4);
+      }
+    });
+
+    // Motion direction guide arrow overlay (when labels are on)
+    if (labelToggle.checked) {
+      skyCtx.save();
+      skyCtx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+      skyCtx.fillStyle = "rgba(56, 189, 248, 0.9)";
+      skyCtx.lineWidth = 2.5;
+      skyCtx.setLineDash([6, 5]);
+      if (currentDir === "N") {
+        const pol = projectStar(STARS[0].raDeg, STARS[0].decDeg, simHours, 0);
+        if (pol.visible) {
+          skyCtx.beginPath();
+          skyCtx.arc(pol.x, pol.y, 76, -0.35, -2.35, true);
+          skyCtx.stroke();
+          // Arrowhead at -2.35 rad
+          const ax = pol.x + Math.cos(-2.35) * 76;
+          const ay = pol.y + Math.sin(-2.35) * 76;
+          skyCtx.setLineDash([]);
+          skyCtx.beginPath();
+          skyCtx.arc(ax, ay, 4.5, 0, Math.PI * 2);
+          skyCtx.fill();
+          skyCtx.font = "bold 12px Pretendard, sans-serif";
+          skyCtx.textAlign = "center";
+          skyCtx.fillText("↺ 반시계 방향 (15°/시간)", pol.x, pol.y - 90);
+        }
+      } else if (currentDir === "E") {
+        drawArrow(skyCtx, 230, horizonY - 42, 430, horizonY - 210, "↗ 오른쪽 위로 비스듬히 떠오름");
+      } else if (currentDir === "S") {
+        skyCtx.beginPath();
+        skyCtx.arc(W * 0.5, horizonY + 120, 290, -2.25, -0.89, false);
+        skyCtx.stroke();
+        skyCtx.setLineDash([]);
+        skyCtx.font = "bold 12.5px Pretendard, sans-serif";
+        skyCtx.textAlign = "center";
+        skyCtx.fillText("동(왼쪽) ───→ 서(오른쪽)으로 호를 그리며 이동", W * 0.5, 58);
+      } else if (currentDir === "W") {
+        drawArrow(skyCtx, 250, horizonY - 210, 450, horizonY - 42, "↘ 오른쪽 아래로 비스듬히 짐");
+      }
+      skyCtx.restore();
+    }
+
+    // Horizon silhouette
+    const groundGrad = skyCtx.createLinearGradient(0, horizonY, 0, H);
+    groundGrad.addColorStop(0, "#0f172a");
+    groundGrad.addColorStop(1, "#020617");
+    skyCtx.fillStyle = groundGrad;
+    skyCtx.fillRect(0, horizonY, W, H - horizonY);
+
+    // Subtle hills/trees silhouette
+    skyCtx.fillStyle = "#0b1120";
+    skyCtx.beginPath();
+    skyCtx.moveTo(0, horizonY);
+    skyCtx.quadraticCurveTo(110, horizonY - 14, 230, horizonY);
+    skyCtx.quadraticCurveTo(360, horizonY - 10, 510, horizonY);
+    skyCtx.quadraticCurveTo(610, horizonY - 16, W, horizonY);
+    skyCtx.lineTo(W, H);
+    skyCtx.lineTo(0, H);
+    skyCtx.closePath();
+    skyCtx.fill();
+
+    // Horizon line & compass labels
+    skyCtx.strokeStyle = "rgba(148, 163, 184, 0.55)";
+    skyCtx.lineWidth = 1.5;
+    skyCtx.beginPath();
+    skyCtx.moveTo(0, horizonY);
+    skyCtx.lineTo(W, horizonY);
+    skyCtx.stroke();
+
+    skyCtx.fillStyle = "#94a3b8";
+    skyCtx.font = "bold 13px Pretendard, sans-serif";
+    skyCtx.textAlign = "left";
+    skyCtx.fillText(info.leftLabel, 18, H - 22);
+    skyCtx.fillStyle = "#38bdf8";
+    skyCtx.font = "bold 15px Pretendard, sans-serif";
+    skyCtx.textAlign = "center";
+    skyCtx.fillText(`▲ ${info.centerLabel} ▲`, W * 0.5, H - 22);
+    skyCtx.fillStyle = "#94a3b8";
+    skyCtx.font = "bold 13px Pretendard, sans-serif";
+    skyCtx.textAlign = "right";
+    skyCtx.fillText(info.rightLabel, W - 18, H - 22);
+
+    // Top-left HUD badge
+    skyCtx.fillStyle = "rgba(15, 23, 42, 0.78)";
+    skyCtx.fillRect(12, 12, 224, 28);
+    skyCtx.fillStyle = "#f8fafc";
+    skyCtx.font = "600 12px Pretendard, sans-serif";
+    skyCtx.textAlign = "left";
+    const deg = Math.round(simHours * 15);
+    skyCtx.fillText(`중위도(37.5°N) · ${simHours.toFixed(1)}시간 (${deg}° 회전)`, 20, 30);
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, text) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 12 * Math.cos(ang - 0.4), y2 - 12 * Math.sin(ang - 0.4));
+    ctx.lineTo(x2 - 12 * Math.cos(ang + 0.4), y2 - 12 * Math.sin(ang + 0.4));
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.font = "bold 12.5px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(text, (x1 + x2) * 0.5, Math.min(y1, y2) - 14);
+  }
+
+  function updateReadouts() {
+    const deg = Math.round(simHours * 15);
+    timeLabel.textContent = `${simHours.toFixed(1)}시간 (회전 ${deg}°)`;
+    statAngle.textContent = `${deg}° (${simHours.toFixed(1)}시간)`;
+  }
+
+  document.querySelectorAll(".dir-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentDir = btn.dataset.dir;
+      document.querySelectorAll(".dir-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      renderDirInfo();
+    });
+  });
+
+  document.querySelectorAll(".speed-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      speed = Number(btn.dataset.speed);
+      document.querySelectorAll(".speed-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  timeSlider.addEventListener("input", () => {
+    simHours = Number(timeSlider.value);
+    updateReadouts();
+  });
+
+  playToggleBtn.addEventListener("click", () => {
+    playing = !playing;
+    playToggleBtn.textContent = playing ? "⏸ 일시정지" : "▶ 재생";
+  });
+
+  resetTimeBtn.addEventListener("click", () => {
+    simHours = 0;
+    timeSlider.value = "0";
+    updateReadouts();
+  });
+
+  /* ==========================================================================
+     4. Tab 2: Earth Rotation vs Apparent Motion
+     ========================================================================== */
+  const earthCv = document.getElementById("earthCanvas");
+  const earthCtx = earthCv.getContext("2d");
+  const appCv = document.getElementById("apparentCanvas");
+  const appCtx = appCv.getContext("2d");
+  const rotSlider = document.getElementById("rotSlider");
+  const rotTimeLabel = document.getElementById("rotTimeLabel");
+  const rotPlayBtn = document.getElementById("rotPlayBtn");
+  const rotResetBtn = document.getElementById("rotResetBtn");
+
+  let rotHours = 0;
+  let rotPlaying = false;
+
+  function drawPrinciple() {
+    const deg = rotHours * 15;
+    const rad = deg * Math.PI / 180;
+    rotTimeLabel.textContent = `${rotHours.toFixed(1)}시간 · 자전 각도 ${Math.round(deg)}° (별 이동 ${Math.round(deg)}°)`;
+
+    // Left: Earth rotating CCW (West -> East) seen from North Pole
+    const W = earthCv.width, H = earthCv.height;
+    const cx = W * 0.5, cy = H * 0.5;
+    earthCtx.fillStyle = "#040817";
+    earthCtx.fillRect(0, 0, W, H);
+
+    // Distant star ring
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const sx = cx + Math.cos(a) * 145;
+      const sy = cy + Math.sin(a) * 145;
+      earthCtx.fillStyle = i === 9 ? "#fde047" : "#94a3b8";
+      earthCtx.beginPath();
+      earthCtx.arc(sx, sy, i === 9 ? 5.5 : 2.5, 0, Math.PI * 2);
+      earthCtx.fill();
+    }
+    earthCtx.fillStyle = "#fde047";
+    earthCtx.font = "bold 12px Pretendard, sans-serif";
+    earthCtx.textAlign = "center";
+    earthCtx.fillText("멀리 있는 별 (실제 정지)", cx, 22);
+
+    // Earth body
+    const eGrad = earthCtx.createRadialGradient(cx - 15, cy - 15, 8, cx, cy, 62);
+    eGrad.addColorStop(0, "#38bdf8");
+    eGrad.addColorStop(1, "#1e3a8a");
+    earthCtx.fillStyle = eGrad;
+    earthCtx.beginPath();
+    earthCtx.arc(cx, cy, 58, 0, Math.PI * 2);
+    earthCtx.fill();
+
+    // Observer rotating CCW (-rad in canvas coords where Y is down -> CCW!)
+    const obsAng = -Math.PI / 2 - rad;
+    const ox = cx + Math.cos(obsAng) * 58;
+    const oy = cy + Math.sin(obsAng) * 58;
+
+    // Rotation arrow
+    earthCtx.strokeStyle = "#34d399";
+    earthCtx.lineWidth = 2.5;
+    earthCtx.beginPath();
+    earthCtx.arc(cx, cy, 78, -0.4, -2.5, true);
+    earthCtx.stroke();
+    earthCtx.fillStyle = "#34d399";
+    earthCtx.font = "bold 12px Pretendard, sans-serif";
+    earthCtx.fillText("↺ 지구 자전 (서 → 동)", cx, cy + 102);
+
+    // Observer dot + North pole
+    earthCtx.fillStyle = "#ffffff";
+    earthCtx.beginPath();
+    earthCtx.arc(cx, cy, 4, 0, Math.PI * 2);
+    earthCtx.fill();
+    earthCtx.font = "bold 11px Pretendard, sans-serif";
+    earthCtx.fillText("북극", cx, cy + 16);
+
+    earthCtx.fillStyle = "#f43f5e";
+    earthCtx.beginPath();
+    earthCtx.arc(ox, oy, 6, 0, Math.PI * 2);
+    earthCtx.fill();
+    earthCtx.fillStyle = "#fda4af";
+    earthCtx.fillText("관측자", ox + (ox >= cx ? 24 : -24), oy + (oy >= cy ? 14 : -10));
+
+    // Right: Apparent sky from observer's perspective (stars move CW: East -> West)
+    appCtx.fillStyle = "#040817";
+    appCtx.fillRect(0, 0, W, H);
+
+    // Horizon bar
+    appCtx.fillStyle = "#0f172a";
+    appCtx.fillRect(0, H - 52, W, 52);
+    appCtx.strokeStyle = "#64748b";
+    appCtx.beginPath();
+    appCtx.moveTo(0, H - 52);
+    appCtx.lineTo(W, H - 52);
+    appCtx.stroke();
+
+    appCtx.fillStyle = "#94a3b8";
+    appCtx.font = "bold 13px Pretendard, sans-serif";
+    appCtx.textAlign = "left";
+    appCtx.fillText("동 (E)", 20, H - 20);
+    appCtx.textAlign = "center";
+    appCtx.fillStyle = "#38bdf8";
+    appCtx.fillText("남쪽 하늘 기준", W * 0.5, H - 20);
+    appCtx.textAlign = "right";
+    appCtx.fillStyle = "#94a3b8";
+    appCtx.fillText("서 (W)", W - 20, H - 20);
+
+    // Star arc across sky
+    const arcR = 175;
+    const arcCy = H - 52;
+    appCtx.strokeStyle = "rgba(253, 224, 71, 0.3)";
+    appCtx.lineWidth = 2;
+    appCtx.setLineDash([5, 5]);
+    appCtx.beginPath();
+    appCtx.arc(cx, arcCy, arcR, Math.PI, 0, false);
+    appCtx.stroke();
+    appCtx.setLineDash([]);
+
+    // Apparent star moving from Left (East, PI) to Right (West, 0)
+    const starPhase = (rotHours % 12) / 12; // 0..1 across sky
+    const sAng = Math.PI - starPhase * Math.PI;
+    const sx = cx + Math.cos(sAng) * arcR;
+    const sy = arcCy - Math.sin(sAng) * arcR;
+
+    appCtx.fillStyle = "#fde047";
+    appCtx.beginPath();
+    appCtx.arc(sx, sy, 8, 0, Math.PI * 2);
+    appCtx.fill();
+
+    appCtx.fillStyle = "#fde047";
+    appCtx.font = "bold 12.5px Pretendard, sans-serif";
+    appCtx.textAlign = "center";
+    appCtx.fillText("별의 겉보기 이동 (동 → 서, 15°/시간)", cx, 32);
+    appCtx.fillStyle = "#cbd5e1";
+    appCtx.font = "12px Pretendard, sans-serif";
+    appCtx.fillText(`회전 각도: ${Math.round(deg)}°`, sx, sy - 16);
+  }
+
+  rotSlider.addEventListener("input", () => {
+    rotHours = Number(rotSlider.value);
+    drawPrinciple();
+  });
+  rotPlayBtn.addEventListener("click", () => {
+    rotPlaying = !rotPlaying;
+    rotPlayBtn.textContent = rotPlaying ? "⏸ 일시정지" : "▶ 자전 재생";
+  });
+  rotResetBtn.addEventListener("click", () => {
+    rotHours = 0;
+    rotSlider.value = "0";
+    drawPrinciple();
+  });
+
+  /* ==========================================================================
+     5. Tab 4: Quiz
+     ========================================================================== */
+  const QUIZZES = [
+    {
+      q: "1. 밤하늘의 별이 하루에 한 바퀴씩 도는 것처럼 보이는 '별의 일주운동'이 일어나는 근본적인 원인은 무엇인가요?",
+      opts: ["별이 지구 주위를 공전하기 때문", "지구가 자전하기 때문", "태양이 자전하기 때문", "달이 지구 주위를 공전하기 때문"],
+      ans: 1,
+      exp: "정답: 지구가 자전하기 때문! 별들이 실제로 도는 것이 아니라, 지구가 하루에 한 바퀴씩 자전하기 때문에 생기는 겉보기 운동입니다."
+    },
+    {
+      q: "2. 지구의 자전 방향과 별의 일주운동 방향을 바르게 짝지은 것은?",
+      opts: ["지구: 서→동 / 별: 서→동", "지구: 동→서 / 별: 동→서", "지구: 서→동 / 별: 동→서", "지구: 동→서 / 별: 서→동"],
+      ans: 2,
+      exp: "정답: 지구(서→동) / 별(동→서)! 지구가 서쪽에서 동쪽으로 자전하므로, 하늘의 별은 반대 방향인 동쪽에서 서쪽으로 움직이는 것처럼 보입니다."
+    },
+    {
+      q: "3. 밤하늘의 어떤 별을 3시간 동안 관측했을 때, 이 별은 일주운동을 하며 약 몇 도(°) 회전했을까요?",
+      opts: ["15°", "30°", "45°", "90°"],
+      ans: 2,
+      exp: "정답: 45°! 지구는 24시간에 360° 자전하므로 1시간에 15°씩 회전합니다. 따라서 3시간 동안 15° × 3 = 45° 이동합니다."
+    },
+    {
+      q: "4. 우리나라(북반구 중위도)에서 북쪽 하늘을 바라보며 밤새 별을 관측할 때, 별들은 어떻게 움직이나요?",
+      opts: ["북극성을 중심으로 시계 방향으로 돈다", "북극성을 중심으로 반시계 방향으로 돈다", "오른쪽 위로 비스듬히 떠오른다", "오른쪽 아래로 비스듬히 진다"],
+      ans: 1,
+      exp: "정답: 북극성을 중심으로 반시계 방향으로 돈다! 북쪽 하늘에서는 북극성을 중심으로 반시계 방향으로 원을 그립니다."
+    },
+    {
+      q: "5. 다음 중 우리나라에서 별이 '오른쪽 위로 비스듬히 떠오르는' 모습과 '오른쪽 아래로 비스듬히 지는' 모습을 볼 수 있는 하늘을 순서대로 짝지은 것은?",
+      opts: ["동쪽 하늘 - 서쪽 하늘", "서쪽 하늘 - 동쪽 하늘", "남쪽 하늘 - 북쪽 하늘", "북쪽 하늘 - 남쪽 하늘"],
+      ans: 0,
+      exp: "정답: 동쪽 하늘 - 서쪽 하늘! 동쪽 하늘에서는 오른쪽 위로 비스듬히 떠오르고, 서쪽 하늘에서는 오른쪽 아래로 비스듬히 집니다."
+    },
+    {
+      q: "6. 북쪽 하늘의 여러 별들이 모두 움직이는 동안, 유독 '북극성'만 거의 움직이지 않고 제자리에 있는 이유는 무엇인가요?",
+      opts: ["북극성이 지구에서 가장 가까운 별이기 때문", "북극성이 너무 무거워서 움직이지 않기 때문", "북극성이 지구의 자전축 연장선 위에 있기 때문", "북극성이 지구와 같은 속도로 공전하기 때문"],
+      ans: 2,
+      exp: "정답: 북극성이 지구의 자전축 연장선 위에 있기 때문! 팽이를 돌릴 때 가운데 축이 제자리에 있는 것과 같은 원리입니다."
+    }
+  ];
+
+  const quizListEl = document.getElementById("quizList");
+  const quizScoreBadge = document.getElementById("quizScoreBadge");
+  const quizResetBtn = document.getElementById("quizResetBtn");
+  let quizAnswers = new Array(QUIZZES.length).fill(null);
+
+  function renderQuiz() {
+    quizListEl.innerHTML = "";
+    let score = 0;
+    QUIZZES.forEach((item, qi) => {
+      const card = document.createElement("article");
+      card.className = "quiz-card";
+      const chosen = quizAnswers[qi];
+      if (chosen === item.ans) score++;
+
+      const qEl = document.createElement("p");
+      qEl.className = "quiz-q";
+      qEl.textContent = item.q;
+      card.appendChild(qEl);
+
+      const optsEl = document.createElement("div");
+      optsEl.className = "quiz-opts";
+      item.opts.forEach((optText, oi) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.textContent = optText;
+        if (chosen !== null) {
+          if (oi === item.ans) btn.classList.add("correct");
+          else if (oi === chosen) btn.classList.add("wrong");
+        }
+        btn.addEventListener("click", () => {
+          quizAnswers[qi] = oi;
+          renderQuiz();
+        });
+        optsEl.appendChild(btn);
+      });
+      card.appendChild(optsEl);
+
+      const expEl = document.createElement("div");
+      expEl.className = "quiz-exp" + (chosen !== null ? " show" : "");
+      expEl.textContent = item.exp;
+      card.appendChild(expEl);
+
+      quizListEl.appendChild(card);
+    });
+    quizScoreBadge.textContent = `점수: ${score} / ${QUIZZES.length}`;
+  }
+
+  quizResetBtn.addEventListener("click", () => {
+    quizAnswers.fill(null);
+    renderQuiz();
+  });
+
+  /* ==========================================================================
+     6. Animation Loop
+     ========================================================================== */
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    if (playing) {
+      simHours = (simHours + dt * 0.45 * speed) % 24;
+      timeSlider.value = simHours.toFixed(1);
+      updateReadouts();
+    }
+    drawSky();
+
+    if (rotPlaying) {
+      rotHours = (rotHours + dt * 0.6) % 24;
+      rotSlider.value = rotHours.toFixed(1);
+      drawPrinciple();
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  renderDirInfo();
+  updateReadouts();
+  drawPrinciple();
+  renderQuiz();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

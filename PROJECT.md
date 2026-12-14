@@ -5,7 +5,7 @@ Beflower(중학교 과학 교사)의 GitHub Pages 홈페이지. 학년별 과학
 
 ## 현재 상태
 - 진행도: 운영 중 (https://yangseonghwa.github.io/)
-- 마지막 갱신: 2026-12-10 by gemini
+- 마지막 갱신: 2026-12-14 by gemini
 - 지금 되는 것:
   - **프로그램 수업 마무리 종합 웹페이지 (`index.html`)**: '나의 꿈(My Dream)' 비전 카드·선언문 빌더, 'UN 지속가능발전목표(SDGs) 17개 목표' 5Ps 필터·구현 및 실행 강화 전략 패널, 6대 실천 미션 트래커(`localStorage` 영속성), 과학 시뮬레이션 아카이브(`sims.json` 연동), 라이트/다크 모드 지원
   - **GitHub Pages 배포 설정 및 가이드**: `.nojekyll`, `DEPLOY_GUIDE.md`
@@ -49,6 +49,7 @@ projects/yangseonghwa.github.io/
   grade1/ grade2/        ← 학년별 과학 시뮬레이션 및 수업 발표 자료 (grade3는 아직 없음)
   grade1/solar-system/index.html        ← 중1 태양계 구성 천체 탐구 수업 발표(10장) + 궤도 시뮬레이션·퀴즈
   grade1/sun-surface-atmosphere/index.html ← 중1 태양의 표면(광구·쌀알 무늬·흑점)과 대기(채층·코로나·홍염·플레어) 시뮬레이션·퀴즈·관측 링크
+  grade1/star-diurnal-motion/index.html    ← 중1 별의 일주운동(지구의 자전·방위별 궤적·15°/시간·비교표·퀴즈) 인터랙티브 시뮬레이션
   grade2/star-brightness/index.html     ← 중2 별의 밝기와 등급 수업 발표(11장) + 역제곱 법칙·등급 비교 시뮬레이션
   grade2/star-color-distance/index.html ← 중2 천체의 색깔과 별까지의 거리 판별 수업 발표(10장) + 색깔·절대등급·10pc 거리 시뮬레이션
   grade2/milky-way/index.html           ← 중2 우리은하의 구조와 크기 수업 발표(10장) + 위/옆 입체 구조·여름/겨울 은하수 시뮬레이션
@@ -77,6 +78,7 @@ projects/yangseonghwa.github.io/
 - [x] 중학교 2학년 과학 「성간 물질, 성운과 성단」 발표 자료 및 인터랙티브 시뮬레이션 추가 (`grade2/nebula-cluster/index.html`)
 - [x] 중학교 1학년 과학 「태양계 구성 천체 탐구」 발표 자료 및 시뮬레이션 추가 (`grade1/solar-system/index.html`)
 - [x] 중학교 1학년 과학 「태양의 표면과 대기 탐구」 인터랙티브 시뮬레이션 추가 (`grade1/sun-surface-atmosphere/index.html`)
+- [x] 중학교 1학년 과학 「별의 일주운동 탐구」 인터랙티브 시뮬레이션 추가 (`grade1/star-diurnal-motion/index.html`)
 - [x] 프로그램 수업 「AI 바이브 코딩 구조와 인증 마스터 클래스」 발표 자료·활동지 추가
 - [ ] 중학교 3학년 과학 시뮬레이션 추가
 - [ ] 실제 수업 전 ChatGPT의 GitHub 연결 화면을 확인하고 발표 자료의 메뉴 이름·스크린샷 보강
