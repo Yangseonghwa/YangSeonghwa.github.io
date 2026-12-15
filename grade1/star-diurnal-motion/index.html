@@ -547,6 +547,9 @@
     border-color: var(--bf-main);
     color: #ffffff;
   }
+  .bf-jump-btn[hidden] {
+    display: none;
+  }
   .bf-deck.deck-all .bf-deck-jumps {
     display: none;
   }
@@ -3201,7 +3204,19 @@
 
     function updateUI() {
       slides.forEach((s, i) => s.classList.toggle("is-active", i === cur));
-      jumpBtns.forEach((b, i) => b.classList.toggle("is-active", i === cur));
+      // 수준(data-level)이 있는 덱(⑥)은 현재 수준의 점프 칩만 보여준다.
+      // 도입 화면에서는 수준선택 + 수준별 목차 칩만, 그 외에는 수준선택 +
+      // 현재 수준의 목차·활동 칩만 보인다(19개 → 최대 7개).
+      const curSlide = slides[cur];
+      const curLevel = curSlide && curSlide.dataset.level;
+      const isIntro = !!(curSlide && curSlide.id.endsWith("-intro"));
+      jumpBtns.forEach((b, i) => {
+        b.classList.toggle("is-active", i === cur);
+        const s = slides[i];
+        const visible = !s.dataset.level || i === 0 ||
+          (isIntro ? s.id.endsWith("-toc") : s.dataset.level === curLevel);
+        b.hidden = !visible;
+      });
       if (counterEl) counterEl.textContent = `${cur + 1} / ${slides.length}`;
       if (progFill) progFill.style.width = `${((cur + 1) / slides.length) * 100}%`;
       if (prevBtn) prevBtn.disabled = showAll || cur === 0;
