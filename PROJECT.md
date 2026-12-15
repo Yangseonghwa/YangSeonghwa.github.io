@@ -49,7 +49,7 @@ projects/yangseonghwa.github.io/
   grade1/ grade2/        ← 학년별 과학 시뮬레이션 및 수업 발표 자료 (grade3는 아직 없음)
   grade1/solar-system/index.html        ← 중1 태양계 구성 천체 탐구 수업 발표(10장) + 궤도 시뮬레이션·퀴즈
   grade1/sun-surface-atmosphere/index.html ← 중1 태양의 표면(광구·쌀알 무늬·흑점)과 대기(채층·코로나·홍염·플레어) 시뮬레이션·퀴즈·관측 링크
-  grade1/star-diurnal-motion/index.html    ← 중1 별의 일주운동(지구의 자전·방위별 궤적·15°/시간·비교표·퀴즈·연구 배경·수준별 실천·미래 상상 토론) 인터랙티브 시뮬레이션
+  grade1/star-diurnal-motion/index.html    ← 중1 별의 일주운동(지구의 자전·방위별 궤적·15°/시간·비교표·퀴즈 + 탭 ⑤⑥⑦ 수업 발표용 슬라이드 덱·전체화면·전체 보기·인쇄) 인터랙티브 시뮬레이션
   grade2/star-brightness/index.html     ← 중2 별의 밝기와 등급 수업 발표(11장) + 역제곱 법칙·등급 비교 시뮬레이션
   grade2/star-color-distance/index.html ← 중2 천체의 색깔과 별까지의 거리 판별 수업 발표(10장) + 색깔·절대등급·10pc 거리 시뮬레이션
   grade2/milky-way/index.html           ← 중2 우리은하의 구조와 크기 수업 발표(10장) + 위/옆 입체 구조·여름/겨울 은하수 시뮬레이션
