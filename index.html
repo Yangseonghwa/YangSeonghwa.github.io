@@ -7,7 +7,10 @@
 <meta name="description" content="과학 교사 Beflower가 만드는 중학교 학년별 과학 웹 시뮬레이션과 프로그램(바이브 코딩) 수업 모음">
 <meta property="og:title" content="Beflower의 과학 시뮬레이션 랩">
 <meta property="og:description" content="눈으로 보고 손으로 조작하며 배우는 중학교 과학 시뮬레이션 & AI 바이브 코딩 수업 연구실">
-<meta property="og:image" content="images/hero.png">
+<meta property="og:image" content="images/hero-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<link rel="preload" as="image" href="images/hero.webp" type="image/webp">
 <script>
   (function() {
     try {
@@ -36,13 +39,13 @@
   /* 1. Hero Banner */
   .hero {
     position: relative;
-    min-height: 500px;
+    min-height: clamp(540px, 80vh, 720px);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: #ffffff;
-    padding: 76px 20px 124px;
+    padding: 84px 20px 132px;
     background: linear-gradient(135deg, #07192d 0%, #114b5f 48%, #188067 78%, #d96b98 100%);
     overflow: hidden;
   }
@@ -50,21 +53,86 @@
   .hero::before {
     content: "";
     position: absolute;
+    inset: -2%;
+    background: url("images/hero.webp") center 62% / cover no-repeat;
+    opacity: 0.97;
+    animation: bfHeroDrift 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes bfHeroDrift {
+    from { transform: scale(1.02) translateY(0); }
+    to { transform: scale(1.09) translateY(-1.2%); }
+  }
+
+  /* Twinkling star layer above the hero artwork */
+  .hero-stars {
+    position: absolute;
     inset: 0;
-    background: url("images/hero.png") center / cover no-repeat;
-    opacity: 0.42;
-    transform: scale(1.03);
-    transition: transform 8s ease, opacity 0.4s ease;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1.7px),
+      radial-gradient(circle, rgba(186, 230, 253, 0.85) 1px, transparent 1.6px),
+      radial-gradient(circle, rgba(251, 207, 232, 0.8) 1.2px, transparent 1.9px);
+    background-size: 190px 190px, 270px 270px, 340px 340px;
+    background-position: 12px 30px, 90px 120px, 180px 60px;
+    opacity: 0.45;
+    animation: bfTwinkle 4.5s ease-in-out infinite alternate;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+    mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+  }
+
+  @keyframes bfTwinkle {
+    from { opacity: 0.28; }
+    to { opacity: 0.55; }
+  }
+
+  /* Falling cherry-blossom petals */
+  .hero-petals {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-petals span {
+    position: absolute;
+    top: -6%;
+    width: 13px;
+    height: 17px;
+    border-radius: 90% 4px 90% 4px;
+    background: linear-gradient(135deg, #ffe0ec 0%, #f9a8c9 55%, #ec7ea5 100%);
+    box-shadow: 0 2px 8px rgba(244, 114, 182, 0.35);
+    opacity: 0;
+    animation: bfPetalFall 13s linear infinite;
+  }
+
+  .hero-petals span:nth-child(1) { left: 6%;  animation-delay: -2s;  animation-duration: 14s; }
+  .hero-petals span:nth-child(2) { left: 18%; animation-delay: -8s;  animation-duration: 17s; width: 10px; height: 13px; }
+  .hero-petals span:nth-child(3) { left: 32%; animation-delay: -5s;  animation-duration: 12s; }
+  .hero-petals span:nth-child(4) { left: 47%; animation-delay: -11s; animation-duration: 16s; width: 9px; height: 12px; }
+  .hero-petals span:nth-child(5) { left: 61%; animation-delay: -3s;  animation-duration: 13s; }
+  .hero-petals span:nth-child(6) { left: 74%; animation-delay: -9s;  animation-duration: 18s; width: 11px; height: 14px; }
+  .hero-petals span:nth-child(7) { left: 86%; animation-delay: -6s;  animation-duration: 12.5s; }
+  .hero-petals span:nth-child(8) { left: 94%; animation-delay: -13s; animation-duration: 15s; width: 9px; height: 12px; }
+
+  @keyframes bfPetalFall {
+    0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.85; }
+    50% { transform: translate3d(4vw, 40vh, 0) rotate(195deg); opacity: 0.75; }
+    100% { transform: translate3d(-2vw, 82vh, 0) rotate(360deg); opacity: 0; }
   }
 
   .hero::after {
     content: "";
     position: absolute;
     inset: 0;
+    pointer-events: none;
     background:
-      radial-gradient(circle at 18% 22%, rgba(52, 211, 153, 0.28) 0%, transparent 42%),
-      radial-gradient(circle at 82% 28%, rgba(244, 114, 182, 0.26) 0%, transparent 45%),
-      linear-gradient(180deg, rgba(6, 15, 29, 0.48) 0%, rgba(7, 18, 34, 0.82) 100%);
+      radial-gradient(ellipse 64% 60% at 50% 44%, rgba(4, 14, 28, 0.54) 0%, rgba(4, 14, 28, 0.22) 58%, rgba(4, 14, 28, 0) 78%),
+      linear-gradient(180deg, rgba(5, 16, 30, 0.34) 0%, rgba(5, 16, 30, 0) 30%, rgba(5, 16, 30, 0) 68%, rgba(5, 16, 30, 0.42) 100%);
   }
 
   /* Floating Ambient Orbs */
@@ -72,7 +140,8 @@
     position: absolute;
     border-radius: 50%;
     filter: blur(42px);
-    opacity: 0.45;
+    opacity: 0.16;
+    mix-blend-mode: screen;
     pointer-events: none;
     z-index: 1;
     animation: bfFloat 6s ease-in-out infinite;
@@ -130,11 +199,11 @@
 
   .hero h1 {
     margin: 0 0 14px;
-    font-size: clamp(30px, 5.6vw, 54px);
+    font-size: clamp(32px, 6vw, 60px);
     font-weight: 900;
     letter-spacing: -0.035em;
     line-height: 1.18;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 3px 18px rgba(2, 10, 22, 0.75), 0 8px 42px rgba(2, 10, 22, 0.55);
   }
 
   .hero h1 .hero-accent {
@@ -151,7 +220,7 @@
     font-weight: 500;
     color: rgba(248, 250, 252, 0.92);
     line-height: 1.6;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 2px 14px rgba(2, 10, 22, 0.8);
   }
 
   .hero-actions {
@@ -313,6 +382,8 @@
 
   /* 3. Section Containers */
   section.hub-section {
+    position: relative;
+    overflow: hidden;
     background: var(--bf-surface);
     border: 1px solid var(--bf-line);
     border-radius: var(--bf-radius-xl);
@@ -321,6 +392,17 @@
     box-shadow: var(--bf-shadow-md);
     scroll-margin-top: 130px;
     transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  section.hub-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #10b981 0%, #38bdf8 48%, #f472b6 100%);
+    opacity: 0.9;
   }
 
   .section-head {
@@ -604,6 +686,7 @@
 
   .sim {
     position: relative;
+    overflow: hidden;
     border: 1px solid var(--bf-line);
     border-radius: var(--bf-radius-md);
     padding: 20px;
@@ -614,6 +697,23 @@
     gap: 12px;
     transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
     animation: bfFadeUp 0.45s var(--bf-ease-out) both;
+  }
+
+  .sim::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s var(--bf-ease-out);
+  }
+
+  .sim:hover::before {
+    transform: scaleX(1);
   }
 
   .sim:hover {
@@ -729,6 +829,8 @@
   }
 
   .lesson {
+    position: relative;
+    overflow: hidden;
     border: 1px solid var(--bf-line);
     border-radius: var(--bf-radius-md);
     padding: 22px;
@@ -739,6 +841,23 @@
     background: linear-gradient(165deg, var(--bf-surface) 0%, var(--bf-surface-muted) 100%);
     transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
     animation: bfFadeUp 0.45s var(--bf-ease-out) both;
+  }
+
+  .lesson::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f472b6, #a78bfa);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.32s var(--bf-ease-out);
+  }
+
+  .lesson:hover::before {
+    transform: scaleX(1);
   }
 
   .lesson:hover {
@@ -859,8 +978,11 @@
 
   @media (max-width: 640px) {
     .hero {
-      padding: 56px 16px 104px;
-      min-height: 440px;
+      padding: 60px 16px 108px;
+      min-height: 500px;
+    }
+    .hero-petals span:nth-child(n+5) {
+      display: none;
     }
     .hero-stats {
       grid-template-columns: repeat(2, 1fr);
@@ -912,6 +1034,8 @@
 <header class="hero">
   <div class="hero-orb orb-1" aria-hidden="true"></div>
   <div class="hero-orb orb-2" aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"></div>
+  <div class="hero-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="hero-inner">
     <div class="hero-kicker">
       <span class="hero-kicker-dot" aria-hidden="true"></span>

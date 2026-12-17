@@ -5,11 +5,12 @@ Beflower(중학교 과학 교사)의 GitHub Pages 홈페이지. 학년별 과학
 
 ## 현재 상태
 - 진행도: 운영 중 (https://yangseonghwa.github.io/)
-- 마지막 갱신: 2026-12-15 by antigravity
+- 마지막 갱신: 2026-12-17 by muse
 - 지금 되는 것:
   - **프로그램 수업 마무리 종합 웹페이지 (`index.html`)**: '나의 꿈(My Dream)' 비전 카드·선언문 빌더, 'UN 지속가능발전목표(SDGs) 17개 목표' 5Ps 필터·구현 및 실행 강화 전략 패널, 6대 실천 미션 트래커(`localStorage` 영속성), 과학 시뮬레이션 아카이브(`sims.json` 연동), 라이트/다크 모드 지원
   - **GitHub Pages 배포 설정 및 가이드**: `.nojekyll`, `DEPLOY_GUIDE.md`
   - **과거 실습/프로그램 수업 파일 정리 완료**: `rainy-autumn/`, `snake-game/`, `programming/` 제거 및 `lessons.json` 초기화(`[]`)
+  - **메인 히어로 배경 교체 및 디자인 다듬기(2026-12-17)**: 벚꽃잎이 별·은하수로 이어지는 새 히어로 일러스트(`images/hero.webp`, 1920×1080, 약 0.2MB — 기존 `hero.png` 1.9MB 대체)를 생성해 메인 히어로와 서브페이지 공통 헤더(`.bf-page-header`) 배경으로 적용, 느린 줌·반짝이는 별·떨어지는 꽃잎 애니메이션(모바일 꽃잎 축소, `prefers-reduced-motion` 존중), 섹션/카드 상단 그라데이션 포인트, 포커스 링·스크롤바·푸터 그라데이션 경계 추가. 공유 미리보기 이미지는 `images/hero-og.jpg`(1200×675)
   - **Beflower 공통 디자인 시스템 v2.0(`assets/css/beflower.css`) 및 메인 포털·서브페이지 전면 개편 완료**:
     - 라이트/다크 모드 양방향 테마 시스템(`html.bf-theme-dark`, `prefers-color-scheme: dark`, `localStorage` 영속성 및 원클릭 토글 버튼 `.bf-theme-toggle`)
     - Pretendard Variable 기반 모던 타이포그래피, 유동적 `clamp()` 스케일, 한글 `word-break: keep-all` 가독성 최적화

@@ -554,7 +554,9 @@ body.bf-theme-dark .bf-nav a.active,
 .bf-page-header {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b2239 0%, #188067 64%, #ec7ea5 100%);
+  background:
+    linear-gradient(100deg, rgba(7, 25, 45, 0.88) 0%, rgba(17, 75, 95, 0.72) 55%, rgba(120, 45, 90, 0.62) 100%),
+    url("../../images/hero.webp") center 68% / cover no-repeat;
   color: #ffffff;
   padding: 34px 20px 38px;
   border-radius: 0 0 32px 32px;
@@ -934,6 +936,42 @@ body.bf-theme-dark .bf-footer,
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   8. Finishing touches (focus, scrollbar, footer accent)
+   ========================================================================== */
+:focus-visible {
+  outline: 3px solid var(--bf-main);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bf-main) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #10b981, #38bdf8 55%, #f472b6);
+  border-radius: 999px;
+  border: 2px solid var(--bf-bg);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bf-footer {
+  border-top: 3px solid transparent;
+  background:
+    linear-gradient(var(--bf-glass), var(--bf-glass)) padding-box,
+    linear-gradient(90deg, #10b981, #38bdf8 50%, #f472b6) border-box;
 }
 
 @media print {
