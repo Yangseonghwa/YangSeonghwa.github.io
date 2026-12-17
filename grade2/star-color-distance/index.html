@@ -525,7 +525,35 @@ body.notes .note { display: block; }
 }
 html.bf-present-mode .bar { display: none !important; }
 html.bf-present-mode .deck { padding: 0 !important; height: auto !important; display: block !important; overflow: visible !important; }
-html.bf-present-mode .slide.bf-present-active { display: block !important; max-height: none !important; overflow: visible !important; }
+html.bf-present-mode .slide.bf-present-active { display: block !important; }
+html.bf-present-mode .slide .kicker { display: none !important; }
+html.bf-present-mode .slide h2 { font-size: clamp(36px, 2.3vw, 42px) !important; margin-bottom: 6px !important; line-height: 1.15 !important; }
+html.bf-present-mode .slide h3 { font-size: clamp(26px, 1.7vw, 30px) !important; margin-bottom: 4px !important; line-height: 1.2 !important; }
+html.bf-present-mode .slide .lead { margin-bottom: 6px !important; line-height: 1.28 !important; }
+html.bf-present-mode .slide .callout { padding: 6px 10px !important; margin: 4px 0 !important; line-height: 1.28 !important; }
+html.bf-present-mode .slide .box { padding: 8px 12px !important; }
+html.bf-present-mode .slide .box p, html.bf-present-mode .slide .box li { line-height: 1.28 !important; margin-bottom: 2px !important; }
+html.bf-present-mode .slide .grid-2,
+html.bf-present-mode .slide .grid-3,
+html.bf-present-mode .slide .sim-wrapper { gap: 10px !important; }
+html.bf-present-mode .slide .sim-wrapper { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important; }
+html:not(.bf-present-mode) #s4WhyDetails { border: none; background: transparent; padding: 0; margin: 0; }
+html:not(.bf-present-mode) #s4WhyDetails > summary { display: none; }
+html.bf-present-mode #s4WhyDetails { margin-top: 4px; padding: 4px 10px; }
+html.bf-present-mode .formula-card { padding: 8px 14px !important; margin: 6px 0 !important; }
+html.bf-present-mode #colorSimCanvas { max-height: 195px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode .canvas-box { padding: 8px 10px !important; }
+html.bf-present-mode .btn-group { gap: 4px !important; }
+html.bf-present-mode .btn-group .btn { padding: 4px 10px !important; }
+html.bf-present-mode #distSimCanvas { max-height: 140px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode .stat-card div[style*="font-size:11px"] { display: none !important; }
+html.bf-present-mode #s2AppOrb, html.bf-present-mode #s2AbsOrb { transform: scale(0.8); }
+html.bf-present-mode div[style*="height:86px"] { height: 54px !important; }
+html.bf-present-mode .stat-grid { gap: 4px !important; margin-bottom: 4px !important; }
+html.bf-present-mode .stat-card { padding: 4px 8px !important; }
+html.bf-present-mode table td, html.bf-present-mode table th { padding: 4px 8px !important; }
+html.bf-present-mode .bf-present-note-wrap { margin-top: 4px !important; padding: 4px 10px !important; }
+html.bf-present-mode .bf-present-note-wrap .note { margin: 4px 0 0 !important; }
 html.bf-present-mode .sim-readout-val { font-size: clamp(24px, 1.9vw, 32px) !important; }
 html.bf-present-mode .sim-readout-label,
 html.bf-present-mode .quiz-msg,
@@ -767,12 +795,14 @@ html.bf-present-mode .badge { font-size: clamp(18px, 1.4vw, 22px) !important; li
           <!-- Populated by JS -->
         </div>
 
-        <div class="box" style="background:rgba(5,8,20,0.75);padding:11px 13px;border-color:rgba(251,191,36,0.4)">
-          <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:4px">💡 왜 색깔만으로 절대등급(<i>M</i>)을 추정할 수 있을까?</div>
-          <p style="font-size:13px;color:var(--sub);margin:0;line-height:1.5">
-            밤하늘 별의 약 90%(태양 포함 <b>주계열성</b>)는 <b>표면 온도가 높고 파란색일수록 크기가 크고 단위 면적당 방출하는 에너지가 많아 실제 밝기(광도)가 훨씬 밝습니다!</b> 따라서 별의 <b>색깔(분광형)</b>을 관측하면 그 별을 10 pc에 두었을 때의 밝기인 <span class="hl-gold"><b>절대등급(<i>M</i>)을 추정</b></span>할 수 있습니다.
-          </p>
-        </div>
+        <details class="bf-present-details" id="s4WhyDetails" open>
+          <summary>💡 왜 색깔만으로 절대등급(M)을 추정할 수 있을까?</summary>
+          <div class="box" style="background:rgba(5,8,20,0.75);padding:8px 12px;border-color:rgba(251,191,36,0.4);margin-top:6px">
+            <p style="font-size:13px;color:var(--sub);margin:0;line-height:1.4">
+              밤하늘 별의 약 90%(태양 포함 <b>주계열성</b>)는 <b>표면 온도가 높고 파란색일수록 크기가 크고 단위 면적당 방출하는 에너지가 많아 실제 밝기(광도)가 훨씬 밝습니다!</b> 따라서 별의 <b>색깔(분광형)</b>을 관측하면 그 별을 10 pc에 두었을 때의 밝기인 <span class="hl-gold"><b>절대등급(<i>M</i>)을 추정</b></span>할 수 있습니다.
+            </p>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -1734,9 +1764,31 @@ if (location.hash) {
 const initPresent = () => {
   if (!window.BFPresentation) return;
   slides.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+  function wrapNotes(wrap) {
+    if (wrap) {
+      document.querySelectorAll('.slide > .note').forEach(n => {
+        if (n.parentElement && n.parentElement.classList.contains('bf-present-note-wrap')) return;
+        const det = document.createElement('details');
+        det.className = 'bf-present-details bf-present-note-wrap';
+        const sum = document.createElement('summary');
+        sum.textContent = '📋 교사 메모 더 알아보기';
+        n.parentNode.insertBefore(det, n);
+        det.appendChild(sum);
+        det.appendChild(n);
+      });
+    } else {
+      document.querySelectorAll('details.bf-present-note-wrap').forEach(det => {
+        const n = det.querySelector('.note');
+        if (n) det.parentNode.insertBefore(n, det);
+        det.remove();
+      });
+    }
+  }
+
   window.BFPresentation.register({
     saveState: () => ({ slideIdx: cur }),
     getInitialIndex: () => cur,
+    onEnter: () => { wrapNotes(true); const d4 = document.getElementById('s4WhyDetails'); if (d4) d4.open = false; },
     getScreens: () => slides.map((s, i) => ({
       element: s,
       title: s.dataset.title || (`슬라이드 ${i + 1}`),
@@ -1747,6 +1799,8 @@ const initPresent = () => {
       }
     })),
     onExit: st => {
+      wrapNotes(false);
+      const d4 = document.getElementById('s4WhyDetails'); if (d4) d4.open = true;
       if (st && typeof st.slideIdx === 'number') show(st.slideIdx);
       if (typeof updateColorSim === 'function') updateColorSim();
       if (typeof updateSim2 === 'function') updateSim2();

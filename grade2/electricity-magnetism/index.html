@@ -125,6 +125,76 @@
     html.bf-present-mode .text-sm,
     html.bf-present-mode .text-base,
     html.bf-present-mode [class*="text-[1"] { font-size: clamp(18px, 1.4vw, 22px) !important; line-height: 1.5 !important; }
+
+    /* Presentation Fit-to-Screen Overrides */
+    html.bf-present-mode main {
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+    }
+    html.bf-present-mode .slide-section .p-8 { padding: 10px 14px !important; }
+    html.bf-present-mode .slide-section .mb-8 { margin-bottom: 6px !important; }
+    html.bf-present-mode .slide-section .mt-8 { margin-top: 6px !important; }
+    html.bf-present-mode .slide-section {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    html.bf-present-mode .slide-section span.uppercase.tracking-wider {
+      display: none !important;
+    }
+    html.bf-present-mode .slide-section .p-6,
+    html.bf-present-mode .slide-section .p-5,
+    html.bf-present-mode .slide-section .p-4,
+    html.bf-present-mode .slide-section .p-3\.5 {
+      padding: 6px 10px !important;
+    }
+    html.bf-present-mode .slide-section .p-3,
+    html.bf-present-mode .slide-section .p-2\.5 {
+      padding: 4px 8px !important;
+    }
+    html.bf-present-mode .slide-section .gap-6,
+    html.bf-present-mode .slide-section .gap-5,
+    html.bf-present-mode .slide-section .gap-4 {
+      gap: 8px !important;
+    }
+    html.bf-present-mode .slide-section .mb-6,
+    html.bf-present-mode .slide-section .mb-5,
+    html.bf-present-mode .slide-section .mb-4,
+    html.bf-present-mode .slide-section .mb-3 {
+      margin-bottom: 4px !important;
+    }
+    html.bf-present-mode .slide-section .mt-6,
+    html.bf-present-mode .slide-section .mt-5,
+    html.bf-present-mode .slide-section .mt-4,
+    html.bf-present-mode .slide-section .mt-3 {
+      margin-top: 4px !important;
+    }
+    html.bf-present-mode .slide-section .space-y-4 > :not([hidden]) ~ :not([hidden]),
+    html.bf-present-mode .slide-section .space-y-3 > :not([hidden]) ~ :not([hidden]),
+    html.bf-present-mode .slide-section .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 4px !important;
+    }
+    html.bf-present-mode .slide-section svg {
+      max-height: 175px !important;
+      width: 100% !important;
+    }
+    html.bf-present-mode .slide-section h2 {
+      font-size: clamp(36px, 2.4vw, 42px) !important;
+      line-height: 1.15 !important;
+      margin-bottom: 4px !important;
+    }
+    html.bf-present-mode .slide-section h3 {
+      font-size: clamp(26px, 1.7vw, 30px) !important;
+      line-height: 1.2 !important;
+      margin-bottom: 2px !important;
+    }
+    html.bf-present-mode .slide-section p,
+    html.bf-present-mode .slide-section li {
+      line-height: 1.28 !important;
+      margin-bottom: 2px !important;
+    }
   </style>
 </head>
 <body class="bf-theme-dark min-h-screen flex flex-col justify-between select-none bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100">
@@ -245,7 +315,7 @@
     <section class="slide-section w-full flex-col justify-center py-4" data-title="학습 목표 및 목차">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
         <!-- Left: 2022 개정 교육과정 성취기준 및 학습목표 -->
-        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div id="slide2Goals" class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Slide 02 · Learning Objectives</span>
             <h2 class="text-2xl font-black text-white mt-1 mb-4">🎯 단원 핵심 학습 목표</h2>
@@ -295,7 +365,7 @@
         </div>
 
         <!-- Right: 전체 15장 목차 네비게이터 -->
-        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
+        <div id="slide2Toc" class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
               <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">Table of Contents</span>
@@ -1397,7 +1467,7 @@
     <section class="slide-section w-full flex-col justify-center py-4" data-title="요약 정리 및 Q&A">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
         <!-- Left Core Summary Map -->
-        <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div id="slide14Summary" class="lg:col-span-12 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Slide 14 · Unit Summary & Q&A</span>
             <h2 class="text-2xl font-black text-white mt-1 mb-4">📌 한눈에 보는 '전기와 자기' 핵심 요약</h2>
@@ -1427,7 +1497,7 @@
         </div>
 
         <!-- Right Interactive Q&A Accordion -->
-        <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div id="slide14Faq" class="lg:col-span-12 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <h3 class="text-xl font-black text-white mb-2">🙋 학생들이 가장 많이 헷갈리는 Q&A</h3>
             <p class="text-xs text-slate-400 mb-4">질문을 클릭하면 명쾌한 해답을 확인할 수 있습니다.</p>
@@ -2477,15 +2547,57 @@
       if (window.BFPresentation) {
         const slideEls = Array.from(document.querySelectorAll('.slide-section'));
         slideEls.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+        const s2Goals = document.getElementById('slide2Goals');
+        const s2Toc = document.getElementById('slide2Toc');
+        const s14Sum = document.getElementById('slide14Summary');
+        const s14Faq = document.getElementById('slide14Faq');
+        const screens = [];
+        slideEls.forEach((s, i) => {
+          if (i === 1 && s2Goals && s2Toc) {
+            screens.push({
+              element: s,
+              title: '🎯 단원 핵심 학습 목표',
+              activate: () => { goToSlide(1); s2Goals.style.display = ''; s2Goals.classList.add('lg:col-span-12'); s2Toc.style.display = 'none'; }
+            });
+            screens.push({
+              element: s,
+              title: '📑 전체 15장 슬라이드 목차',
+              activate: () => { goToSlide(1); s2Goals.style.display = 'none'; s2Toc.style.display = ''; s2Toc.classList.add('lg:col-span-12'); }
+            });
+          } else if (i === 13 && s14Sum && s14Faq) {
+            screens.push({
+              element: s,
+              title: '📌 한눈에 보는 전기와 자기 핵심 요약',
+              activate: () => { goToSlide(13); s14Sum.style.display = ''; s14Faq.style.display = 'none'; }
+            });
+            screens.push({
+              element: s,
+              title: '🙋 학생들이 가장 많이 헷갈리는 Q&A',
+              activate: () => { goToSlide(13); s14Sum.style.display = 'none'; s14Faq.style.display = ''; }
+            });
+          } else {
+            screens.push({
+              element: s,
+              title: s.getAttribute('data-title') || (`슬라이드 ${i + 1}`),
+              activate: () => {
+                if (s2Goals) { s2Goals.style.display = ''; s2Goals.classList.remove('lg:col-span-12'); }
+                if (s2Toc) { s2Toc.style.display = ''; s2Toc.classList.remove('lg:col-span-12'); }
+                if (s14Sum) s14Sum.style.display = '';
+                if (s14Faq) s14Faq.style.display = '';
+                goToSlide(i);
+              }
+            });
+          }
+        });
         window.BFPresentation.register({
           saveState: () => ({ slideIdx: currentSlide }),
-          getInitialIndex: () => currentSlide,
-          getScreens: () => slideEls.map((s, i) => ({
-            element: s,
-            title: s.getAttribute('data-title') || (`슬라이드 ${i + 1}`),
-            activate: () => goToSlide(i)
-          })),
+          getInitialIndex: () => currentSlide > 1 ? currentSlide + 1 : currentSlide,
+          getScreens: () => screens,
           onExit: st => {
+            if (s2Goals) { s2Goals.style.display = ''; s2Goals.classList.remove('lg:col-span-12'); }
+            if (s2Toc) { s2Toc.style.display = ''; s2Toc.classList.remove('lg:col-span-12'); }
+            if (s14Sum) s14Sum.style.display = '';
+            if (s14Faq) s14Faq.style.display = '';
             if (st && typeof st.slideIdx === 'number') goToSlide(st.slideIdx);
           }
         });

@@ -613,7 +613,36 @@
     }
     html.bf-present-mode .deck-footer { display: none !important; }
     html.bf-present-mode .deck-viewport { padding: 0 !important; height: auto !important; display: block !important; overflow: visible !important; }
-    html.bf-present-mode .slide.bf-present-active { display: flex !important; flex-direction: column; max-height: none !important; overflow: visible !important; }
+    html.bf-present-mode .slide.bf-present-active { display: flex !important; flex-direction: column; height: auto !important; padding: 6px 18px !important; }
+    html.bf-present-mode .slide-step { display: none !important; }
+    html.bf-present-mode .slide-header { margin-bottom: 4px !important; }
+    html.bf-present-mode .slide-title { font-size: clamp(36px, 2.2vw, 40px) !important; margin-bottom: 2px !important; line-height: 1.14 !important; }
+    html.bf-present-mode .slide-subtitle { margin-bottom: 2px !important; line-height: 1.22 !important; }
+    html.bf-present-mode .sim-layout { gap: 10px !important; }
+    html.bf-present-mode .sim-canvas-wrap { padding: 6px 10px !important; }
+    html.bf-present-mode .preset-row { gap: 4px !important; }
+    html.bf-present-mode .preset-btn { padding: 4px 10px !important; }
+    html.bf-present-mode .slide-header .badge { display: none !important; }
+    html.bf-present-mode .control-group { padding: 4px 8px !important; gap: 2px !important; margin: 0 !important; }
+    html.bf-present-mode .slide-subtitle { display: none !important; }
+    html.bf-present-mode .card { padding: 8px 12px !important; gap: 4px !important; }
+    html.bf-present-mode #partDetailBox { padding: 6px 10px !important; }
+    html.bf-present-mode #partDetailDesc { line-height: 1.24 !important; margin: 0 !important; }
+    html.bf-present-mode .card-box { padding: 8px 12px !important; }
+    html.bf-present-mode .card-box h3 { font-size: clamp(26px, 1.7vw, 30px) !important; margin-bottom: 4px !important; }
+    html.bf-present-mode .card-box p, html.bf-present-mode .card-box li { line-height: 1.28 !important; margin-bottom: 2px !important; }
+    html.bf-present-mode .grid-2, html.bf-present-mode .grid-3 { gap: 10px !important; }
+    html.bf-present-mode .callout, html.bf-present-mode .formula-box { padding: 6px 10px !important; margin: 4px 0 !important; line-height: 1.28 !important; }
+    html.bf-present-mode .stat-card { padding: 4px 8px !important; }
+    html.bf-present-mode table td, html.bf-present-mode table th { padding: 4px 8px !important; }
+    html.bf-present-mode .slide svg { max-height: 185px !important; width: 100% !important; }
+    html.bf-present-mode .slide-body { flex: 0 1 auto !important; gap: 8px !important; }
+    html.bf-present-mode #galaxy3dCanvas { max-height: 155px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+    html.bf-present-mode #seasonGalaxyCanvas,
+    html.bf-present-mode #seasonSkyCanvas { max-height: 185px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+    html.bf-present-mode .control-group { gap: 6px !important; margin-top: 4px !important; }
+    html.bf-present-mode .quiz-card { padding: 10px 14px !important; }
+    html.bf-present-mode .quiz-opt { padding: 6px 10px !important; }
     html.bf-present-mode .slide-step,
     html.bf-present-mode .slide-subtitle,
     html.bf-present-mode .quiz-feedback,
@@ -2227,15 +2256,53 @@
     const initPresent = () => {
       if (!window.BFPresentation) return;
       slides.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+      const s8Cols = slides[7] ? Array.from(slides[7].querySelectorAll('.slide-body > .grid-2 > div')) : [];
+      const s9Cards = slides[8] ? Array.from(slides[8].querySelectorAll('.quiz-grid > .quiz-card')) : [];
+      const screens = [];
+      slides.forEach((s, i) => {
+        const baseTitle = s.querySelector('.slide-title') ? s.querySelector('.slide-title').textContent.trim() : `슬라이드 ${i + 1}`;
+        if (i === 7 && s8Cols.length === 2) {
+          screens.push({
+            element: s,
+            title: '8-1. 우리은하 구성 천체 정리',
+            activate: () => { updateSlideDeck(7); s8Cols[0].style.display = ''; s8Cols[1].style.display = 'none'; s8Cols[0].style.gridColumn = '1 / -1'; }
+          });
+          screens.push({
+            element: s,
+            title: '8-2. 우주 탐험 시뮬레이션 허브',
+            activate: () => { updateSlideDeck(7); s8Cols[0].style.display = 'none'; s8Cols[1].style.display = ''; s8Cols[1].style.gridColumn = '1 / -1'; }
+          });
+        } else if (i === 8 && s9Cards.length >= 3) {
+          screens.push({
+            element: s,
+            title: '9-1. 개념 확인 퀴즈 (1~2번)',
+            activate: () => { updateSlideDeck(8); s9Cards.forEach((c, idx) => { c.style.display = idx < 2 ? '' : 'none'; }); }
+          });
+          screens.push({
+            element: s,
+            title: '9-2. 개념 확인 퀴즈 (3~4번)',
+            activate: () => { updateSlideDeck(8); s9Cards.forEach((c, idx) => { c.style.display = idx >= 2 ? '' : 'none'; }); }
+          });
+        } else {
+          screens.push({
+            element: s,
+            title: baseTitle,
+            activate: () => {
+              s8Cols.forEach(c => { c.style.display = ''; c.style.gridColumn = ''; });
+              s9Cards.forEach(c => { c.style.display = ''; });
+              updateSlideDeck(i);
+            }
+          });
+        }
+      });
+
       window.BFPresentation.register({
         saveState: () => ({ slideIdx: currentSlide }),
         getInitialIndex: () => currentSlide,
-        getScreens: () => slides.map((s, i) => ({
-          element: s,
-          title: (s.querySelector('.slide-title') ? s.querySelector('.slide-title').textContent.trim() : `슬라이드 ${i + 1}`),
-          activate: () => updateSlideDeck(i)
-        })),
+        getScreens: () => screens,
         onExit: st => {
+          s8Cols.forEach(c => { c.style.display = ''; c.style.gridColumn = ''; });
+          s9Cards.forEach(c => { c.style.display = ''; });
           if (st && typeof st.slideIdx === 'number') updateSlideDeck(st.slideIdx);
         }
       });

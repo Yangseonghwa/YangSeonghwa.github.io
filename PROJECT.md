@@ -10,10 +10,11 @@ Beflower(중학교 과학 교사)의 GitHub Pages 홈페이지. 학년별 과학
   - **프로그램 수업 마무리 종합 웹페이지 (`index.html`)**: '나의 꿈(My Dream)' 비전 카드·선언문 빌더, 'UN 지속가능발전목표(SDGs) 17개 목표' 5Ps 필터·구현 및 실행 강화 전략 패널, 6대 실천 미션 트래커(`localStorage` 영속성), 과학 시뮬레이션 아카이브(`sims.json` 연동), 라이트/다크 모드 지원
   - **GitHub Pages 배포 설정 및 가이드**: `.nojekyll`, `DEPLOY_GUIDE.md`
   - **과거 실습/프로그램 수업 파일 정리 완료**: `rainy-autumn/`, `snake-game/`, `programming/` 제거 및 `lessons.json` 초기화(`[]`)
-  - **전 과학 시뮬레이션 10개 페이지 수업 발표(프레젠테이션) 모드 전환(2026-12-17)**:
-    - 공통 레이어(`assets/css/presentation.css`, `assets/js/presentation.js`) 신설 및 중1(4종)·중2(6종) 10개 전체 시뮬레이션 페이지 적용
+  - **전 과학 시뮬레이션 10개 페이지 교실용 16:9 한 화면 맞춤(fit-to-screen) 발표 모드 개편(2026-12-17)**:
+    - 공통 레이어(`assets/css/presentation.css`, `assets/js/presentation.js`) 및 중1(4종)·중2(6종) 10개 페이지(총 167개 발표 화면) 전면 개편
+    - `1280×720` 및 `1920×1080`에서 상·하단 크롬/배지 숨김, 60px 슬림 하단 컨트롤 바, 2단 시뮬레이션 배치, 밀집 화면 분할(퀴즈·관측일지·비교표·도감)·교사 메모 `<details>` 접기로 **전 화면 스크롤 없는 0px 오버플로** 달성
     - `📽️ 발표 모드` 버튼·전체화면(Fullscreen API + pseudo-fullscreen 폴백)·한 화면씩 전환(`◀ 이전`/`다음 ▶`/진행률/키보드 `←`/`→`/`Space`/`PageUp`/`PageDown`/`ESC`, 슬라이더·입력창 키 충돌 방지), 종료 시 이전 탭·슬라이드·스크롤 복원
-    - 1280×720(1920×1080 비례 확대) 기준 제목 ≥40px, 소제목 ≥28px, 본문 ≥20px, UI/라벨 ≥18px(최소 18px) 타이포그래피 하한 및 Canvas 내부 라벨(≥16px Pretendard) 확대
+    - `1280×720` 기준 제목 ≥36px, 소제목 ≥26px, 본문 ≥20px, UI/라벨 ≥18px(컨트롤 높이 ≥44px), Canvas 내부 라벨(≥16px Pretendard) 타이포그래피 하한 준수
 - **메인 히어로 배경 교체 및 디자인 다듬기(2026-12-17)**: 벚꽃잎이 별·은하수로 이어지는 새 히어로 일러스트(`images/hero.webp`, 1920×1080, 약 0.2MB — 기존 `hero.png` 1.9MB 대체)를 생성해 메인 히어로와 서브페이지 공통 헤더(`.bf-page-header`) 배경으로 적용, 느린 줌·반짝이는 별·떨어지는 꽃잎 애니메이션(모바일 꽃잎 축소, `prefers-reduced-motion` 존중), 섹션/카드 상단 그라데이션 포인트, 포커스 링·스크롤바·푸터 그라데이션 경계 추가. 공유 미리보기 이미지는 `images/hero-og.jpg`(1200×675)
   - **Beflower 공통 디자인 시스템 v2.0(`assets/css/beflower.css`) 및 메인 포털·서브페이지 전면 개편 완료**:
     - 라이트/다크 모드 양방향 테마 시스템(`html.bf-theme-dark`, `prefers-color-scheme: dark`, `localStorage` 영속성 및 원클릭 토글 버튼 `.bf-theme-toggle`)

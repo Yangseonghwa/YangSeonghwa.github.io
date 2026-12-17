@@ -650,7 +650,44 @@ html.bf-present-mode .slide-controls-bar { display: none !important; }
 html.bf-present-mode .slide-deck-wrapper { max-width: 100% !important; padding: 0 !important; }
 html.bf-present-mode #slideTab.bf-present-parent .slide-content:not(.bf-present-active) { display: none !important; }
 html.bf-present-mode #slideTab.bf-present-parent .slide-content.bf-present-active { display: block !important; }
-html.bf-present-mode .sim-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; gap: 18px !important; }
+html:not(.bf-present-mode) #mapPointDetails { border: none; background: transparent; padding: 0; margin: 0; }
+html:not(.bf-present-mode) #mapPointDetails > summary { display: none; }
+html.bf-present-mode #mapPointDetails { margin-top: 4px; padding: 4px 10px; }
+html.bf-present-mode .sim-grid-container[data-present-screen].bf-present-active,
+html.bf-present-mode .cluster-lab-container[data-present-screen].bf-present-active {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  margin-bottom: 0 !important;
+}
+html.bf-present-mode .slide-viewport {
+  aspect-ratio: auto !important;
+  padding: 12px 20px !important;
+  min-height: 0 !important;
+}
+html.bf-present-mode .canvas-card,
+html.bf-present-mode .info-card { padding: 10px 12px !important; gap: 6px !important; }
+html.bf-present-mode .canvas-header { margin-bottom: 4px !important; }
+html.bf-present-mode .galaxy-canvas-wrapper { aspect-ratio: auto !important; min-height: 0 !important; }
+html.bf-present-mode #galaxyCanvas { max-height: 205px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode #clusterCanvas { max-height: 255px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode .filter-bar { gap: 4px !important; margin-top: 4px !important; }
+html.bf-present-mode .filter-btn { padding: 4px 10px !important; }
+html.bf-present-mode .control-group { gap: 2px !important; margin: 0 !important; }
+html.bf-present-mode .info-card h3 { font-size: 26px !important; margin-bottom: 2px !important; }
+html.bf-present-mode .object-detail-box { padding: 6px 10px !important; }
+html.bf-present-mode .object-detail-box p { line-height: 1.25 !important; margin-bottom: 2px !important; }
+html.bf-present-mode .concept-grid[data-present-screen].bf-present-active { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; margin-top: 0 !important; }
+html.bf-present-mode .concept-card { padding: 10px 14px !important; }
+html.bf-present-mode .comparison-table-wrapper { margin-top: 0 !important; padding: 12px 16px !important; }
+html.bf-present-mode .comp-table th,
+html.bf-present-mode .comp-table td { padding: 6px 10px !important; }
+html.bf-present-mode .slide-card { min-height: 0 !important; padding: 12px 18px !important; margin: 0 !important; }
+html.bf-present-mode .quiz-wrapper { max-width: 100% !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+html.bf-present-mode .quiz-wrapper > h3 { grid-column: 1 / -1; margin-bottom: 4px !important; }
+html.bf-present-mode .quiz-card { padding: 12px 14px !important; margin-bottom: 0 !important; }
+html.bf-present-mode .quiz-options { gap: 6px !important; margin-top: 6px !important; }
+html.bf-present-mode .quiz-opt-btn { padding: 6px 10px !important; }
 html.bf-present-mode .loc-badge,
 html.bf-present-mode .teacher-note-box,
 html.bf-present-mode .quiz-exp,
@@ -780,11 +817,14 @@ html.bf-present-mode .quiz-q { font-size: clamp(22px, 1.7vw, 28px) !important; }
         </div>
 
         <!-- Quick Summary List -->
-        <div style="background:var(--bg-soft); border-radius:10px; padding:12px; font-size:12.5px; color:var(--sub);">
-          <strong style="color:var(--gold); display:block; margin-bottom:4px;">💡 교과서 핵심 포인트</strong>
-          • <strong>은하면(나선팔)</strong>: 성간물질 풍부 → 방출성운, 반사성운, 암흑성운, <strong>산개성단</strong> 분포<br>
-          • <strong>은하 중심부(팽대부) & 헤일로</strong>: 성간물질 희박 → 늙은 별로 이루어진 <strong>구상성단</strong> 분포
-        </div>
+        <details class="bf-present-details" id="mapPointDetails" open>
+          <summary>💡 교과서 핵심 포인트 더 알아보기</summary>
+          <div style="background:var(--bg-soft); border-radius:10px; padding:8px 10px; font-size:12.5px; color:var(--sub); margin-top:4px;">
+            <strong style="color:var(--gold); display:block; margin-bottom:4px;">💡 교과서 핵심 포인트</strong>
+            • <strong>은하면(나선팔)</strong>: 성간물질 풍부 → 방출성운, 반사성운, 암흑성운, <strong>산개성단</strong> 분포<br>
+            • <strong>은하 중심부(팽대부) & 헤일로</strong>: 성간물질 희박 → 늙은 별로 이루어진 <strong>구상성단</strong> 분포
+          </div>
+        </details>
       </div>
     </div>
 
@@ -1624,12 +1664,18 @@ window.addEventListener('load', () => {
 const initPresent = () => {
   if (!window.BFPresentation) return;
   const mapTab = document.getElementById('mapTab');
+  const mapSim = mapTab ? mapTab.querySelector('.sim-grid-container') : null;
+  const mapConcepts = mapTab ? mapTab.querySelector('.concept-grid') : null;
   const nebulaTab = document.getElementById('nebulaTab');
   const clusterTab = document.getElementById('clusterTab');
+  const clusterLab = clusterTab ? clusterTab.querySelector('.cluster-lab-container') : null;
+  const clusterTable = clusterTab ? clusterTab.querySelector('.comparison-table-wrapper') : null;
   const slideTab = document.getElementById('slideTab');
   const quizTab = document.getElementById('quizTab');
+  const mapDet = document.getElementById('mapPointDetails');
   const slideEls = Array.from(document.querySelectorAll('#slideTab .slide-content'));
-  [mapTab, nebulaTab, clusterTab, quizTab, ...slideEls].forEach(el => {
+  const quizCards = Array.from(document.querySelectorAll('#quizTab .quiz-card'));
+  [mapSim, mapConcepts, nebulaTab, clusterLab, clusterTable, quizTab, ...slideEls].forEach(el => {
     if (el) el.setAttribute('data-present-screen', '1');
   });
 
@@ -1637,7 +1683,7 @@ const initPresent = () => {
     document.querySelectorAll('.tab-section').forEach(sec => {
       const on = sec.id === tabId;
       sec.classList.toggle('active', on);
-      sec.classList.toggle('bf-present-parent', on && tabId === 'slideTab');
+      sec.classList.toggle('bf-present-parent', on && (tabId === 'mapTab' || tabId === 'clusterTab' || tabId === 'slideTab'));
     });
     document.querySelectorAll('.nav-mode-btn').forEach(b => {
       const oc = b.getAttribute('onclick') || '';
@@ -1645,10 +1691,27 @@ const initPresent = () => {
     });
   }
 
+  function showQuizSlice(start, end) {
+    quizCards.forEach((c, idx) => { c.style.display = (idx >= start && idx < end) ? '' : 'none'; });
+  }
+
+  const quizScreens = [];
+  for (let i = 0; i < quizCards.length; i += 2) {
+    const pageNum = Math.floor(i / 2) + 1;
+    const totalQPages = Math.ceil(quizCards.length / 2);
+    quizScreens.push({
+      element: quizTab,
+      title: `💡 개념 확인 퀴즈 (${pageNum}/${totalQPages})`,
+      activate: () => { activateTab('quizTab'); showQuizSlice(i, i + 2); }
+    });
+  }
+
   const screens = [
-    { element: mapTab, title: '🌌 우리은하 위치 탐구', activate: () => { activateTab('mapTab'); if (typeof drawMilkyWay === 'function') drawMilkyWay(); } },
+    { element: mapSim, title: '🌌 우리은하 위치 탐구', activate: () => { activateTab('mapTab'); if (typeof drawMilkyWay === 'function') drawMilkyWay(); } },
+    { element: mapConcepts, title: '🌠 성간 물질·성운·성단 6대 개념', activate: () => activateTab('mapTab') },
     { element: nebulaTab, title: '🔬 성운 형성 실험실', activate: () => activateTab('nebulaTab') },
-    { element: clusterTab, title: '✨ 성단 구조 실험실', activate: () => activateTab('clusterTab') },
+    { element: clusterLab, title: '✨ 성단 구조 실험실', activate: () => activateTab('clusterTab') },
+    { element: clusterTable, title: '📊 산개성단 vs 구상성단 비교표', activate: () => activateTab('clusterTab') },
     ...slideEls.map((s, i) => ({
       element: s,
       title: (s.querySelector('.slide-title') ? s.querySelector('.slide-title').textContent.trim() : `슬라이드 ${i + 1}`),
@@ -1658,7 +1721,7 @@ const initPresent = () => {
         if (typeof updateSlideUI === 'function') updateSlideUI();
       }
     })),
-    { element: quizTab, title: '💡 개념 확인 퀴즈', activate: () => activateTab('quizTab') }
+    ...quizScreens
   ];
 
   window.BFPresentation.register({
@@ -1666,8 +1729,11 @@ const initPresent = () => {
       const active = document.querySelector('.tab-section.active');
       return { tabId: active ? active.id : 'mapTab', slideIdx: typeof currentSlide !== 'undefined' ? currentSlide : 1 };
     },
+    onEnter: () => { if (mapDet) mapDet.open = false; },
     getScreens: () => screens,
     onExit: st => {
+      if (mapDet) mapDet.open = true;
+      quizCards.forEach(c => { c.style.display = ''; });
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('bf-present-parent'));
       if (st) {
         activateTab(st.tabId);

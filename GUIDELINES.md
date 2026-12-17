@@ -192,5 +192,8 @@
 3. **화면 어댑터 등록 (`BFPresentation.register`)**:
    - 슬라이드형(`.slide`, `.slide-section`)이나 `[data-present-screen]` 요소는 자동 인식되며, 탭+슬라이드 혼합 페이지는 `window.BFPresentation.register({ saveState, getScreens, onExit })`로 기존 탭·슬라이드 컨트롤러와 동기화합니다.
 4. **타이포그래피 하한 및 캔버스 기준 (`1280×720` 기준)**:
-   - 제목(`h1`/`h2`) ≥ 40px, 소제목(`h3`/`h4`) ≥ 28px, 본문/표/목록 ≥ 20px, 버튼/라벨/입력창 ≥ 18px(컨트롤 높이 ≥ 48px), 출처 각주(`.bf-credit`) 최소 16px.
+   - 제목(`h1`/`h2`) ≥ 36px, 소제목(`h3`/`h4`) ≥ 26px, 본문/표/목록 ≥ 20px, 버튼/라벨/입력창 ≥ 18px(컨트롤 높이 ≥ 44px), 출처 각주(`.bf-credit`) 최소 16px.
    - `<canvas>` 내부 텍스트는 `html.bf-present-mode` 여부를 확인해 렌더링 크기 기준 **≥ 16px** (`Pretendard, sans-serif`)으로 확대하고 `resize` / `bf-present-change` 이벤트에서 다시 그립니다.
+5. **16:9 한 화면 맞춤(Fit-to-Screen) 원칙 (`1280×720`·`1920×1080`)**:
+   - 발표 모드에서는 상단 바·히어로 배너(`.bf-page-header`)·배지·탭 바·푸터 등 모든 페이지 크롬을 숨기고 하단 60px 컨트롤 바 위에 활성 화면 전체(제목·핵심 문장·시뮬레이션 캔버스·주요 수치·조작 컨트롤)가 **세로·가로 스크롤 없이(overflow 0px)** 한 화면에 들어가야 합니다.
+   - 글자 크기를 하한선 아래로 줄이거나 전체 화면을 `transform: scale()`로 축소해 맞추지 않습니다. 대신 2단 시뮬레이션 배치(캔버스 좌 + 수치·컨트롤 우), 캔버스 높이 상한(`max-height: calc(100vh - …)`), 보조 설명의 `<details>` 접기, 긴 퀴즈·관측일지·비교표·카드 목록의 화면 분할(`data-present-screen`)로 해결합니다.

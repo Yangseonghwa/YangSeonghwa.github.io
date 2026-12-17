@@ -957,7 +957,8 @@ body {
 }
 html.bf-present-mode .main-container{max-width:100% !important;width:100% !important;margin:0 !important;padding:0 !important}
 html.bf-present-mode .slides-toolbar,
-html.bf-present-mode .slides-footer-bar{display:none !important}
+html.bf-present-mode .slides-footer-bar,
+html.bf-present-mode .slides-bottom-bar{display:none !important}
 html.bf-present-mode .slides-wrapper{max-width:100% !important;margin:0 !important;padding:0 !important}
 html.bf-present-mode .slide-stage{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important}
 html.bf-present-mode .sim-grid-container{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) !important;gap:18px !important}
@@ -975,6 +976,60 @@ html.bf-present-mode .quiz-explain,
 html.bf-present-mode .teacher-note{font-size:clamp(18px,1.35vw,22px) !important;line-height:1.5 !important}
 html.bf-present-mode .stat-box .stat-val{font-size:clamp(22px,1.7vw,28px) !important}
 html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
+
+/* Presentation Fit-to-Screen Overrides */
+html.bf-present-mode .sim-grid-container[data-present-screen].bf-present-active {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  margin-bottom: 0 !important;
+  height: calc(100vh - 84px) !important;
+  max-height: calc(100vh - 84px) !important;
+}
+html.bf-present-mode .sim-grid-container .panel-card {
+  padding: 10px 12px !important;
+  gap: 6px !important;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+html.bf-present-mode .sim-grid-container .panel-header { gap: 6px !important; }
+html.bf-present-mode .sim-grid-container .sim-controls { gap: 4px !important; }
+html.bf-present-mode .sim-grid-container .ctrl-btn { padding: 4px 10px !important; min-height: 44px !important; }
+html.bf-present-mode .sim-grid-container .canvas-wrap {
+  aspect-ratio: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 180px !important;
+  max-height: calc(100vh - 250px) !important;
+}
+html.bf-present-mode .sim-grid-container .quick-select-row { gap: 4px !important; }
+html.bf-present-mode .sim-grid-container .quick-chip { padding: 4px 10px !important; min-height: 44px !important; }
+html.bf-present-mode #inspectorPanel { overflow-y: auto !important; gap: 6px !important; }
+html.bf-present-mode #inspectorPanel .stat-mini-grid { gap: 6px !important; margin-bottom: 4px !important; }
+html.bf-present-mode #inspectorPanel .stat-mini-box { padding: 6px 8px !important; }
+html.bf-present-mode #inspectorPanel .callout-box { padding: 8px 10px !important; }
+html.bf-present-mode #bodiesSection .filter-bar { margin-bottom: 10px !important; gap: 6px !important; }
+html.bf-present-mode #bodiesGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html.bf-present-mode #bodiesGrid .body-card { padding: 12px 16px !important; gap: 6px !important; }
+html.bf-present-mode #tab-links-cards .links-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-bottom: 0 !important;
+}
+html.bf-present-mode #tab-links-cards .link-card { padding: 10px 14px !important; gap: 6px !important; }
+html.bf-present-mode #tab-links-missions .compare-section { margin: 0 !important; }
+html.bf-present-mode #tab-quiz .quiz-container { max-width: 100% !important; }
+html.bf-present-mode #tab-quiz .quiz-score-bar { margin-bottom: 10px !important; padding: 8px 14px !important; }
+html.bf-present-mode #tab-quiz #quizList {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html.bf-present-mode #tab-quiz .quiz-item { padding: 12px 14px !important; }
+html.bf-present-mode #tab-quiz .quiz-options { gap: 6px !important; margin-top: 8px !important; }
+html.bf-present-mode #tab-quiz .quiz-opt { padding: 8px 12px !important; }
 </style>
 </head>
 <body class="bf-theme-dark">
@@ -1387,7 +1442,8 @@ html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
 
   <!-- TAB 3: TRUSTED EXTERNAL LINKS -->
   <section id="tab-links" class="tab-section">
-    <div class="compare-section" style="margin-bottom:20px;">
+    <div id="tab-links-cards" data-present-screen>
+    <div class="compare-section" style="margin-bottom:10px;">
       <h2 style="margin:0 0 6px; font-size:19px; font-weight:800;">🔭 신뢰할 수 있는 태양계 3D 시뮬레이션 &amp; 고해상도 사진 자료</h2>
       <p style="margin:0; font-size:13.5px; color:var(--sub);">NASA(미국항공우주국) 등 공식 기관과 교육용 천문 플랫폼 링크입니다. 클릭하면 새 창에서 바로 탐험할 수 있습니다.</p>
     </div>
@@ -1454,6 +1510,8 @@ html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
       </article>
     </div>
 
+    </div>
+    <div id="tab-links-missions" data-present-screen>
     <div class="compare-section">
       <h3 style="margin:0 0 10px; font-size:16px; color:var(--gold);">🧭 수업 중 5분 탐사 미션 (학생 활동 가이드)</h3>
       <ul class="compare-list">
@@ -1461,6 +1519,7 @@ html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
         <li><strong>미션 2 (Solar System Scope):</strong> 목성(Jupiter)이나 토성(Saturn)을 선택한 뒤 <code>Explore → Structure</code>를 눌러 지구형 행성과 내부 구조가 어떻게 다른지 비교해 보세요.</li>
         <li><strong>미션 3 (NASA Solar System):</strong> 화성(Mars)과 토성(Saturn)의 고해상도 표면 사진을 비교하고, 표면이 암석인지 기체인지 찾아보세요.</li>
       </ul>
+    </div>
     </div>
   </section>
 
@@ -2439,11 +2498,13 @@ html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
     const tabExplorer = document.getElementById("tab-explorer");
     const tabSlides = document.getElementById("tab-slides");
     const tabLinks = document.getElementById("tab-links");
+    const tabLinksCards = document.getElementById("tab-links-cards");
+    const tabLinksMissions = document.getElementById("tab-links-missions");
     const tabQuiz = document.getElementById("tab-quiz");
     const simGrid = document.querySelector(".sim-grid-container");
     const compareSec = document.querySelector(".compare-section");
     const bodiesSec = document.getElementById("bodiesSection");
-    [simGrid, compareSec, bodiesSec, tabLinks, tabQuiz].forEach(el => {
+    [simGrid, compareSec, bodiesSec, tabLinksCards, tabLinksMissions, tabQuiz].forEach(el => {
       if (el) el.setAttribute("data-present-screen", "1");
     });
     slides.forEach(s => s.setAttribute("data-present-screen", "1"));
@@ -2451,24 +2512,63 @@ html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
     function activateTab(tabId) {
       document.querySelectorAll(".tab-section").forEach(sec => {
         sec.classList.toggle("active", sec.id === tabId);
-        sec.classList.toggle("bf-present-parent", sec.id === tabId && (tabId === "tab-explorer" || tabId === "tab-slides"));
+        sec.classList.toggle("bf-present-parent", sec.id === tabId && (tabId === "tab-explorer" || tabId === "tab-slides" || tabId === "tab-links"));
       });
       document.querySelectorAll(".nav-mode-btn").forEach(b => {
         b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
       });
     }
 
+    function showBodiesSlice(start, end) {
+      renderBodiesGrid("all");
+      const cards = Array.from(bodiesGrid.children);
+      cards.forEach((c, idx) => {
+        c.style.display = (idx >= start && idx < end) ? "" : "none";
+      });
+    }
+
+    function showQuizSlice(start, end) {
+      const items = Array.from(document.querySelectorAll("#quizList > *"));
+      items.forEach((q, idx) => {
+        q.style.display = (idx >= start && idx < end) ? "" : "none";
+      });
+    }
+
+    const bodyPages = [
+      { title: "🌌 태양계 천체 도감 (1/4: 태양·수·금·지)", start: 0, end: 4 },
+      { title: "🌌 태양계 천체 도감 (2/4: 화·목·토·천)", start: 4, end: 8 },
+      { title: "🌌 태양계 천체 도감 (3/4: 해·명·세·소행성)", start: 8, end: 12 },
+      { title: "🌌 태양계 천체 도감 (4/4: 혜성·위성)", start: 12, end: 20 }
+    ];
+
+    const quizPages = [
+      { title: "📝 확인 퀴즈 (1/4)", start: 0, end: 2 },
+      { title: "📝 확인 퀴즈 (2/4)", start: 2, end: 4 },
+      { title: "📝 확인 퀴즈 (3/4)", start: 4, end: 6 },
+      { title: "📝 확인 퀴즈 (4/4)", start: 6, end: 8 }
+    ];
+
     const screens = [
       { element: simGrid, title: "🪐 태양계 궤도 시뮬레이터", activate: () => { activateTab("tab-explorer"); resizeCanvas(); } },
       { element: compareSec, title: "⚖️ 지구형 행성 vs 목성형 행성", activate: () => activateTab("tab-explorer") },
-      { element: bodiesSec, title: "🌌 태양계 천체 도감", activate: () => activateTab("tab-explorer") },
+      ...bodyPages.map(bp => ({
+        element: bodiesSec,
+        title: bp.title,
+        activate: () => { activateTab("tab-explorer"); showBodiesSlice(bp.start, bp.end); }
+      })),
       ...slides.map((s, i) => ({
         element: s,
         title: s.getAttribute("data-title") || ("슬라이드 " + (i + 1)),
         activate: () => { activateTab("tab-slides"); showSlide(i); }
       })),
-      { element: tabLinks, title: "🔭 NASA · 천문 자료", activate: () => activateTab("tab-links") },
-      { element: tabQuiz, title: "📝 확인 퀴즈", activate: () => activateTab("tab-quiz") }
+      { element: tabLinksCards, title: "🔭 NASA · 천문 자료 (1/2)", activate: () => { activateTab("tab-links"); Array.from(tabLinksCards.querySelectorAll(".link-card")).forEach((c, i) => { c.style.display = i < 3 ? "" : "none"; }); } },
+      { element: tabLinksCards, title: "🔭 NASA · 천문 자료 (2/2)", activate: () => { activateTab("tab-links"); Array.from(tabLinksCards.querySelectorAll(".link-card")).forEach((c, i) => { c.style.display = i >= 3 ? "" : "none"; }); } },
+      { element: tabLinksMissions, title: "🧭 수업 중 5분 탐사 미션", activate: () => activateTab("tab-links") },
+      ...quizPages.map(qp => ({
+        element: tabQuiz,
+        title: qp.title,
+        activate: () => { activateTab("tab-quiz"); showQuizSlice(qp.start, qp.end); }
+      }))
     ];
 
     window.BFPresentation.register({
@@ -2479,6 +2579,9 @@ html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
       getScreens: () => screens,
       onExit: st => {
         document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("bf-present-parent"));
+        Array.from(bodiesGrid.children).forEach(c => { c.style.display = ""; });
+        Array.from(document.querySelectorAll("#quizList > *")).forEach(q => { q.style.display = ""; });
+        if (tabLinksCards) Array.from(tabLinksCards.querySelectorAll(".link-card")).forEach(c => { c.style.display = ""; });
         if (st) {
           activateTab(st.tabId);
           showSlide(st.slideIdx || 0);

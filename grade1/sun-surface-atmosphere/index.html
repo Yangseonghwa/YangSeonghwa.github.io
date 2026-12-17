@@ -475,6 +475,76 @@
   html.bf-present-mode .media-link-label,
   html.bf-present-mode .control-row label,
   html.bf-present-mode .stat-pill { font-size: clamp(18px, 1.35vw, 22px) !important; line-height: 1.5 !important; }
+
+/* Presentation Fit-to-Screen Overrides */
+html:not(.bf-present-mode) #tab1TipDetails { border: none; background: transparent; padding: 0; margin: 0; }
+html:not(.bf-present-mode) #tab1TipDetails > summary { display: none; }
+html.bf-present-mode #tab1TipDetails { margin-top: 2px; padding: 4px 10px; }
+html.bf-present-mode #tab1 .sim-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
+  gap: 12px !important;
+  align-items: start !important;
+}
+html.bf-present-mode #tab1 .bf-card { padding: 10px 12px !important; }
+html.bf-present-mode #tab1 #sunCanvas {
+  max-height: calc(100vh - 385px) !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+}
+html.bf-present-mode #tab1 .mode-pills { gap: 4px !important; margin-bottom: 4px !important; }
+html.bf-present-mode #tab1 .mode-pill { padding: 4px 10px !important; }
+html.bf-present-mode #tab1 .ctrl-row { gap: 4px !important; margin-top: 4px !important; }
+html.bf-present-mode #tab1 .stats-grid { gap: 4px !important; margin-bottom: 4px !important; }
+html.bf-present-mode #tab1 .stat-box { padding: 4px 8px !important; }
+html.bf-present-mode #tab1 .feature-btns { gap: 4px !important; margin-bottom: 4px !important; }
+html.bf-present-mode #tab1 .feature-btn { padding: 4px 10px !important; }
+html.bf-present-mode #tab1 .feature-hint { display: none !important; }
+html.bf-present-mode #tab1 .stat-box { display: flex; flex-direction: column; gap: 1px; padding: 3px 8px !important; line-height: 1.2 !important; }
+html.bf-present-mode #tab1 .stat-box b { font-size: 20px !important; line-height: 1.2 !important; }
+html.bf-present-mode #tab1 .feature-detail { padding: 6px 10px !important; }
+html.bf-present-mode #tab1 .feature-detail h3 { font-size: 26px !important; margin-bottom: 2px !important; }
+html.bf-present-mode #tab1 .feature-detail p { margin-bottom: 0.2em !important; }
+
+html.bf-present-mode #tab2 .dual-lab { gap: 12px !important; }
+html.bf-present-mode #tab2 .bf-card { padding: 10px 14px !important; }
+html.bf-present-mode #tab2 h2 { font-size: 26px !important; margin: 4px 0 !important; }
+html.bf-present-mode #tab2 #granuleCanvas,
+html.bf-present-mode #tab2 #cycleCanvas {
+  max-height: calc(100vh - 340px) !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain;
+}
+
+html.bf-present-mode #tab3 .section-block { margin-bottom: 0 !important; }
+html.bf-present-mode #tab3Surface .concept-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html.bf-present-mode #tab3Atmos .concept-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html.bf-present-mode #tab3 .concept-card { padding: 12px 14px !important; }
+html.bf-present-mode #tab3 .bf-table th,
+html.bf-present-mode #tab3 .bf-table td { padding: 6px 10px !important; }
+
+html.bf-present-mode #tab4 .section-block { margin-bottom: 0 !important; }
+html.bf-present-mode #tab4 .section-heading { margin-bottom: 8px !important; }
+html.bf-present-mode #tab4 .quiz-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html.bf-present-mode #tab4 .quiz-card { padding: 12px 14px !important; margin-bottom: 0 !important; }
+
+html.bf-present-mode #obsSitesSection .section-heading { margin-bottom: 6px !important; }
+html.bf-present-mode #obsSitesSection .media-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html.bf-present-mode #obsSitesSection .media-card { padding: 12px 14px !important; }
 </style>
 </head>
 <body>
@@ -556,7 +626,7 @@
           <div class="stat-box">🌍 태양 지름 비교<b id="statScale">지구의 약 109배</b></div>
         </div>
 
-        <div style="font-size: 13px; font-weight: 800; color: var(--bf-sub); margin-bottom: 6px;">
+        <div class="feature-hint" style="font-size: 13px; font-weight: 800; color: var(--bf-sub); margin-bottom: 6px;">
           👇 궁금한 현상을 눌러 화면에서 강조하고 설명을 읽어 보세요
         </div>
         <div class="feature-btns" role="group" aria-label="태양 현상 선택">
@@ -573,9 +643,12 @@
           <!-- JS로 채워짐 -->
         </div>
 
-        <div class="bf-callout" style="margin-top: 12px; font-size: 13.5px;">
-          <b>관찰 포인트:</b> 자전 버튼을 켜 두면 <b>흑점이 오른쪽에서 왼쪽(동→서)으로 이동</b>하는 모습을 볼 수 있습니다. 이는 태양이 스스로 자전하고 있다는 증거입니다!
-        </div>
+        <details class="bf-present-details" id="tab1TipDetails" open>
+          <summary>💡 관찰 포인트 더 알아보기</summary>
+          <div class="bf-callout" style="margin-top: 6px; font-size: 13.5px;">
+            <b>관찰 포인트:</b> 자전 버튼을 켜 두면 <b>흑점이 오른쪽에서 왼쪽(동→서)으로 이동</b>하는 모습을 볼 수 있습니다. 이는 태양이 스스로 자전하고 있다는 증거입니다!
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -625,7 +698,7 @@
 
   <!-- TAB 3: 7대 개념 정리 & 비교표 -->
   <section id="tab3" class="tab-panel" aria-label="개념 정리 및 비교표">
-    <div class="section-block">
+    <div class="section-block" id="tab3Surface">
       <div class="section-heading">
         <h2>🌞 1. 태양의 표면 (평상시 망원경·필터로 관측)</h2>
       </div>
@@ -660,7 +733,7 @@
       </div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" id="tab3Atmos">
       <div class="section-heading">
         <h2>🌌 2. 태양의 대기 (개기일식 또는 특수 관측 장비로 관측)</h2>
       </div>
@@ -704,7 +777,7 @@
       </div>
     </div>
 
-    <div class="section-block">
+    <div class="section-block" id="tab3Table">
       <div class="section-heading">
         <h2>📊 한눈에 보는 태양 표면 vs 대기 비교표</h2>
       </div>
@@ -1738,9 +1811,13 @@
     const t1 = document.getElementById("tab1");
     const t2 = document.getElementById("tab2");
     const t3 = document.getElementById("tab3");
+    const t3s = document.getElementById("tab3Surface");
+    const t3a = document.getElementById("tab3Atmos");
+    const t3t = document.getElementById("tab3Table");
     const t4 = document.getElementById("tab4");
     const obs = document.getElementById("obsSitesSection");
-    [t1, t2, t3, t4, obs].forEach(el => { if (el) el.setAttribute("data-present-screen", "1"); });
+    const tipDet = document.getElementById("tab1TipDetails");
+    [t1, t2, t3s, t3a, t3t, t4, obs].forEach(el => { if (el) el.setAttribute("data-present-screen", "1"); });
 
     function setTab(id) {
       document.querySelectorAll(".sim-tabs button").forEach(b => {
@@ -1750,7 +1827,18 @@
       });
       document.querySelectorAll(".tab-panel").forEach(p => {
         p.classList.toggle("active", p.id === id);
+        p.classList.toggle("bf-present-parent", p.id === "tab3" && id === "tab3");
       });
+    }
+
+    function showQuizSlice(start, end) {
+      const items = Array.from(document.querySelectorAll("#quizContainer > *"));
+      items.forEach((q, i) => { q.style.display = (i >= start && i < end) ? "" : "none"; });
+    }
+
+    function showObsSlice(start, end) {
+      const cards = Array.from(document.querySelectorAll("#obsSitesSection .media-card"));
+      cards.forEach((c, i) => { c.style.display = (i >= start && i < end) ? "" : "none"; });
     }
 
     window.BFPresentation.register({
@@ -1758,14 +1846,24 @@
         const active = document.querySelector(".tab-panel.active");
         return { tabId: active ? active.id : "tab1" };
       },
+      onEnter: () => { if (tipDet) tipDet.open = false; },
       getScreens: () => [
         { element: t1, title: "① 통합 태양 관측 실험실", activate: () => { setTab("tab1"); drawSun(); } },
         { element: t2, title: "② 쌀알 무늬 & 흑점 주기", activate: () => { setTab("tab2"); drawCycleLab(); } },
-        { element: t3, title: "③ 7대 개념 정리 & 비교표", activate: () => setTab("tab3") },
-        { element: t4, title: "④ 확인 퀴즈 (6문항)", activate: () => setTab("tab4") },
-        { element: obs, title: "🛰️ 실제 태양 관측 사이트", activate: () => {} }
+        { element: t3s, title: "③-1 태양의 표면 (광구·쌀알 무늬·흑점)", activate: () => setTab("tab3") },
+        { element: t3a, title: "③-2 태양의 대기 (채층·코로나·홍염·플레어)", activate: () => setTab("tab3") },
+        { element: t3t, title: "③-3 태양 표면 vs 대기 비교표", activate: () => setTab("tab3") },
+        { element: t4, title: "④ 확인 퀴즈 (1/3)", activate: () => { setTab("tab4"); showQuizSlice(0, 2); } },
+        { element: t4, title: "④ 확인 퀴즈 (2/3)", activate: () => { setTab("tab4"); showQuizSlice(2, 4); } },
+        { element: t4, title: "④ 확인 퀴즈 (3/3)", activate: () => { setTab("tab4"); showQuizSlice(4, 6); } },
+        { element: obs, title: "🛰️ 실제 태양 관측 사이트 (1/2)", activate: () => { showObsSlice(0, 4); } },
+        { element: obs, title: "🛰️ 실제 태양 관측 사이트 (2/2)", activate: () => { showObsSlice(4, 12); } }
       ],
       onExit: st => {
+        if (tipDet) tipDet.open = true;
+        if (t3) t3.classList.remove("bf-present-parent");
+        Array.from(document.querySelectorAll("#quizContainer > *")).forEach(q => { q.style.display = ""; });
+        Array.from(document.querySelectorAll("#obsSitesSection .media-card")).forEach(c => { c.style.display = ""; });
         if (st && st.tabId) setTab(st.tabId);
         drawSun();
         drawCycleLab();

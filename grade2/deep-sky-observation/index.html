@@ -580,7 +580,41 @@ html.bf-present-mode .main-container { max-width: 100% !important; width: 100% !
 html.bf-present-mode .slide-controls-bar { display: none !important; }
 html.bf-present-mode #slidesTab.bf-present-parent .slide-content:not(.bf-present-active) { display: none !important; }
 html.bf-present-mode #slidesTab.bf-present-parent .slide-content.bf-present-active { display: block !important; }
-html.bf-present-mode .sim-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; gap: 18px !important; }
+html.bf-present-mode .hero-card { display: none !important; }
+html.bf-present-mode .obj-selector-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-bottom: 8px !important;
+}
+html.bf-present-mode .obj-tab-btn { padding: 4px 8px !important; }
+html.bf-present-mode .obj-tab-code,
+html.bf-present-mode .obj-tab-type { display: none !important; }
+html.bf-present-mode .lab-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) !important;
+  gap: 10px !important;
+  margin-bottom: 0 !important;
+}
+html.bf-present-mode .panel-card { padding: 8px 12px !important; }
+html.bf-present-mode .sim-canvas-wrap { aspect-ratio: auto !important; min-height: 0 !important; }
+html.bf-present-mode #objectCanvas { max-height: 240px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode #detailBadges { display: none !important; }
+html.bf-present-mode #detailTitle { font-size: 26px !important; margin: 0 0 4px !important; line-height: 1.2 !important; }
+html.bf-present-mode #detailSummary { line-height: 1.25 !important; margin-bottom: 4px !important; }
+html.bf-present-mode .info-grid { gap: 4px !important; margin: 4px 0 !important; }
+html.bf-present-mode .info-box { padding: 4px 8px !important; }
+html.bf-present-mode .principle-box { padding: 5px 8px !important; margin-bottom: 4px !important; line-height: 1.25 !important; }
+html.bf-present-mode .sky-table th,
+html.bf-present-mode .sky-table td { padding: 4px 8px !important; line-height: 1.25 !important; }
+html.bf-present-mode #logTab .ws-toolbar { margin-bottom: 4px !important; }
+html.bf-present-mode #logTab .ws-toolbar p { display: none !important; }
+html.bf-present-mode #logTab .ws-meta-row { gap: 8px !important; margin-bottom: 4px !important; }
+html.bf-present-mode #logTab .ws-textarea { min-height: 44px !important; height: 44px !important; padding: 4px 8px !important; }
+html.bf-present-mode #classroomTab ol li { margin-bottom: 4px !important; line-height: 1.3 !important; }
+html.bf-present-mode .quiz-wrapper { max-width: 100% !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+html.bf-present-mode .quiz-wrapper > div:first-child { grid-column: 1 / -1; margin-bottom: 4px !important; }
+html.bf-present-mode .quiz-card { padding: 12px 14px !important; margin-bottom: 0 !important; }
+html.bf-present-mode .quiz-options { gap: 6px !important; margin-top: 6px !important; }
+html.bf-present-mode .quiz-opt-btn { padding: 6px 10px !important; }
 html.bf-present-mode .panel-title,
 html.bf-present-mode .slide-card-box h4 { font-size: clamp(24px, 1.8vw, 30px) !important; }
 html.bf-present-mode .quiz-q { font-size: clamp(22px, 1.7vw, 28px) !important; }
@@ -1776,10 +1810,17 @@ drawScene();
 const initPresent = () => {
   if (!window.BFPresentation) return;
   const observeTab = document.getElementById('observeTab');
+  const obsSelector = observeTab ? observeTab.querySelector('.obj-selector-grid') : null;
+  const obsLab = observeTab ? observeTab.querySelector('.lab-grid') : null;
+  const obsHub = observeTab ? observeTab.querySelector('.lab-grid + .panel-card') : null;
   const logTab = document.getElementById('logTab');
+  const logMeta = logTab ? logTab.querySelector('.ws-meta-row') : null;
+  const logRows = logTab ? Array.from(logTab.querySelectorAll('.sky-table tbody tr')) : [];
   const slidesTab = document.getElementById('slidesTab');
   const quizTab = document.getElementById('quizTab');
+  const quizCards = quizTab ? Array.from(quizTab.querySelectorAll('.quiz-card')) : [];
   const classroomTab = document.getElementById('classroomTab');
+  const classCards = classroomTab ? Array.from(classroomTab.querySelectorAll('.lab-grid > .panel-card')) : [];
   const slideEls = Array.from(document.querySelectorAll('#slidesTab .slide-content'));
   [observeTab, logTab, quizTab, classroomTab, ...slideEls].forEach(el => {
     if (el) el.setAttribute('data-present-screen', '1');
@@ -1797,9 +1838,44 @@ const initPresent = () => {
     });
   }
 
+  function showObserveMode(mode) {
+    if (obsSelector) obsSelector.style.display = mode === 'sim' ? '' : 'none';
+    if (obsLab) obsLab.style.display = mode === 'sim' ? '' : 'none';
+    if (obsHub) obsHub.style.display = mode === 'hub' ? '' : 'none';
+  }
+
+  function showLogSlice(showMeta, start, end) {
+    if (logMeta) logMeta.style.display = showMeta ? '' : 'none';
+    logRows.forEach((r, idx) => { r.style.display = (idx >= start && idx < end) ? '' : 'none'; });
+  }
+
+  function showQuizSlice(start, end) {
+    quizCards.forEach((c, idx) => { c.style.display = (idx >= start && idx < end) ? '' : 'none'; });
+  }
+
+  function showClassCard(idx) {
+    classCards.forEach((c, i) => {
+      c.style.display = i === idx ? '' : 'none';
+      c.style.gridColumn = i === idx ? '1 / -1' : '';
+    });
+  }
+
+  const quizScreens = [];
+  for (let i = 0; i < quizCards.length; i += 2) {
+    const p = Math.floor(i / 2) + 1;
+    const tot = Math.ceil(quizCards.length / 2);
+    quizScreens.push({
+      element: quizTab,
+      title: `💡 확인 퀴즈 (${p}/${tot})`,
+      activate: () => { activateTab('quizTab'); showQuizSlice(i, i + 2); }
+    });
+  }
+
   const screens = [
-    { element: observeTab, title: '🔭 천체 관측 & 링크', activate: () => { activateTab('observeTab'); drawScene(); } },
-    { element: logTab, title: '📝 관측 일지 정리', activate: () => activateTab('logTab') },
+    { element: observeTab, title: '🔭 5대 천체 관측 시뮬레이터', activate: () => { activateTab('observeTab'); showObserveMode('sim'); drawScene(); } },
+    { element: observeTab, title: '🗺️ 5대 천체 관측 사이트 바로가기', activate: () => { activateTab('observeTab'); showObserveMode('hub'); } },
+    { element: logTab, title: '📝 관측 일지 (기본정보 · 1~2번)', activate: () => { activateTab('logTab'); showLogSlice(true, 0, 2); } },
+    { element: logTab, title: '📝 관측 일지 (3~5번 천체)', activate: () => { activateTab('logTab'); showLogSlice(false, 2, 10); } },
     ...slideEls.map((s, i) => ({
       element: s,
       title: (s.querySelector('h2, h3') ? s.querySelector('h2, h3').textContent.trim() : `수업 발표 ${i + 1}`),
@@ -1809,8 +1885,9 @@ const initPresent = () => {
         moveSlide(0);
       }
     })),
-    { element: quizTab, title: '💡 확인 퀴즈', activate: () => activateTab('quizTab') },
-    { element: classroomTab, title: '📤 구글 클래스룸 제출', activate: () => activateTab('classroomTab') }
+    ...quizScreens,
+    { element: classroomTab, title: '📤 제출 1단계: PDF 파일 저장', activate: () => { activateTab('classroomTab'); showClassCard(0); } },
+    { element: classroomTab, title: '📤 제출 2단계: 구글 클래스룸 첨부', activate: () => { activateTab('classroomTab'); showClassCard(1); } }
   ];
 
   window.BFPresentation.register({
@@ -1820,6 +1897,13 @@ const initPresent = () => {
     },
     getScreens: () => screens,
     onExit: st => {
+      if (obsSelector) obsSelector.style.display = '';
+      if (obsLab) obsLab.style.display = '';
+      if (obsHub) obsHub.style.display = '';
+      if (logMeta) logMeta.style.display = '';
+      logRows.forEach(r => { r.style.display = ''; });
+      quizCards.forEach(c => { c.style.display = ''; });
+      classCards.forEach(c => { c.style.display = ''; c.style.gridColumn = ''; });
       document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('bf-present-parent'));
       if (st) {
         activateTab(st.tabId);
