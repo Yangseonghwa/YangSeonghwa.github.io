@@ -22,6 +22,8 @@
   })();
 </script>
 <link rel="stylesheet" href="../../assets/css/beflower.css">
+<link rel="stylesheet" href="../../assets/css/presentation.css">
+<script src="../../assets/js/presentation.js" defer></script>
 <style>
   :root {
     --sun-gold: #f59e0b;
@@ -466,6 +468,13 @@
   .quiz-exp.show {
     display: block;
   }
+  html.bf-present-mode main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  html.bf-present-mode .sim-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; gap: 18px !important; }
+  html.bf-present-mode .quiz-q { font-size: clamp(22px, 1.7vw, 28px) !important; }
+  html.bf-present-mode .quiz-exp,
+  html.bf-present-mode .media-link-label,
+  html.bf-present-mode .control-row label,
+  html.bf-present-mode .stat-pill { font-size: clamp(18px, 1.35vw, 22px) !important; line-height: 1.5 !important; }
 </style>
 </head>
 <body>
@@ -778,7 +787,7 @@
   </section>
 
   <!-- 항상 하단에 노출되는 실제 태양 관측 사진·영상 사이트 모음 -->
-  <section class="section-block" aria-label="실제 태양 사진 및 영상 관측 사이트">
+  <section id="obsSitesSection" class="section-block" aria-label="실제 태양 사진 및 영상 관측 사이트">
     <div class="section-heading">
       <h2>🛰️ 실제 태양 사진·영상으로 더 깊이 보기 (관측 사이트 모음)</h2>
       <span class="bf-badge">검증된 과학 기관 링크</span>
@@ -1138,10 +1147,11 @@
     ctx.arc(x1, y1, highlight ? 4.5 : 3, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.font = highlight ? "bold 13px Pretendard, sans-serif" : "600 12px Pretendard, sans-serif";
-    const padX = 8;
+    const isPres = document.documentElement.classList.contains("bf-present-mode");
+    ctx.font = highlight ? (isPres ? "bold 17px Pretendard, sans-serif" : "bold 14px Pretendard, sans-serif") : (isPres ? "600 16px Pretendard, sans-serif" : "600 13px Pretendard, sans-serif");
+    const padX = isPres ? 10 : 8;
     const w = ctx.measureText(text).width + padX * 2;
-    const h = 24;
+    const h = isPres ? 30 : 24;
     const bx = x2 >= x1 ? x2 : x2 - w;
     const by = y2 - h / 2;
 
@@ -1382,7 +1392,8 @@
     sunCtx.fillStyle = "rgba(15, 23, 42, 0.72)";
     sunCtx.fillRect(0, H - 30, W, 30);
     sunCtx.fillStyle = "#e2e8f0";
-    sunCtx.font = "600 12.5px Pretendard, sans-serif";
+    const isPres = document.documentElement.classList.contains("bf-present-mode");
+    sunCtx.font = isPres ? "600 16px Pretendard, sans-serif" : "600 13px Pretendard, sans-serif";
     sunCtx.textAlign = "center";
     sunCtx.textBaseline = "middle";
     const cap = viewMode === "eclipse"
@@ -1446,11 +1457,12 @@
       }
     }
 
+    const isPres = document.documentElement.classList.contains("bf-present-mode");
     grCtx.fillStyle = "rgba(15,23,42,0.75)";
-    grCtx.fillRect(8, 8, 175, 24);
+    grCtx.fillRect(8, 8, isPres ? 235 : 185, isPres ? 30 : 24);
     grCtx.fillStyle = "#fef08a";
-    grCtx.font = "bold 12px Pretendard, sans-serif";
-    grCtx.fillText("▲ 위에서 본 광구 (쌀알 무늬)", 16, 24);
+    grCtx.font = isPres ? "bold 16px Pretendard, sans-serif" : "bold 13px Pretendard, sans-serif";
+    grCtx.fillText("▲ 위에서 본 광구 (쌀알 무늬)", 16, isPres ? 28 : 24);
 
     // Cross section
     const bgGrad = grCtx.createLinearGradient(0, splitY, 0, H);
@@ -1504,10 +1516,10 @@
     }
 
     grCtx.fillStyle = "rgba(15,23,42,0.78)";
-    grCtx.fillRect(8, H - 30, 305, 22);
+    grCtx.fillRect(8, isPres ? H - 36 : H - 30, isPres ? 415 : 320, isPres ? 28 : 22);
     grCtx.fillStyle = "#ffffff";
-    grCtx.font = "600 11.5px Pretendard, sans-serif";
-    grCtx.fillText("단면: 뜨거운 기체 상승(밝음) ↔ 식은 기체 하강(어두움)", 14, H - 15);
+    grCtx.font = isPres ? "600 16px Pretendard, sans-serif" : "600 12.5px Pretendard, sans-serif";
+    grCtx.fillText("단면: 뜨거운 기체 상승(밝음) ↔ 식은 기체 하강(어두움)", 14, isPres ? H - 17 : H - 15);
 
     requestAnimationFrame(drawGranulesLab);
   }
@@ -1551,19 +1563,20 @@
     cyCtx.ellipse(sx, sy, 17, 13, 0.2, 0, Math.PI * 2);
     cyCtx.fill();
 
+    const isPres = document.documentElement.classList.contains("bf-present-mode");
     cyCtx.fillStyle = "#f8fafc";
-    cyCtx.font = "bold 12px Pretendard, sans-serif";
+    cyCtx.font = isPres ? "bold 16px Pretendard, sans-serif" : "bold 13px Pretendard, sans-serif";
     cyCtx.fillText("광구 (6,000℃)", 172, 46);
     cyCtx.fillStyle = "#fdba74";
     cyCtx.fillText("반암부 (~5,000℃)", 172, 74);
     cyCtx.fillStyle = "#fb7185";
     cyCtx.fillText("암부 (~4,000℃)", 172, 102);
     cyCtx.fillStyle = "#cbd5e1";
-    cyCtx.font = "12px Pretendard, sans-serif";
+    cyCtx.font = isPres ? "15px Pretendard, sans-serif" : "12.5px Pretendard, sans-serif";
     cyCtx.fillText("→ 주위보다 약 2,000℃ 낮아 검게 보임", 172, 130);
 
     // Bottom: 11-year cycle graph
-    const gx0 = 46, gx1 = W - 24, gy0 = 165, gy1 = H - 34;
+    const gx0 = isPres ? 58 : 46, gx1 = W - 24, gy0 = 165, gy1 = H - 34;
     cyCtx.strokeStyle = "#475569";
     cyCtx.lineWidth = 1.5;
     cyCtx.beginPath();
@@ -1592,15 +1605,15 @@
     cyCtx.fill();
 
     cyCtx.fillStyle = "#e2e8f0";
-    cyCtx.font = "bold 12px Pretendard, sans-serif";
+    cyCtx.font = isPres ? "bold 16px Pretendard, sans-serif" : "bold 13px Pretendard, sans-serif";
     cyCtx.textAlign = "center";
     cyCtx.fillText(`${yr}년`, mx, my - 12);
 
     cyCtx.fillStyle = "#94a3b8";
-    cyCtx.font = "11px Pretendard, sans-serif";
+    cyCtx.font = isPres ? "15px Pretendard, sans-serif" : "12px Pretendard, sans-serif";
     [2008, 2014, 2019, 2025, 2030].forEach((y) => {
       const tx = gx0 + ((y - 2008) / 22) * (gx1 - gx0);
-      cyCtx.fillText(String(y), tx, gy1 + 16);
+      cyCtx.fillText(String(y), tx, gy1 + 18);
     });
     cyCtx.textAlign = "left";
     cyCtx.fillText("흑점 수", 6, gy0 + 10);
@@ -1719,6 +1732,48 @@
   drawSun();
   drawGranulesLab();
   drawCycleLab();
+
+  const initPresent = () => {
+    if (!window.BFPresentation) return;
+    const t1 = document.getElementById("tab1");
+    const t2 = document.getElementById("tab2");
+    const t3 = document.getElementById("tab3");
+    const t4 = document.getElementById("tab4");
+    const obs = document.getElementById("obsSitesSection");
+    [t1, t2, t3, t4, obs].forEach(el => { if (el) el.setAttribute("data-present-screen", "1"); });
+
+    function setTab(id) {
+      document.querySelectorAll(".sim-tabs button").forEach(b => {
+        const on = b.dataset.tab === id;
+        b.classList.toggle("on", on);
+        b.classList.toggle("off", !on);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === id);
+      });
+    }
+
+    window.BFPresentation.register({
+      saveState: () => {
+        const active = document.querySelector(".tab-panel.active");
+        return { tabId: active ? active.id : "tab1" };
+      },
+      getScreens: () => [
+        { element: t1, title: "① 통합 태양 관측 실험실", activate: () => { setTab("tab1"); drawSun(); } },
+        { element: t2, title: "② 쌀알 무늬 & 흑점 주기", activate: () => { setTab("tab2"); drawCycleLab(); } },
+        { element: t3, title: "③ 7대 개념 정리 & 비교표", activate: () => setTab("tab3") },
+        { element: t4, title: "④ 확인 퀴즈 (6문항)", activate: () => setTab("tab4") },
+        { element: obs, title: "🛰️ 실제 태양 관측 사이트", activate: () => {} }
+      ],
+      onExit: st => {
+        if (st && st.tabId) setTab(st.tabId);
+        drawSun();
+        drawCycleLab();
+      }
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPresent);
+  else initPresent();
 </script>
 </body>
 </html>

@@ -6,6 +6,8 @@
 <title>별의 밝기와 등급 | 중학교 2학년 과학 발표 자료 · Beflower</title>
 <meta name="description" content="거리에 따른 별빛의 퍼짐(역제곱 법칙) 인터랙티브 시뮬레이션, 고대 그리스 히파르코스의 겉보기 등급, 현대 포그슨의 등급 체계(5등급=100배, 1등급=2.5배)를 배우는 수업 발표용 프레젠테이션">
 <link rel="stylesheet" href="../../assets/css/beflower.css">
+<link rel="stylesheet" href="../../assets/css/presentation.css">
+<script src="../../assets/js/presentation.js" defer></script>
 <style>
 :root,
 html.bf-theme-dark,
@@ -576,6 +578,14 @@ body.notes .note { display: block; }
   h1, h2, h3, p, li, th, td { color: #000 !important; -webkit-text-fill-color: initial !important; }
   .note { display: block !important; background: #fffbe6 !important; color: #333 !important; }
 }
+html.bf-present-mode .bar { display: none !important; }
+html.bf-present-mode .deck { padding: 0 !important; height: auto !important; display: block !important; overflow: visible !important; }
+html.bf-present-mode .slide.bf-present-active { display: block !important; max-height: none !important; overflow: visible !important; }
+html.bf-present-mode .sim-readout-val { font-size: clamp(24px, 1.9vw, 32px) !important; }
+html.bf-present-mode .sim-readout-label,
+html.bf-present-mode .quiz-msg,
+html.bf-present-mode .mag-pill,
+html.bf-present-mode .box { font-size: clamp(18px, 1.4vw, 22px) !important; line-height: 1.5 !important; }
 </style>
 </head>
 <body class="bf-theme-dark">
@@ -1236,6 +1246,7 @@ document.getElementById('fsBtn').onclick = () => {
 };
 
 document.addEventListener('keydown', e => {
+  if (document.documentElement.classList.contains('bf-present-mode')) return;
   const tag = e.target.tagName;
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'BUTTON') {
     if (e.key !== 'f' && e.key !== 'F' && e.key !== 'n' && e.key !== 'N') return;
@@ -1370,7 +1381,7 @@ function drawInvSqSim() {
     }
 
     ctx.fillStyle = isNearActive ? '#fbbf24' : '#94a3b8';
-    ctx.font = isNearActive ? 'bold 13px sans-serif' : '12px sans-serif';
+    ctx.font = document.documentElement.classList.contains('bf-present-mode') ? (isNearActive ? 'bold 17px Pretendard, sans-serif' : '16px Pretendard, sans-serif') : (isNearActive ? 'bold 13px Pretendard, sans-serif' : '12px Pretendard, sans-serif');
     ctx.textAlign = 'center';
     ctx.fillText(`${r}r (${r * r}칸)`, rx, corners[2].y + 20);
   }
@@ -1395,7 +1406,7 @@ function drawInvSqSim() {
   ctx.stroke();
 
   ctx.fillStyle = '#fde68a';
-  ctx.font = 'bold 12px sans-serif';
+  ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
   ctx.textAlign = 'left';
   ctx.fillText('👁️ 동일 면적(1칸)', u10.x + 6, u10.y + 4);
 
@@ -1436,15 +1447,15 @@ function drawInvSqSim() {
   ctx.fill();
 
   ctx.fillStyle = '#fde68a';
-  ctx.font = 'bold 13px sans-serif';
+  ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 17px Pretendard, sans-serif' : 'bold 13px Pretendard, sans-serif');
   ctx.textAlign = 'center';
   ctx.fillText('🌟 광원 (별)', starX, starY + 50);
-  ctx.font = '11.5px sans-serif';
+  ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '11.5px Pretendard, sans-serif');
   ctx.fillStyle = '#94a3b8';
   ctx.fillText('총 별빛 144개 방출', starX, starY + 66);
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = 'bold 13.5px sans-serif';
+  ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 13.5px Pretendard, sans-serif');
   ctx.textAlign = 'left';
   ctx.fillText('거리(r)에 따라 별빛이 퍼지는 면적(r²)과 동일 면적 1칸당 받는 별빛(1/r²) 비교', 16, 24);
 }
@@ -1629,6 +1640,26 @@ function checkQuiz(btn, isCorrect, msgId) {
 
 /* Init from URL hash */
 show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+
+const initPresent = () => {
+  if (!window.BFPresentation) return;
+  slides.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+  window.BFPresentation.register({
+    saveState: () => ({ slideIdx: cur }),
+    getInitialIndex: () => cur,
+    getScreens: () => slides.map((s, i) => ({
+      element: s,
+      title: s.dataset.title || (`슬라이드 ${i + 1}`),
+      activate: () => { show(i); if (typeof drawInvSq === 'function') drawInvSq(); }
+    })),
+    onExit: st => {
+      if (st && typeof st.slideIdx === 'number') show(st.slideIdx);
+      if (typeof drawInvSq === 'function') drawInvSq();
+    }
+  });
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPresent);
+else initPresent();
 </script>
 </body>
 </html>

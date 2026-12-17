@@ -18,6 +18,8 @@
   })();
 </script>
 <link rel="stylesheet" href="../../assets/css/beflower.css">
+<link rel="stylesheet" href="../../assets/css/presentation.css">
+<script src="../../assets/js/presentation.js" defer></script>
 <style>
 :root{--bg:var(--bf-bg);--ink:var(--bf-ink);--sub:var(--bf-sub);--main:var(--bf-main);--mint:#3cc3a6;--sky:var(--bf-sky);--line:var(--bf-line);--hot:var(--bf-pink);--sun:#ffd86b}
 *{box-sizing:border-box}
@@ -74,6 +76,10 @@ select{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font:
 .mini input{width:min(420px,90%);accent-color:var(--main)}
 .mini .rd{font-size:17px}
 .note{font-size:13.5px;color:var(--sub);font-family:var(--bf-font-sans);margin-top:14px;background:var(--bf-surface);border-radius:16px;padding:10px 14px;border:1.5px dashed var(--line)}
+html.bf-present-mode #simScreen .wrap{max-width:100%;margin:0 0 14px;padding:0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+html.bf-present-mode #simScreen .info{max-width:100%;margin:0;padding:0}
+html.bf-present-mode #exCardsScreen .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+html.bf-present-mode #exMiniScreen .mini .stage{height:210px}
 </style>
 </head>
 <body>
@@ -101,6 +107,7 @@ select{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font:
 </nav>
 <header class="bf-page-header"><span class="fl">🎈</span><span class="fl">☁️</span><span class="fl">🎈</span><div class="bf-page-header-inner"><span class="bf-page-kicker">⚗️ 중학교 1학년 과학 · 화학</span><h1>🎈 샤를의 법칙, 입자 친구들과 알아보기</h1><p>따뜻해지면 신나서 빨라지는 입자들! 온도에 따라 부피가 어떻게 달라질까요? ✨</p></div></header>
 <div class="tabs" id="tabs"></div>
+<div id="simScreen" data-present-screen>
 <div class="wrap">
   <div class="card">
     <canvas id="cv" width="640" height="340"></canvas>
@@ -118,8 +125,10 @@ select{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font:
   </div>
 </div>
 <div class="info"><div class="card" id="info"></div></div>
+</div>
 
 <section class="ex">
+  <div id="exCardsScreen" data-present-screen>
   <h2>🌍 우리 주변에서 만나는 샤를의 법칙</h2>
   <p class="lead">압력이 거의 일정하고 기체가 자유롭게 늘어날 수 있을 때, 온도가 오르면 부피도 커져요!</p>
   <div class="grid">
@@ -130,7 +139,9 @@ select{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font:
     <div class="ec" style="--c:#e3d9ff"><div class="em">🏀</div><h4>겨울 농구공이 말랑해요</h4><p>따뜻한 체육관에서 바람을 넣은 공을 추운 야외로 가져가면 속 공기가 줄어 공이 조금 물렁하게 느껴져요.</p><span class="tag">온도 ↓ → 부피(압력) ↓</span></div>
     <div class="ec" style="--c:#ffd8c2"><div class="em">🍞</div><h4>오븐 속에서 부푸는 빵</h4><p>반죽 속 작은 기포가 오븐에서 가열되면 팽창해 빵이 부풀어 올라요. (실제로는 발효 가스와 수증기도 함께 작용해요.)</p><span class="tag">기포의 열팽창</span></div>
   </div>
+  </div>
 
+  <div id="exMiniScreen" data-present-screen>
   <div class="card mini">
     <h3>🎈 미니 체험: 온도를 바꿔서 풍선 크기 보기</h3>
     <div class="stage"><div id="bal"><i class="eye e1"></i><i class="eye e2"></i><i class="bl b1"></i><i class="bl b2"></i><i class="mo"></i></div></div>
@@ -140,6 +151,7 @@ select{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font:
   </div>
 
   <div class="note">💡 생각해 보기: 햇볕에 놓인 자동차 타이어나 냉동실의 캔 음료도 샤를의 법칙 예시일까요? 타이어와 캔은 단단해서 부피가 거의 변하지 않기 때문에, 온도가 오르면 부피 대신 <b>압력</b>이 달라져요. 샤를의 법칙은 "압력이 일정하고 부피가 자유롭게 변할 때"만 적용돼요.</div>
+  </div>
 </section>
 
 <script>
@@ -249,8 +261,9 @@ function drawSim(){
     cx.fillStyle=`hsl(${215-215*fr},90%,68%)`;cx.beginPath();cx.arc(OX+px[i],OY+py[i],R+1,0,7);cx.fill();
   }
   {const sp=Math.hypot(pvx[0],pvy[0]),fr=Math.min(1,sp/520);drawFace(OX+px[0],OY+py[0],10,fr,`hsl(${215-215*fr},90%,68%)`);}
-  cx.fillStyle='#7d6f8c';cx.font='12px sans-serif';
-  cx.fillText('빨강=빠른 입자, 파랑=느린 입자 (얼굴 있는 친구를 따라가 보세요 😊)',OX,334);
+  const isPres=document.documentElement.classList.contains('bf-present-mode');
+  cx.fillStyle='#5c506b';cx.font=isPres?'bold 17px Pretendard, sans-serif':'14px Pretendard, sans-serif';
+  cx.fillText('빨강=빠른 입자, 파랑=느린 입자 (얼굴 있는 친구를 따라가 보세요 😊)',OX,336);
 }
 function setStats(){
   const T=curT(),s=[];
@@ -262,19 +275,20 @@ function setStats(){
   $('stats').innerHTML=s.map(a=>`<div class="stat">${a[0]}<b>${a[1]}</b></div>`).join('');
 }
 function drawGraph(){
-  const W=420,Hh=320,m={l:56,r:14,t:26,b:46};
+  const isPres=document.documentElement.classList.contains('bf-present-mode');
+  const W=420,Hh=320,m=isPres?{l:66,r:18,t:32,b:56}:{l:58,r:14,t:28,b:48};
   const C=[{x0:0,x1:650,y0:0,y1:350,xl:'온도 (K)',yl:'충돌 1회 평균 힘'},{x0:20,x1:180,y0:0,y1:60,xl:'부피 (칸)',yl:'벽 충돌 횟수 (회/초)'},{x0:-300,x1:350,y0:0,y1:170,xl:'온도 (℃)',yl:'부피 (칸)'}][mode-1];
   const X=v=>m.l+(v-C.x0)/(C.x1-C.x0)*(W-m.l-m.r),Y=v=>Hh-m.b-(v-C.y0)/(C.y1-C.y0)*(Hh-m.t-m.b);
-  gx.clearRect(0,0,W,Hh);gx.font='11px sans-serif';gx.lineWidth=1;
+  gx.clearRect(0,0,W,Hh);gx.font=isPres?'bold 15px Pretendard, sans-serif':'13px Pretendard, sans-serif';gx.lineWidth=1;
   for(let i=0;i<=5;i++){
     const xv=C.x0+(C.x1-C.x0)*i/5,yv=C.y0+(C.y1-C.y0)*i/5;
     gx.strokeStyle='#ffe3ee';gx.beginPath();gx.moveTo(X(xv),m.t);gx.lineTo(X(xv),Hh-m.b);gx.moveTo(m.l,Y(yv));gx.lineTo(W-m.r,Y(yv));gx.stroke();
-    gx.fillStyle='#7d6f8c';gx.textAlign='center';gx.fillText(Math.round(xv),X(xv),Hh-m.b+14);gx.textAlign='right';gx.fillText(Math.round(yv),m.l-5,Y(yv)+4);
+    gx.fillStyle='#5c506b';gx.textAlign='center';gx.fillText(Math.round(xv),X(xv),Hh-m.b+18);gx.textAlign='right';gx.fillText(Math.round(yv),m.l-6,Y(yv)+5);
   }
   gx.strokeStyle='#8a7a9b';gx.lineWidth=2;gx.beginPath();gx.moveTo(m.l,m.t);gx.lineTo(m.l,Hh-m.b);gx.lineTo(W-m.r,Hh-m.b);gx.stroke();
-  gx.fillStyle='#3b2f4a';gx.font='12px sans-serif';gx.textAlign='center';gx.fillText(C.xl,(m.l+W-m.r)/2,Hh-8);
-  gx.save();gx.translate(13,(m.t+Hh-m.b)/2);gx.rotate(-Math.PI/2);gx.fillText(C.yl,0,0);gx.restore();
-  if(mode==3){gx.strokeStyle='#6bb8ff';gx.lineWidth=1.5;gx.setLineDash([4,4]);gx.beginPath();gx.moveTo(X(-273.15),m.t);gx.lineTo(X(-273.15),Hh-m.b);gx.stroke();gx.setLineDash([]);gx.fillStyle='#3b7fc4';gx.textAlign='left';gx.fillText('❄️ -273 ℃',X(-273.15)+3,m.t+10);}
+  gx.fillStyle='#3b2f4a';gx.font=isPres?'bold 17px Pretendard, sans-serif':'14px Pretendard, sans-serif';gx.textAlign='center';gx.fillText(C.xl,(m.l+W-m.r)/2,Hh-8);
+  gx.save();gx.translate(16,(m.t+Hh-m.b)/2);gx.rotate(-Math.PI/2);gx.fillText(C.yl,0,0);gx.restore();
+  if(mode==3){gx.strokeStyle='#6bb8ff';gx.lineWidth=1.5;gx.setLineDash([4,4]);gx.beginPath();gx.moveTo(X(-273.15),m.t);gx.lineTo(X(-273.15),Hh-m.b);gx.stroke();gx.setLineDash([]);gx.fillStyle='#2b6cb0';gx.textAlign='left';gx.fillText('❄️ -273 ℃',X(-273.15)+4,m.t+14);}
   if(mode==3&&rec.length>=2){
     const n=rec.length,sx=rec.reduce((a,p)=>a+p[0],0),sy=rec.reduce((a,p)=>a+p[1],0),sxx=rec.reduce((a,p)=>a+p[0]*p[0],0),sxy=rec.reduce((a,p)=>a+p[0]*p[1],0);
     const d=n*sxx-sx*sx;
@@ -284,7 +298,7 @@ function drawGraph(){
       const xa=Math.max(C.x0,Math.min(x0,Math.min(...xs))),xb=Math.max(...xs);
       gx.moveTo(X(xa),Y(a+b*xa));gx.lineTo(X(Math.min(C.x1,Math.max(xb,350))),Y(a+b*Math.min(C.x1,Math.max(xb,350))));gx.stroke();gx.setLineDash([]);
       gx.beginPath();gx.moveTo(X(Math.min(...xs)),Y(a+b*Math.min(...xs)));gx.lineTo(X(xb),Y(a+b*xb));gx.stroke();
-      gx.fillStyle='#2fae93';gx.textAlign='left';gx.fillText('부피 0 → 약 '+x0.toFixed(0)+' ℃',m.l+8,m.t+(n>0?24:10));
+      gx.fillStyle='#1f8a70';gx.textAlign='left';gx.fillText('부피 0 → 약 '+x0.toFixed(0)+' ℃',m.l+8,m.t+(n>0?28:12));
     }
   }
   rec.forEach(p=>{gx.fillStyle='#ff6b8b';gx.beginPath();gx.arc(X(p[0]),Y(Math.min(p[1],C.y1)),6,0,7);gx.fill();gx.strokeStyle='#fff';gx.lineWidth=2;gx.stroke();});
@@ -323,6 +337,21 @@ if($('themeToggle'))$('themeToggle').onclick=()=>{
   try{localStorage.setItem('bf-theme',next);}catch(e){}
   syncThemeBtn();
 };
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!window.BFPresentation)return;
+  window.BFPresentation.register({
+    saveState:()=>({mode}),
+    getInitialIndex:()=>Math.max(0,Math.min(2,mode-1)),
+    getScreens:()=>[
+      {element:$('simScreen'),title:NAMES[0],activate:()=>{if(mode!==1)init(1);}},
+      {element:$('simScreen'),title:NAMES[1],activate:()=>{if(mode!==2)init(2);}},
+      {element:$('simScreen'),title:NAMES[2],activate:()=>{if(mode!==3)init(3);}},
+      {element:$('exCardsScreen'),title:'🌍 우리 주변에서 만나는 샤를의 법칙'},
+      {element:$('exMiniScreen'),title:'🎈 미니 체험 & 생각해 보기'}
+    ],
+    onExit:st=>{if(st&&st.mode&&st.mode!==mode)init(st.mode);}
+  });
+});
 </script>
 <footer class="bf-footer">
   <div class="bf-footer-inner">

@@ -6,6 +6,8 @@
 <title>천체의 색깔과 별까지의 거리 판별 | 중학교 2학년 과학 발표 자료 · Beflower</title>
 <meta name="description" content="별의 색깔과 표면 온도의 관계, 색깔을 통한 주계열성 절대등급(M) 추정, 그리고 겉보기 등급(m)과 절대등급(M)의 차이(m-M)를 이용해 10 pc보다 가까운지 먼지 판별하는 중2 지구과학 발표용 인터랙티브 시뮬레이션 및 수업 프레젠테이션">
 <link rel="stylesheet" href="../../assets/css/beflower.css">
+<link rel="stylesheet" href="../../assets/css/presentation.css">
+<script src="../../assets/js/presentation.js" defer></script>
 <style>
 :root,
 html.bf-theme-dark,
@@ -521,6 +523,14 @@ body.notes .note { display: block; }
   h1, h2, h3, p, li, th, td { color: #000 !important; -webkit-text-fill-color: initial !important; }
   .note { display: block !important; background: #fffbe6 !important; color: #333 !important; }
 }
+html.bf-present-mode .bar { display: none !important; }
+html.bf-present-mode .deck { padding: 0 !important; height: auto !important; display: block !important; overflow: visible !important; }
+html.bf-present-mode .slide.bf-present-active { display: block !important; max-height: none !important; overflow: visible !important; }
+html.bf-present-mode .sim-readout-val { font-size: clamp(24px, 1.9vw, 32px) !important; }
+html.bf-present-mode .sim-readout-label,
+html.bf-present-mode .quiz-msg,
+html.bf-present-mode .box,
+html.bf-present-mode .badge { font-size: clamp(18px, 1.4vw, 22px) !important; line-height: 1.5 !important; }
 </style>
 </head>
 <body class="bf-theme-dark">
@@ -1159,6 +1169,7 @@ document.getElementById('fsBtn').onclick = () => {
 };
 
 document.addEventListener('keydown', e => {
+  if (document.documentElement.classList.contains('bf-present-mode')) return;
   const tag = e.target.tagName;
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'BUTTON') {
     if (e.key !== 'f' && e.key !== 'F' && e.key !== 'n' && e.key !== 'N') return;
@@ -1293,10 +1304,10 @@ function drawColorSim(info) {
   colorCtx.fill();
 
   colorCtx.fillStyle = '#ffffff';
-  colorCtx.font = 'bold 14px sans-serif';
+  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 14px Pretendard, sans-serif');
   colorCtx.textAlign = 'center';
   colorCtx.fillText(`🌟 ${sp.colorName} (${sp.spec})`, sx, 34);
-  colorCtx.font = 'bold 13px sans-serif';
+  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 17px Pretendard, sans-serif' : 'bold 13px Pretendard, sans-serif');
   colorCtx.fillStyle = '#fde047';
   colorCtx.fillText(`표면 온도: ${info.tempK.toLocaleString()} K`, sx, 305);
   colorCtx.fillStyle = '#34d399';
@@ -1313,7 +1324,7 @@ function drawColorSim(info) {
   colorCtx.stroke();
 
   colorCtx.fillStyle = '#e2e8f0';
-  colorCtx.font = 'bold 12.5px sans-serif';
+  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
   colorCtx.textAlign = 'center';
   colorCtx.fillText('📈 색깔(온도) — 절대등급(M) 관계 그래프 (주계열성)', gx + gw / 2, gy + 22);
 
@@ -1331,7 +1342,7 @@ function drawColorSim(info) {
 
   // Axes labels
   colorCtx.fillStyle = '#94a3b8';
-  colorCtx.font = '11px sans-serif';
+  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '11px Pretendard, sans-serif');
   colorCtx.textAlign = 'left';
   colorCtx.fillText('◀ 고온(파란색)', plotX, plotY + plotH + 28);
   colorCtx.textAlign = 'right';
@@ -1468,7 +1479,7 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.fillRect(x10pc, 42, 625 - x10pc, 245);
 
   // Zone headers
-  distCtx.font = 'bold 12.5px sans-serif';
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
   distCtx.fillStyle = '#6ee7b7';
   distCtx.textAlign = 'center';
   distCtx.fillText('🟢 10 pc보다 가까운 영역 (m < M, 더 밝게 보임)', (earthX + x10pc) / 2, 62);
@@ -1496,7 +1507,7 @@ function drawDistSim(star, dPc, appM, diff) {
     distCtx.stroke();
 
     distCtx.fillStyle = isTen ? '#fbbf24' : '#94a3b8';
-    distCtx.font = isTen ? 'bold 13px sans-serif' : '11.5px sans-serif';
+    distCtx.font = document.documentElement.classList.contains('bf-present-mode') ? (isTen ? 'bold 17px Pretendard, sans-serif' : '16px Pretendard, sans-serif') : (isTen ? 'bold 13px Pretendard, sans-serif' : '11.5px Pretendard, sans-serif');
     distCtx.textAlign = 'center';
     distCtx.fillText(`${tickPc} pc`, tx, isTen ? 305 : cy + 26);
   });
@@ -1512,7 +1523,7 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.restore();
 
   distCtx.fillStyle = '#fde047';
-  distCtx.font = 'bold 12px sans-serif';
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
   distCtx.textAlign = 'center';
   distCtx.fillText(`⚖️ 10 pc 기준선 (절대등급 M = ${star.absM > 0 ? '+' + star.absM.toFixed(1) : star.absM.toFixed(1)})`, x10pc, 322);
 
@@ -1540,7 +1551,7 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.fill();
 
   distCtx.fillStyle = '#ffffff';
-  distCtx.font = 'bold 12.5px sans-serif';
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
   distCtx.textAlign = 'center';
   distCtx.fillText('🌍 지구 (관측자)', earthX, cy - 28);
 
@@ -1571,14 +1582,14 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.stroke();
 
   distCtx.fillStyle = '#ffffff';
-  distCtx.font = 'bold 12px sans-serif';
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
   distCtx.fillText(`현재 거리: ${dPc.toFixed(1)} pc`, starX, tagY - 4);
   distCtx.fillStyle = '#38bdf8';
   distCtx.fillText(`겉보기 등급 m = ${appM > 0 ? '+' + appM.toFixed(1) : appM.toFixed(1)}`, starX, tagY + 13);
 
   // Top Title
   distCtx.fillStyle = '#e2e8f0';
-  distCtx.font = 'bold 13.5px sans-serif';
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 13.5px Pretendard, sans-serif');
   distCtx.textAlign = 'left';
   distCtx.fillText('10 pc 기준선 안쪽(가까움) vs 바깥쪽(멂)에서의 겉보기 등급(m)과 절대등급(M) 비교', 16, 24);
 }
@@ -1719,6 +1730,31 @@ if (location.hash) {
   const h = parseInt(location.hash.replace('#', ''), 10);
   if (!isNaN(h) && h >= 1 && h <= slides.length) show(h - 1);
 }
+
+const initPresent = () => {
+  if (!window.BFPresentation) return;
+  slides.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+  window.BFPresentation.register({
+    saveState: () => ({ slideIdx: cur }),
+    getInitialIndex: () => cur,
+    getScreens: () => slides.map((s, i) => ({
+      element: s,
+      title: s.dataset.title || (`슬라이드 ${i + 1}`),
+      activate: () => {
+        show(i);
+        if (typeof updateColorSim === 'function') updateColorSim();
+        if (typeof updateSim2 === 'function') updateSim2();
+      }
+    })),
+    onExit: st => {
+      if (st && typeof st.slideIdx === 'number') show(st.slideIdx);
+      if (typeof updateColorSim === 'function') updateColorSim();
+      if (typeof updateSim2 === 'function') updateSim2();
+    }
+  });
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPresent);
+else initPresent();
 </script>
 </body>
 </html>

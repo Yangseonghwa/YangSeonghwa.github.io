@@ -6,6 +6,8 @@
   <title>전기와 자기 단원 마무리 | 중학교 2학년 과학 · Beflower</title>
   <meta name="description" content="2022 개정 교육과정 중학교 2학년 과학 전기와 자기 단원의 정전기·옴의 법칙·전력·전류의 자기 작용을 시뮬레이션과 퀴즈로 정리하는 단원 마무리 자료">
   <link rel="stylesheet" href="../../assets/css/beflower.css" />
+  <link rel="stylesheet" href="../../assets/css/presentation.css" />
+  <script src="../../assets/js/presentation.js" defer></script>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -116,6 +118,13 @@
     input[type=range] {
       accent-color: #38BDF8;
     }
+    html.bf-present-mode main { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; display: block !important; overflow: visible !important; }
+    html.bf-present-mode main + footer { display: none !important; }
+    html.bf-present-mode .slide-section.bf-present-active { display: flex !important; flex-direction: column; justify-content: flex-start; }
+    html.bf-present-mode .text-xs,
+    html.bf-present-mode .text-sm,
+    html.bf-present-mode .text-base,
+    html.bf-present-mode [class*="text-[1"] { font-size: clamp(18px, 1.4vw, 22px) !important; line-height: 1.5 !important; }
   </style>
 </head>
 <body class="bf-theme-dark min-h-screen flex flex-col justify-between select-none bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100">
@@ -141,7 +150,7 @@
         </nav>
 
         <!-- Progress Bar & Slide Selector -->
-        <div class="flex items-center gap-2.5">
+        <div class="bf-topbar-actions flex items-center gap-2.5">
           <div class="hidden md:flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-lg border border-slate-700">
             <span class="text-xs text-slate-400">슬라이드</span>
             <select id="slideJumpSelect" onchange="goToSlide(parseInt(this.value))" class="bg-transparent text-xs font-semibold text-sky-300 focus:outline-none cursor-pointer">
@@ -1677,6 +1686,7 @@
 
     // Keyboard Arrow Navigation
     window.addEventListener('keydown', (e) => {
+      if (document.documentElement.classList.contains('bf-present-mode')) return;
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
@@ -2463,6 +2473,23 @@
       updateForceSim();
       renderVocabCards();
       renderQuizzes();
+
+      if (window.BFPresentation) {
+        const slideEls = Array.from(document.querySelectorAll('.slide-section'));
+        slideEls.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+        window.BFPresentation.register({
+          saveState: () => ({ slideIdx: currentSlide }),
+          getInitialIndex: () => currentSlide,
+          getScreens: () => slideEls.map((s, i) => ({
+            element: s,
+            title: s.getAttribute('data-title') || (`슬라이드 ${i + 1}`),
+            activate: () => goToSlide(i)
+          })),
+          onExit: st => {
+            if (st && typeof st.slideIdx === 'number') goToSlide(st.slideIdx);
+          }
+        });
+      }
     });
   </script>
 <footer class="bf-footer">

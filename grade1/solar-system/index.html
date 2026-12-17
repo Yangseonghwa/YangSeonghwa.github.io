@@ -7,6 +7,8 @@
 <meta name="description" content="태양, 행성(지구형·목성형), 왜소 행성, 소행성, 혜성, 위성의 특징을 인터랙티브 궤도 시뮬레이션, 수업 슬라이드, NASA 탐사 링크 및 퀴즈로 배우는 중학교 1학년 과학 발표 자료">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../../assets/css/beflower.css">
+<link rel="stylesheet" href="../../assets/css/presentation.css">
+<script src="../../assets/js/presentation.js" defer></script>
 <style>
 :root,
 html.bf-theme-dark,
@@ -953,6 +955,26 @@ body {
     color: #333 !important;
   }
 }
+html.bf-present-mode .main-container{max-width:100% !important;width:100% !important;margin:0 !important;padding:0 !important}
+html.bf-present-mode .slides-toolbar,
+html.bf-present-mode .slides-footer-bar{display:none !important}
+html.bf-present-mode .slides-wrapper{max-width:100% !important;margin:0 !important;padding:0 !important}
+html.bf-present-mode .slide-stage{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important}
+html.bf-present-mode .sim-grid-container{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) !important;gap:18px !important}
+html.bf-present-mode #tab-explorer.bf-present-parent > *:not(.bf-present-active){display:none !important}
+html.bf-present-mode #tab-slides.bf-present-parent .slide-item:not(.bf-present-active){display:none !important}
+html.bf-present-mode .panel-title,
+html.bf-present-mode .inspector-name,
+html.bf-present-mode .body-card h4,
+html.bf-present-mode .link-card h3{font-size:clamp(24px,1.8vw,30px) !important}
+html.bf-present-mode .inspector-type,
+html.bf-present-mode .canvas-hint,
+html.bf-present-mode .stat-box .stat-label,
+html.bf-present-mode .body-card p,
+html.bf-present-mode .quiz-explain,
+html.bf-present-mode .teacher-note{font-size:clamp(18px,1.35vw,22px) !important;line-height:1.5 !important}
+html.bf-present-mode .stat-box .stat-val{font-size:clamp(22px,1.7vw,28px) !important}
+html.bf-present-mode .quiz-q{font-size:clamp(22px,1.8vw,28px) !important}
 </style>
 </head>
 <body class="bf-theme-dark">
@@ -1051,7 +1073,7 @@ body {
     </section>
 
     <!-- Filterable Celestial Body Cards -->
-    <section>
+    <section id="bodiesSection">
       <div class="filter-bar" role="tablist" aria-label="천체 분류 필터">
         <button class="filter-pill active" data-cat="all" type="button">✨ 전체 천체</button>
         <button class="filter-pill" data-cat="sun" type="button">☀️ 태양 (항성)</button>
@@ -2041,10 +2063,11 @@ body {
       }
 
       if (showLabels && !dimmed) {
+        const isPres = document.documentElement.classList.contains("bf-present-mode");
         ctx.fillStyle = "#e2e8f0";
-        ctx.font = "700 11px Pretendard, sans-serif";
+        ctx.font = isPres ? "700 17px Pretendard, sans-serif" : "700 13px Pretendard, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(body.name.split(" (")[0].split(" ·")[0], px, py - body.radiusPx - 6);
+        ctx.fillText(body.name.split(" (")[0].split(" ·")[0], px, py - body.radiusPx - (isPres ? 9 : 6));
       }
       ctx.restore();
 
@@ -2101,10 +2124,11 @@ body {
     ctx.arc(cometX, cometY, 4.5, 0, Math.PI * 2);
     ctx.fill();
     if (showLabels) {
+      const isPres = document.documentElement.classList.contains("bf-present-mode");
       ctx.fillStyle = "#6ee7b7";
-      ctx.font = "700 11px Pretendard, sans-serif";
+      ctx.font = isPres ? "700 17px Pretendard, sans-serif" : "700 13px Pretendard, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("혜성", cometX, cometY - 9);
+      ctx.fillText("혜성", cometX, cometY - (isPres ? 11 : 9));
     }
     hitTargets.push({ id: "comet", x: cometX, y: cometY, r: 14 });
   }
@@ -2286,6 +2310,7 @@ body {
   document.getElementById("btnPrintSlides").addEventListener("click", () => window.print());
 
   document.addEventListener("keydown", e => {
+    if (document.documentElement.classList.contains("bf-present-mode")) return;
     if (e.key === "Escape" && detailModal.classList.contains("open")) {
       detailModal.classList.remove("open");
       return;
@@ -2408,6 +2433,63 @@ body {
 
   document.getElementById("btnResetQuiz").addEventListener("click", renderQuiz);
   renderQuiz();
+
+  const initPresent = () => {
+  if (window.BFPresentation) {
+    const tabExplorer = document.getElementById("tab-explorer");
+    const tabSlides = document.getElementById("tab-slides");
+    const tabLinks = document.getElementById("tab-links");
+    const tabQuiz = document.getElementById("tab-quiz");
+    const simGrid = document.querySelector(".sim-grid-container");
+    const compareSec = document.querySelector(".compare-section");
+    const bodiesSec = document.getElementById("bodiesSection");
+    [simGrid, compareSec, bodiesSec, tabLinks, tabQuiz].forEach(el => {
+      if (el) el.setAttribute("data-present-screen", "1");
+    });
+    slides.forEach(s => s.setAttribute("data-present-screen", "1"));
+
+    function activateTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === tabId);
+        sec.classList.toggle("bf-present-parent", sec.id === tabId && (tabId === "tab-explorer" || tabId === "tab-slides"));
+      });
+      document.querySelectorAll(".nav-mode-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
+      });
+    }
+
+    const screens = [
+      { element: simGrid, title: "🪐 태양계 궤도 시뮬레이터", activate: () => { activateTab("tab-explorer"); resizeCanvas(); } },
+      { element: compareSec, title: "⚖️ 지구형 행성 vs 목성형 행성", activate: () => activateTab("tab-explorer") },
+      { element: bodiesSec, title: "🌌 태양계 천체 도감", activate: () => activateTab("tab-explorer") },
+      ...slides.map((s, i) => ({
+        element: s,
+        title: s.getAttribute("data-title") || ("슬라이드 " + (i + 1)),
+        activate: () => { activateTab("tab-slides"); showSlide(i); }
+      })),
+      { element: tabLinks, title: "🔭 NASA · 천문 자료", activate: () => activateTab("tab-links") },
+      { element: tabQuiz, title: "📝 확인 퀴즈", activate: () => activateTab("tab-quiz") }
+    ];
+
+    window.BFPresentation.register({
+      saveState: () => {
+        const activeTab = document.querySelector(".tab-section.active");
+        return { tabId: activeTab ? activeTab.id : "tab-explorer", slideIdx: currentSlide };
+      },
+      getScreens: () => screens,
+      onExit: st => {
+        document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("bf-present-parent"));
+        if (st) {
+          activateTab(st.tabId);
+          showSlide(st.slideIdx || 0);
+        }
+        resizeCanvas();
+      }
+    });
+  }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPresent);
+  else initPresent();
 })();
 </script>
 </body>

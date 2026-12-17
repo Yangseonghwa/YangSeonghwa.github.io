@@ -7,6 +7,8 @@
 <meta name="description" content="성간 물질, 방출성운·반사성운·암흑성운, 산개성단·구상성단의 특성과 우리은하 내 위치 분포를 탐구하는 중학교 2학년 과학 인터랙티브 시뮬레이션 및 수업 프레젠테이션">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../../assets/css/beflower.css">
+<link rel="stylesheet" href="../../assets/css/presentation.css">
+<script src="../../assets/js/presentation.js" defer></script>
 <style>
 :root,
 html.bf-theme-dark,
@@ -643,6 +645,18 @@ canvas.sim-canvas {
   body { background: #fff !important; color: #000 !important; }
   .canvas-card, .info-card, .quiz-wrapper { border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; }
 }
+html.bf-present-mode .main-container { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+html.bf-present-mode .slide-controls-bar { display: none !important; }
+html.bf-present-mode .slide-deck-wrapper { max-width: 100% !important; padding: 0 !important; }
+html.bf-present-mode #slideTab.bf-present-parent .slide-content:not(.bf-present-active) { display: none !important; }
+html.bf-present-mode #slideTab.bf-present-parent .slide-content.bf-present-active { display: block !important; }
+html.bf-present-mode .sim-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) !important; gap: 18px !important; }
+html.bf-present-mode .loc-badge,
+html.bf-present-mode .teacher-note-box,
+html.bf-present-mode .quiz-exp,
+html.bf-present-mode .info-card,
+html.bf-present-mode .control-group label { font-size: clamp(18px, 1.4vw, 22px) !important; line-height: 1.5 !important; }
+html.bf-present-mode .quiz-q { font-size: clamp(22px, 1.7vw, 28px) !important; }
 </style>
 </head>
 <body>
@@ -1242,7 +1256,7 @@ function drawMilkyWay() {
     ctxG.arc(sunX, sunY, 4, 0, Math.PI * 2);
     ctxG.fill();
     ctxG.fillStyle = '#fef08a';
-    ctxG.font = '10px Pretendard';
+    ctxG.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '10px Pretendard, sans-serif');
     ctxG.fillText('☀️ 태양계 (약 8.5kpc)', sunX + 8, sunY + 3);
 
     // Plot Objects
@@ -1267,7 +1281,7 @@ function drawMilkyWay() {
 
       // Label
       ctxG.fillStyle = '#ffffff';
-      ctxG.font = '11px Pretendard';
+      ctxG.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '11px Pretendard, sans-serif');
       ctxG.fillText(obj.name, px + 10, py + 4);
     });
 
@@ -1297,7 +1311,7 @@ function drawMilkyWay() {
     ctxG.setLineDash([]);
 
     ctxG.fillStyle = 'rgba(192, 132, 252, 0.7)';
-    ctxG.font = '11px Pretendard';
+    ctxG.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '11px Pretendard, sans-serif');
     ctxG.fillText('은하 헤일로 (Halo)', cx + 110, cy - 130);
     ctxG.fillText('은하면 (Galactic Disk)', cx + 140, cy + 26);
 
@@ -1318,7 +1332,7 @@ function drawMilkyWay() {
       ctxG.shadowBlur = 0;
 
       ctxG.fillStyle = '#e2e8f0';
-      ctxG.font = '11px Pretendard';
+      ctxG.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '11px Pretendard, sans-serif');
       ctxG.fillText(obj.name, px + 8, py + 3);
     });
   }
@@ -1572,6 +1586,7 @@ function toggleTeacherNotes() {
 
 /* Keyboard Event Listener for Slides */
 document.addEventListener('keydown', e => {
+  if (document.documentElement.classList.contains('bf-present-mode')) return;
   if (document.getElementById('slideTab').classList.contains('active')) {
     if (e.key === 'ArrowRight' || e.key === 'Space') moveSlide(1);
     if (e.key === 'ArrowLeft') moveSlide(-1);
@@ -1605,6 +1620,66 @@ function checkQuiz(qNum, optIdx, btn) {
 window.addEventListener('load', () => {
   drawMilkyWay();
 });
+
+const initPresent = () => {
+  if (!window.BFPresentation) return;
+  const mapTab = document.getElementById('mapTab');
+  const nebulaTab = document.getElementById('nebulaTab');
+  const clusterTab = document.getElementById('clusterTab');
+  const slideTab = document.getElementById('slideTab');
+  const quizTab = document.getElementById('quizTab');
+  const slideEls = Array.from(document.querySelectorAll('#slideTab .slide-content'));
+  [mapTab, nebulaTab, clusterTab, quizTab, ...slideEls].forEach(el => {
+    if (el) el.setAttribute('data-present-screen', '1');
+  });
+
+  function activateTab(tabId) {
+    document.querySelectorAll('.tab-section').forEach(sec => {
+      const on = sec.id === tabId;
+      sec.classList.toggle('active', on);
+      sec.classList.toggle('bf-present-parent', on && tabId === 'slideTab');
+    });
+    document.querySelectorAll('.nav-mode-btn').forEach(b => {
+      const oc = b.getAttribute('onclick') || '';
+      b.classList.toggle('active', oc.includes(tabId));
+    });
+  }
+
+  const screens = [
+    { element: mapTab, title: '🌌 우리은하 위치 탐구', activate: () => { activateTab('mapTab'); if (typeof drawMilkyWay === 'function') drawMilkyWay(); } },
+    { element: nebulaTab, title: '🔬 성운 형성 실험실', activate: () => activateTab('nebulaTab') },
+    { element: clusterTab, title: '✨ 성단 구조 실험실', activate: () => activateTab('clusterTab') },
+    ...slideEls.map((s, i) => ({
+      element: s,
+      title: (s.querySelector('.slide-title') ? s.querySelector('.slide-title').textContent.trim() : `슬라이드 ${i + 1}`),
+      activate: () => {
+        activateTab('slideTab');
+        if (typeof currentSlide !== 'undefined') currentSlide = i + 1;
+        if (typeof updateSlideUI === 'function') updateSlideUI();
+      }
+    })),
+    { element: quizTab, title: '💡 개념 확인 퀴즈', activate: () => activateTab('quizTab') }
+  ];
+
+  window.BFPresentation.register({
+    saveState: () => {
+      const active = document.querySelector('.tab-section.active');
+      return { tabId: active ? active.id : 'mapTab', slideIdx: typeof currentSlide !== 'undefined' ? currentSlide : 1 };
+    },
+    getScreens: () => screens,
+    onExit: st => {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('bf-present-parent'));
+      if (st) {
+        activateTab(st.tabId);
+        if (typeof currentSlide !== 'undefined') currentSlide = st.slideIdx || 1;
+        if (typeof updateSlideUI === 'function') updateSlideUI();
+      }
+      if (typeof drawMilkyWay === 'function') drawMilkyWay();
+    }
+  });
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPresent);
+else initPresent();
 </script>
 </body>
 </html>

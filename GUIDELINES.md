@@ -173,3 +173,24 @@
      python3 scripts/pages_tool.py check
      python3 scripts/run_tests.py yangseonghwa.github.io
      ```
+
+---
+
+## 6. 교실 수업 발표 모드 (Presentation Mode) 표준
+
+모든 과학 시뮬레이션 페이지는 교실 전자칠판·프로젝터(16:9, 기준 `1280×720` 및 `1920×1080`)에서 뒷자리 학생도 모든 글자와 시뮬레이션 라벨을 선명하게 읽을 수 있도록 **공통 발표 레이어**를 포함해야 합니다.
+
+1. **공통 자산 로드 (`<head>`)**:
+   ```html
+   <link rel="stylesheet" href="../../assets/css/presentation.css">
+   <script src="../../assets/js/presentation.js" defer></script>
+   ```
+2. **진입·종료 및 화면 전환**:
+   - `presentation.js`가 `📽️ 발표 모드` 버튼을 상단 액션 바에 자동 삽입하며, 진입 시 Fullscreen API(폴백: `html.bf-present-mode`)로 전환하고 `ESC` 또는 `✕ 종료` 시 이전 탭·슬라이드·스크롤 위치를 복원합니다.
+   - `?present=1` 또는 `#present` URL 파라미터로 바로 발표 모드를 시작할 수 있습니다.
+   - 방향키(`←`/`→`), `Space`, `PageUp`/`PageDown`으로 한 화면씩 이동하되, `input`/`textarea`/`select` 입력 중이거나 `input[type="range"]` 슬라이더 포커스 중에는 화면 전환이 개입하지 않습니다.
+3. **화면 어댑터 등록 (`BFPresentation.register`)**:
+   - 슬라이드형(`.slide`, `.slide-section`)이나 `[data-present-screen]` 요소는 자동 인식되며, 탭+슬라이드 혼합 페이지는 `window.BFPresentation.register({ saveState, getScreens, onExit })`로 기존 탭·슬라이드 컨트롤러와 동기화합니다.
+4. **타이포그래피 하한 및 캔버스 기준 (`1280×720` 기준)**:
+   - 제목(`h1`/`h2`) ≥ 40px, 소제목(`h3`/`h4`) ≥ 28px, 본문/표/목록 ≥ 20px, 버튼/라벨/입력창 ≥ 18px(컨트롤 높이 ≥ 48px), 출처 각주(`.bf-credit`) 최소 16px.
+   - `<canvas>` 내부 텍스트는 `html.bf-present-mode` 여부를 확인해 렌더링 크기 기준 **≥ 16px** (`Pretendard, sans-serif`)으로 확대하고 `resize` / `bf-present-change` 이벤트에서 다시 그립니다.

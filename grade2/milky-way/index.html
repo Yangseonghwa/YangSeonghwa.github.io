@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="../../assets/css/beflower.css">
+  <link rel="stylesheet" href="../../assets/css/presentation.css">
+  <script src="../../assets/js/presentation.js" defer></script>
   <style>
     :root {
       --bg-deep: #060919;
@@ -609,6 +611,16 @@
         margin-bottom: 24px;
       }
     }
+    html.bf-present-mode .deck-footer { display: none !important; }
+    html.bf-present-mode .deck-viewport { padding: 0 !important; height: auto !important; display: block !important; overflow: visible !important; }
+    html.bf-present-mode .slide.bf-present-active { display: flex !important; flex-direction: column; max-height: none !important; overflow: visible !important; }
+    html.bf-present-mode .slide-step,
+    html.bf-present-mode .slide-subtitle,
+    html.bf-present-mode .quiz-feedback,
+    html.bf-present-mode .stat-label,
+    html.bf-present-mode .control-group label,
+    html.bf-present-mode .card-box { font-size: clamp(18px, 1.4vw, 22px) !important; line-height: 1.5 !important; }
+    html.bf-present-mode .stat-val { font-size: clamp(24px, 1.9vw, 32px) !important; }
   </style>
 </head>
 <body>
@@ -634,7 +646,7 @@
         <a href="../../index.html#coding">💻 프로그램 수업</a>
       </nav>
 
-      <div class="header-right-tools">
+      <div class="header-right-tools bf-topbar-actions">
         <button class="icon-btn" id="btnTeacherNote" title="교사용 지도 노트 (단축키 N)">
           <i class="fa-solid fa-chalkboard-user"></i> 교사 노트 (N)
         </button>
@@ -1470,6 +1482,7 @@
     });
 
     window.addEventListener('keydown', (e) => {
+      if (document.documentElement.classList.contains('bf-present-mode')) return;
       if (e.target.tagName === 'INPUT') return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') updateSlideDeck(currentSlide + 1);
       if (e.key === 'ArrowLeft' || e.key === 'PageUp') updateSlideDeck(currentSlide - 1);
@@ -1771,7 +1784,7 @@
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#fca5a5';
-          ctx.font = 'bold 11px Pretendard, sans-serif';
+          ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 11px Pretendard, sans-serif');
           ctx.textAlign = 'center';
           ctx.fillText('약 8,500 pc', mx, my - 8);
         }
@@ -1786,7 +1799,7 @@
         ctx.stroke();
 
         ctx.fillStyle = '#fef08a';
-        ctx.font = 'bold 12px Pretendard, sans-serif';
+        ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 17px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
         ctx.textAlign = 'left';
         ctx.fillText('☀️ 태양계 (나선팔)', sx + 11, sy + 4);
         ctx.restore();
@@ -1814,7 +1827,7 @@
           ctx.stroke();
 
           ctx.fillStyle = '#7dd3fc';
-          ctx.font = 'bold 12px Pretendard, sans-serif';
+          ctx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 17px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
           ctx.textAlign = 'center';
           ctx.fillText('우리은하 지름 약 30,000 pc', cx, ry + 3);
           ctx.restore();
@@ -1947,7 +1960,7 @@
 
         // Galactic Center Label
         galCtx.fillStyle = '#fde047';
-        galCtx.font = 'bold 11px Pretendard, sans-serif';
+        galCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 11px Pretendard, sans-serif');
         galCtx.textAlign = 'center';
         galCtx.fillText('은하 중심(팽대부)', cx, cy - 16);
 
@@ -1995,7 +2008,7 @@
         galCtx.stroke();
         galCtx.setLineDash([]);
         galCtx.fillStyle = '#fca5a5';
-        galCtx.font = 'bold 10.5px Pretendard, sans-serif';
+        galCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 10.5px Pretendard, sans-serif');
         galCtx.fillText('8,500 pc', (cx + sunX) / 2, cy + 35);
 
         // Solar System Point
@@ -2007,7 +2020,7 @@
         galCtx.fill();
         galCtx.stroke();
         galCtx.fillStyle = '#fff';
-        galCtx.font = 'bold 11px Pretendard, sans-serif';
+        galCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 11px Pretendard, sans-serif');
         galCtx.fillText('☀️ 태양계', sunX, sunY - 12);
 
         // Direction guide labels on left & right
@@ -2099,7 +2112,7 @@
             sag.forEach(([x, y], idx) => (idx === 0 ? skyCtx.moveTo(x, y) : skyCtx.lineTo(x, y)));
             skyCtx.stroke();
             skyCtx.fillStyle = '#fde047';
-            skyCtx.font = 'bold 11.5px Pretendard, sans-serif';
+            skyCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 11.5px Pretendard, sans-serif');
             skyCtx.fillText('✨ 궁수자리 (우리은하 중심 방향)', 235, 204);
 
             // Cygnus cross
@@ -2124,7 +2137,7 @@
               skyCtx.fill();
             });
             skyCtx.fillStyle = '#7dd3fc';
-            skyCtx.font = 'bold 11.5px Pretendard, sans-serif';
+            skyCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 11.5px Pretendard, sans-serif');
             skyCtx.fillText('❄️ 오리온자리 (우리은하 외곽 방향)', 175, 192);
           }
           skyCtx.restore();
@@ -2140,7 +2153,7 @@
         skyCtx.lineTo(indX, h / 2 + bandHalfWidth * 0.85);
         skyCtx.stroke();
         skyCtx.fillStyle = '#fff';
-        skyCtx.font = 'bold 10.5px Pretendard, sans-serif';
+        skyCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 10.5px Pretendard, sans-serif');
         skyCtx.textAlign = 'right';
         skyCtx.fillText(centerFactor >= 0.5 ? '폭 넓음' : '폭 좁음', indX - 6, h / 2 + 4);
         skyCtx.restore();
@@ -2210,6 +2223,25 @@
         });
       });
     })();
+
+    const initPresent = () => {
+      if (!window.BFPresentation) return;
+      slides.forEach((s, i) => s.setAttribute('data-present-screen', String(i + 1)));
+      window.BFPresentation.register({
+        saveState: () => ({ slideIdx: currentSlide }),
+        getInitialIndex: () => currentSlide,
+        getScreens: () => slides.map((s, i) => ({
+          element: s,
+          title: (s.querySelector('.slide-title') ? s.querySelector('.slide-title').textContent.trim() : `슬라이드 ${i + 1}`),
+          activate: () => updateSlideDeck(i)
+        })),
+        onExit: st => {
+          if (st && typeof st.slideIdx === 'number') updateSlideDeck(st.slideIdx);
+        }
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPresent);
+    else initPresent();
   </script>
 </body>
 </html>
