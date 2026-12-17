@@ -10,7 +10,7 @@
    - 모든 HTML 페이지는 `<head>` 내부에서 `assets/css/beflower.css`를 상대 경로로 반드시 불러와야 합니다.
    - 루트(`/`): `assets/css/beflower.css`
    - 1단계 하위 폴더: `../assets/css/beflower.css`
-   - 2단계 하위(`grade1/charles-law/`, `programming/chatgpt-github-vibe/` 등): `../../assets/css/beflower.css`
+   - 2단계 하위(`grade1/solar-system/`, `programming/chatgpt-github-vibe/` 등): `../../assets/css/beflower.css`
 2. **외부 빌드 도구 없는 순수 정적 웹(Vanilla HTML/CSS/JS)**
    - GitHub Pages에서 즉시 동작하도록 별도의 번들러 없이 **단일 HTML + 공통 CSS(`beflower.css`)** 구조를 유지합니다.
    - 모든 내부 링크와 리소스 참조는 **상대 경로**(`../../index.html` 등)를 사용합니다.
@@ -79,7 +79,7 @@
       <span class="bf-brand-logo" aria-hidden="true">🌸</span>
       <span class="bf-brand-text">
         <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
-        <span class="bf-brand-sub">중1 과학 · 기체의 성질 (샤를 법칙)</span>
+        <span class="bf-brand-sub">중1 과학 · 태양계</span>
       </span>
     </a>
 
