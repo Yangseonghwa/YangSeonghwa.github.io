@@ -541,11 +541,11 @@ html:not(.bf-present-mode) #s4WhyDetails { border: none; background: transparent
 html:not(.bf-present-mode) #s4WhyDetails > summary { display: none; }
 html.bf-present-mode #s4WhyDetails { margin-top: 4px; padding: 4px 10px; }
 html.bf-present-mode .formula-card { padding: 8px 14px !important; margin: 6px 0 !important; }
-html.bf-present-mode #colorSimCanvas { max-height: 195px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode #colorSimCanvas { max-height: 300px !important; height: 300px !important; width: 100% !important; object-fit: contain; }
 html.bf-present-mode .canvas-box { padding: 8px 10px !important; }
 html.bf-present-mode .btn-group { gap: 4px !important; }
 html.bf-present-mode .btn-group .btn { padding: 4px 10px !important; }
-html.bf-present-mode #distSimCanvas { max-height: 140px !important; width: 100% !important; height: auto !important; object-fit: contain; }
+html.bf-present-mode #distSimCanvas { max-height: 286px !important; height: 286px !important; width: 100% !important; object-fit: contain; }
 html.bf-present-mode .stat-card div[style*="font-size:11px"] { display: none !important; }
 html.bf-present-mode #s2AppOrb, html.bf-present-mode #s2AbsOrb { transform: scale(0.8); }
 html.bf-present-mode div[style*="height:86px"] { height: 54px !important; }
@@ -554,6 +554,28 @@ html.bf-present-mode .stat-card { padding: 4px 8px !important; }
 html.bf-present-mode table td, html.bf-present-mode table th { padding: 4px 8px !important; }
 html.bf-present-mode .bf-present-note-wrap { margin-top: 4px !important; padding: 4px 10px !important; }
 html.bf-present-mode .bf-present-note-wrap .note { margin: 4px 0 0 !important; }
+
+/* Canvas enlargement for sim screens 4 & 7 (2026-12-18): compact controls so canvas can grow */
+html.bf-present-mode .slide:has(#distSimCanvas) .sim-wrapper { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr) !important; }
+html.bf-present-mode .slide:has(#colorSimCanvas) .sim-wrapper { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; }
+html.bf-present-mode .slide:has(#distSimCanvas) .bf-present-note-wrap,
+html.bf-present-mode .slide:has(#colorSimCanvas) .bf-present-note-wrap { display: none !important; }
+html.bf-present-mode #sim2StarTypeBtns { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; width: 100%; }
+html.bf-present-mode #sim2StarTypeBtns > span { grid-column: 1 / -1; font-size: 18px !important; }
+html.bf-present-mode #sim2StarTypeBtns .btn { min-height: 46px !important; }
+html.bf-present-mode .slide:has(#distSimCanvas) .canvas-box > div:last-child { display: grid !important; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 6px 10px !important; margin-top: 6px !important; }
+html.bf-present-mode .slide:has(#distSimCanvas) .canvas-box > div:last-child > span { font-size: 18px !important; }
+html.bf-present-mode .slide:has(#distSimCanvas) .canvas-box > div:last-child .btn-group { grid-column: 1 / -1; display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 6px !important; }
+html.bf-present-mode .slide:has(#distSimCanvas) .canvas-box > div:last-child .btn { min-height: 46px !important; }
+html.bf-present-mode #pcSlider { min-width: 0; width: 100%; }
+html.bf-present-mode .color-scale { gap: 6px !important; margin-top: 6px !important; }
+html.bf-present-mode .color-chip { padding: 6px 2px !important; }
+html.bf-present-mode .color-chip .star-orb { width: 26px !important; height: 26px !important; margin: 0 auto 2px !important; }
+html.bf-present-mode .color-chip div { font-size: 18px !important; line-height: 1.25 !important; white-space: nowrap; }
+html.bf-present-mode .slide:has(.formula-card) .box li { line-height: 1.22 !important; }
+html.bf-present-mode .slide:has(.formula-card) .lead { margin-bottom: 2px !important; }
+html.bf-present-mode .slide:has(.formula-card) .formula-card { padding: 4px 12px !important; margin: 4px 0 !important; }
+html.bf-present-mode .slide:has(.formula-card) .bf-present-note-wrap { padding: 2px 10px !important; margin-top: 2px !important; }
 html.bf-present-mode .sim-readout-val { font-size: clamp(24px, 1.9vw, 32px) !important; }
 html.bf-present-mode .sim-readout-label,
 html.bf-present-mode .quiz-msg,
@@ -953,7 +975,7 @@ html.bf-present-mode .badge { font-size: clamp(18px, 1.4vw, 22px) !important; li
             <button type="button" class="btn" onclick="setSim2Dist(1)">1 pc (가까움)</button>
             <button type="button" class="btn" onclick="setSim2Dist(10)">10 pc (기준!)</button>
             <button type="button" class="btn" onclick="setSim2Dist(40)">40 pc (멂)</button>
-            <button type="button" class="btn" onclick="setSim2Dist(100)">100 pc (10배 멂)</button>
+            <button type="button" class="btn" onclick="setSim2Dist(100)">100 pc (10배)</button>
           </div>
         </div>
       </div>
@@ -1354,9 +1376,9 @@ function drawColorSim(info) {
   colorCtx.stroke();
 
   colorCtx.fillStyle = '#e2e8f0';
-  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
+  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
   colorCtx.textAlign = 'center';
-  colorCtx.fillText('📈 색깔(온도) — 절대등급(M) 관계 그래프 (주계열성)', gx + gw / 2, gy + 22);
+  colorCtx.fillText('📈 색깔(온도)—절대등급(M) 그래프', gx + gw / 2, gy + 22);
 
   // Color gradient bar at bottom of plot
   const plotX = gx + 48, plotY = gy + 38, plotW = gw - 66, plotH = gh - 74;
@@ -1372,7 +1394,7 @@ function drawColorSim(info) {
 
   // Axes labels
   colorCtx.fillStyle = '#94a3b8';
-  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? '16px Pretendard, sans-serif' : '11px Pretendard, sans-serif');
+  colorCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? '18px Pretendard, sans-serif' : '11px Pretendard, sans-serif');
   colorCtx.textAlign = 'left';
   colorCtx.fillText('◀ 고온(파란색)', plotX, plotY + plotH + 28);
   colorCtx.textAlign = 'right';
@@ -1509,13 +1531,13 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.fillRect(x10pc, 42, 625 - x10pc, 245);
 
   // Zone headers
-  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
   distCtx.fillStyle = '#6ee7b7';
   distCtx.textAlign = 'center';
-  distCtx.fillText('🟢 10 pc보다 가까운 영역 (m < M, 더 밝게 보임)', (earthX + x10pc) / 2, 62);
+  distCtx.fillText('🟢 10 pc보다 가까움 (m < M)', (earthX + x10pc) / 2, 62);
 
   distCtx.fillStyle = '#f9a8d4';
-  distCtx.fillText('🔴 10 pc보다 먼 영역 (m > M, 더 어둡게 보임)', (x10pc + 625) / 2, 62);
+  distCtx.fillText('🔴 10 pc보다 멂 (m > M)', (x10pc + 625) / 2, 62);
 
   // Horizontal distance axis
   distCtx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
@@ -1537,7 +1559,7 @@ function drawDistSim(star, dPc, appM, diff) {
     distCtx.stroke();
 
     distCtx.fillStyle = isTen ? '#fbbf24' : '#94a3b8';
-    distCtx.font = document.documentElement.classList.contains('bf-present-mode') ? (isTen ? 'bold 17px Pretendard, sans-serif' : '16px Pretendard, sans-serif') : (isTen ? 'bold 13px Pretendard, sans-serif' : '11.5px Pretendard, sans-serif');
+    distCtx.font = document.documentElement.classList.contains('bf-present-mode') ? (isTen ? 'bold 17px Pretendard, sans-serif' : '18px Pretendard, sans-serif') : (isTen ? 'bold 13px Pretendard, sans-serif' : '11.5px Pretendard, sans-serif');
     distCtx.textAlign = 'center';
     distCtx.fillText(`${tickPc} pc`, tx, isTen ? 305 : cy + 26);
   });
@@ -1553,7 +1575,7 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.restore();
 
   distCtx.fillStyle = '#fde047';
-  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
   distCtx.textAlign = 'center';
   distCtx.fillText(`⚖️ 10 pc 기준선 (절대등급 M = ${star.absM > 0 ? '+' + star.absM.toFixed(1) : star.absM.toFixed(1)})`, x10pc, 322);
 
@@ -1581,7 +1603,7 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.fill();
 
   distCtx.fillStyle = '#ffffff';
-  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 12.5px Pretendard, sans-serif');
   distCtx.textAlign = 'center';
   distCtx.fillText('🌍 지구 (관측자)', earthX, cy - 28);
 
@@ -1612,7 +1634,7 @@ function drawDistSim(star, dPc, appM, diff) {
   distCtx.stroke();
 
   distCtx.fillStyle = '#ffffff';
-  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 16px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
+  distCtx.font = (document.documentElement.classList.contains("bf-present-mode") ? 'bold 18px Pretendard, sans-serif' : 'bold 12px Pretendard, sans-serif');
   distCtx.fillText(`현재 거리: ${dPc.toFixed(1)} pc`, starX, tagY - 4);
   distCtx.fillStyle = '#38bdf8';
   distCtx.fillText(`겉보기 등급 m = ${appM > 0 ? '+' + appM.toFixed(1) : appM.toFixed(1)}`, starX, tagY + 13);
