@@ -1,12 +1,13 @@
 /* ==========================================================================
-   Beflower Design System (beflower.css) v2.0
+   Beflower Design System (beflower.css) v3.0 — Modern Classroom Science Studio
    Project: yangseonghwa.github.io (Beflower의 과학 시뮬레이션 랩)
    Description: 사이트 전체 페이지(메인 허브, 과학 시뮬레이션, 수업 발표 슬라이드,
-                학생 인쇄용 활동지, 미니 게임)의 모던 디자인 시스템.
-                - 다크 모드(수동 토글 + OS prefers-color-scheme 자동 감지)
-                - 글래스모피즘(Glassmorphism) 및 입체 그림자 토큰
-                - 세련된 한글 타이포그래피(Pretendard Variable + 시스템 폴백)
-                - 마이크로 인터랙션 & 스크롤 리빌 애니메이션
+                학생 인쇄용 활동지)의 교실 수업 친화적 모던 디자인 시스템.
+                - 밝은 교실 프로젝터/전자칠판에 최적화된 라이트 모드 표면 계층
+                - 천문·우주 시뮬레이션에 어울리는 깊은 네이비·슬레이트 다크 모드
+                - 과목별 액센트 컬러 토큰 일관화 (물리/화학/지구과학/생물/프로그래밍/게임)
+                - 전자칠판·태블릿 터치 친화성(최소 44px 영역, tabular-nums 수치 표시)
+                - 수업 흐름 컴포넌트(.bf-steps, .bf-callout.*, .bf-table, .bf-checklist, .bf-quiz-option)
    ========================================================================== */
 
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
@@ -14,71 +15,85 @@
 :root {
   color-scheme: light;
 
-  /* 1. Brand & Core Color Palette (Light Mode Default) */
-  --bf-bg: #f3f8f5;
-  --bf-bg-mesh: radial-gradient(at 12% 8%, rgba(31, 138, 112, 0.09) 0px, transparent 48%),
-                radial-gradient(at 88% 14%, rgba(240, 143, 176, 0.10) 0px, transparent 46%),
-                radial-gradient(at 50% 90%, rgba(2, 132, 199, 0.07) 0px, transparent 52%);
+  /* 1. Brand & Core Color Palette (Light Mode — Classroom Studio Warm-White) */
+  --bf-bg: #f4f7f6;
+  --bf-bg-mesh: radial-gradient(at 10% 6%, rgba(24, 128, 103, 0.08) 0px, transparent 46%),
+                radial-gradient(at 90% 10%, rgba(236, 126, 165, 0.08) 0px, transparent 44%),
+                radial-gradient(at 52% 94%, rgba(37, 99, 235, 0.06) 0px, transparent 52%);
   --bf-surface: #ffffff;
-  --bf-surface-elevated: rgba(255, 255, 255, 0.88);
-  --bf-surface-soft: #eaf5f0;
-  --bf-surface-muted: #f7fbf9;
-  --bf-glass: rgba(255, 255, 255, 0.82);
-  --bf-glass-border: rgba(255, 255, 255, 0.65);
+  --bf-surface-elevated: rgba(255, 255, 255, 0.94);
+  --bf-surface-soft: #ebf3f0;
+  --bf-surface-muted: #f8fbfa;
+  --bf-glass: rgba(255, 255, 255, 0.84);
+  --bf-glass-border: rgba(15, 35, 42, 0.08);
 
-  --bf-ink: #132229;
-  --bf-sub: #4b5e67;
-  --bf-muted: #768b94;
-  --bf-line: #d6e7df;
-  --bf-line-strong: #b4d1c4;
+  --bf-ink: #112027;
+  --bf-sub: #425661;
+  --bf-muted: #647b86;
+  --bf-line: #d4e3dd;
+  --bf-line-strong: #aec8be;
 
   /* Brand Primary & Accents */
-  --bf-main: #188067;          /* Beflower Emerald */
-  --bf-main-hover: #126652;
-  --bf-main-soft: #dff4ec;
-  --bf-main-glow: rgba(24, 128, 103, 0.24);
-  --bf-navy: #0c233b;          /* Deep Science Navy */
-  --bf-pink: #ec7ea5;          /* Blossom Pink */
-  --bf-pink-hover: #d9608b;
+  --bf-main: #167a62;          /* Beflower Emerald */
+  --bf-main-dark: #0f5c4a;
+  --bf-main-hover: #0f5c4a;
+  --bf-main-soft: #e0f3ec;
+  --bf-main-glow: rgba(22, 122, 98, 0.24);
+  --bf-navy: #0b2239;          /* Deep Science Navy */
+  --bf-pink: #e46f99;          /* Blossom Pink */
+  --bf-pink-hover: #cf527e;
   --bf-pink-soft: #fce8f0;
-  --bf-sky: #0284c7;           /* Physics Sky */
+  --bf-sky: #0284c7;
   --bf-sky-soft: #e0f2fe;
-  --bf-amber: #f59e0b;         /* Energy Amber */
+  --bf-amber: #d97706;
   --bf-amber-soft: #fef3c7;
-  --bf-purple: #7c3aed;        /* Space Violet */
-  --bf-purple-soft: #ede9fe;
-  --bf-danger: #e11d48;
-  --bf-danger-soft: #ffe4e6;
-  --bf-success: #10b981;
+  --bf-purple: #6d28d9;
+  --bf-purple-soft: #f1ecff;
+  --bf-danger: #dc2626;
+  --bf-danger-soft: #fee2e2;
+  --bf-success: #059669;
   --bf-success-soft: #d1fae5;
 
-  /* 2. Subject & Category Tag Palette (Light Mode) */
-  --bf-tag-physics: #e0f2fe;
-  --bf-tag-physics-ink: #0369a1;
-  --bf-tag-physics-border: rgba(3, 105, 161, 0.2);
+  /* 2. Subject Accent Tokens (Unified Aliases + Tag Palette) */
+  --bf-chem: #ea580c;
+  --bf-chem-soft: #fff2e8;
+  --bf-phys: #2563eb;
+  --bf-phys-soft: #eaf2ff;
+  --bf-astro: #6d28d9;
+  --bf-astro-soft: #f2edff;
+  --bf-bio: #16a34a;
+  --bf-bio-soft: #e8f8ee;
+  --bf-code: #0d9488;
+  --bf-code-soft: #e6f9f6;
+  --bf-game: #e11d48;
+  --bf-game-soft: #ffeaef;
 
-  --bf-tag-chem: #ffedd5;
+  --bf-tag-physics: #e6f0ff;
+  --bf-tag-physics-ink: #1d4ed8;
+  --bf-tag-physics-border: rgba(37, 99, 235, 0.24);
+
+  --bf-tag-chem: #fff0e5;
   --bf-tag-chem-ink: #c2410c;
-  --bf-tag-chem-border: rgba(194, 65, 12, 0.2);
+  --bf-tag-chem-border: rgba(234, 88, 12, 0.24);
 
-  --bf-tag-bio: #dcfce7;
+  --bf-tag-bio: #e3f9eb;
   --bf-tag-bio-ink: #15803d;
-  --bf-tag-bio-border: rgba(21, 128, 61, 0.2);
+  --bf-tag-bio-border: rgba(22, 163, 74, 0.24);
 
-  --bf-tag-earth: #f3e8ff;
+  --bf-tag-earth: #f0e9ff;
   --bf-tag-earth-ink: #6d28d9;
-  --bf-tag-earth-border: rgba(109, 40, 217, 0.2);
+  --bf-tag-earth-border: rgba(109, 40, 217, 0.24);
 
-  --bf-tag-coding: #fce7f3;
-  --bf-tag-coding-ink: #be185d;
-  --bf-tag-coding-border: rgba(190, 24, 93, 0.2);
+  --bf-tag-coding: #e3f8f5;
+  --bf-tag-coding-ink: #0f766e;
+  --bf-tag-coding-border: rgba(13, 148, 136, 0.24);
 
-  --bf-tag-game: #fef3c7;
-  --bf-tag-game-ink: #b45309;
-  --bf-tag-game-border: rgba(180, 83, 9, 0.2);
+  --bf-tag-game: #ffe7ee;
+  --bf-tag-game-ink: #be123c;
+  --bf-tag-game-border: rgba(225, 29, 72, 0.24);
 
-  --bf-tag-grade: #edf4f1;
-  --bf-tag-grade-ink: #374b54;
+  --bf-tag-grade: #ecf3f0;
+  --bf-tag-grade-ink: #334852;
 
   /* 3. Typography Stack (Pretendard Variable + Offline-safe System Fallback) */
   --bf-font-sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -92,16 +107,18 @@
   --bf-radius-xl: 28px;
   --bf-radius-pill: 999px;
 
-  --bf-shadow-xs: 0 1px 3px rgba(12, 35, 59, 0.04);
-  --bf-shadow-sm: 0 4px 12px rgba(12, 35, 59, 0.06);
-  --bf-shadow-md: 0 10px 30px -4px rgba(12, 35, 59, 0.08), 0 4px 12px -2px rgba(12, 35, 59, 0.04);
-  --bf-shadow-lg: 0 22px 50px -10px rgba(12, 35, 59, 0.15), 0 8px 20px -4px rgba(12, 35, 59, 0.06);
-  --bf-shadow-glow: 0 14px 34px -6px rgba(24, 128, 103, 0.25);
+  --bf-shadow-xs: 0 1px 2px rgba(11, 34, 57, 0.05);
+  --bf-shadow-sm: 0 4px 12px rgba(11, 34, 57, 0.06), 0 1px 3px rgba(11, 34, 57, 0.04);
+  --bf-shadow-md: 0 10px 28px -6px rgba(11, 34, 57, 0.09), 0 4px 12px -2px rgba(11, 34, 57, 0.04);
+  --bf-shadow-lg: 0 22px 48px -12px rgba(11, 34, 57, 0.16), 0 8px 20px -4px rgba(11, 34, 57, 0.06);
+  --bf-shadow-glow: 0 14px 34px -6px rgba(22, 122, 98, 0.24);
 
   --bf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --bf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bf-topbar-h: 62px;
   --bf-topbar-height: 62px;
-  --bf-max-width: 1140px;
+  --bf-max-width: 1180px;
+  --bf-touch-min: 44px;
 
   /* Legacy Variable Aliases (for backward compatibility across all subpages) */
   --bg: var(--bf-bg);
@@ -115,35 +132,36 @@
 }
 
 /* ==========================================================================
-   Dark Theme Variant (Explicit Toggle + OS Preference Fallback)
+   Dark Theme Variant — Deep Observatory Navy / Slate
    ========================================================================== */
 html.bf-theme-dark,
 body.bf-theme-dark,
 [data-bf-theme="dark"] {
   color-scheme: dark;
 
-  --bf-bg: #070e1b;
-  --bf-bg-mesh: radial-gradient(at 15% 10%, rgba(52, 211, 153, 0.11) 0px, transparent 48%),
-                radial-gradient(at 85% 12%, rgba(244, 114, 182, 0.10) 0px, transparent 46%),
-                radial-gradient(at 50% 88%, rgba(56, 189, 248, 0.09) 0px, transparent 55%);
-  --bf-surface: #0f1b31;
-  --bf-surface-elevated: rgba(18, 31, 56, 0.88);
-  --bf-surface-soft: #172644;
-  --bf-surface-muted: #0b1426;
-  --bf-glass: rgba(15, 27, 49, 0.82);
-  --bf-glass-border: rgba(148, 163, 184, 0.16);
+  --bf-bg: #060d1b;
+  --bf-bg-mesh: radial-gradient(at 14% 8%, rgba(45, 212, 191, 0.10) 0px, transparent 46%),
+                radial-gradient(at 86% 12%, rgba(244, 114, 182, 0.09) 0px, transparent 44%),
+                radial-gradient(at 50% 90%, rgba(96, 165, 250, 0.09) 0px, transparent 54%);
+  --bf-surface: #0e192e;
+  --bf-surface-elevated: rgba(18, 32, 58, 0.92);
+  --bf-surface-soft: #152542;
+  --bf-surface-muted: #0a1324;
+  --bf-glass: rgba(12, 23, 44, 0.84);
+  --bf-glass-border: rgba(148, 163, 184, 0.18);
 
   --bf-ink: #f1f5f9;
   --bf-sub: #cbd5e1;
   --bf-muted: #94a3b8;
-  --bf-line: #22345a;
-  --bf-line-strong: #354f84;
+  --bf-line: rgba(148, 163, 184, 0.22);
+  --bf-line-strong: rgba(148, 163, 184, 0.36);
 
   --bf-main: #34d399;
+  --bf-main-dark: #10b981;
   --bf-main-hover: #10b981;
-  --bf-main-soft: rgba(52, 211, 153, 0.15);
-  --bf-main-glow: rgba(52, 211, 153, 0.28);
-  --bf-navy: #061021;
+  --bf-main-soft: rgba(52, 211, 153, 0.16);
+  --bf-main-glow: rgba(52, 211, 153, 0.30);
+  --bf-navy: #050c1a;
   --bf-pink: #f472b6;
   --bf-pink-hover: #ec4899;
   --bf-pink-soft: rgba(244, 114, 182, 0.16);
@@ -152,43 +170,59 @@ body.bf-theme-dark,
   --bf-amber: #fbbf24;
   --bf-amber-soft: rgba(251, 191, 36, 0.16);
   --bf-purple: #a78bfa;
-  --bf-purple-soft: rgba(167, 139, 250, 0.16);
+  --bf-purple-soft: rgba(167, 139, 250, 0.18);
+  --bf-danger: #f87171;
+  --bf-danger-soft: rgba(248, 113, 113, 0.16);
+  --bf-success: #34d399;
+  --bf-success-soft: rgba(52, 211, 153, 0.16);
 
-  /* Dark-mode Subject & Category Tag Palette */
-  --bf-tag-physics: rgba(56, 189, 248, 0.16);
-  --bf-tag-physics-ink: #7dd3fc;
-  --bf-tag-physics-border: rgba(56, 189, 248, 0.32);
+  /* Dark Subject Accent Tokens */
+  --bf-chem: #fb923c;
+  --bf-chem-soft: rgba(251, 146, 60, 0.16);
+  --bf-phys: #60a5fa;
+  --bf-phys-soft: rgba(96, 165, 250, 0.16);
+  --bf-astro: #a78bfa;
+  --bf-astro-soft: rgba(167, 139, 250, 0.18);
+  --bf-bio: #4ade80;
+  --bf-bio-soft: rgba(74, 222, 128, 0.16);
+  --bf-code: #2dd4bf;
+  --bf-code-soft: rgba(45, 212, 191, 0.16);
+  --bf-game: #fb7185;
+  --bf-game-soft: rgba(251, 113, 133, 0.16);
+
+  --bf-tag-physics: rgba(96, 165, 250, 0.16);
+  --bf-tag-physics-ink: #93c5fd;
+  --bf-tag-physics-border: rgba(96, 165, 250, 0.34);
 
   --bf-tag-chem: rgba(251, 146, 60, 0.16);
   --bf-tag-chem-ink: #fdba74;
-  --bf-tag-chem-border: rgba(251, 146, 60, 0.32);
+  --bf-tag-chem-border: rgba(251, 146, 60, 0.34);
 
-  --bf-tag-bio: rgba(52, 211, 153, 0.16);
-  --bf-tag-bio-ink: #6ee7b7;
-  --bf-tag-bio-border: rgba(52, 211, 153, 0.32);
+  --bf-tag-bio: rgba(74, 222, 128, 0.16);
+  --bf-tag-bio-ink: #86efac;
+  --bf-tag-bio-border: rgba(74, 222, 128, 0.34);
 
   --bf-tag-earth: rgba(167, 139, 250, 0.18);
   --bf-tag-earth-ink: #c4b5fd;
-  --bf-tag-earth-border: rgba(167, 139, 250, 0.34);
+  --bf-tag-earth-border: rgba(167, 139, 250, 0.36);
 
-  --bf-tag-coding: rgba(244, 114, 182, 0.16);
-  --bf-tag-coding-ink: #f9a8d4;
-  --bf-tag-coding-border: rgba(244, 114, 182, 0.32);
+  --bf-tag-coding: rgba(45, 212, 191, 0.16);
+  --bf-tag-coding-ink: #5eead4;
+  --bf-tag-coding-border: rgba(45, 212, 191, 0.34);
 
-  --bf-tag-game: rgba(251, 191, 36, 0.16);
-  --bf-tag-game-ink: #fde68a;
-  --bf-tag-game-border: rgba(251, 191, 36, 0.32);
+  --bf-tag-game: rgba(251, 113, 133, 0.16);
+  --bf-tag-game-ink: #fda4af;
+  --bf-tag-game-border: rgba(251, 113, 133, 0.34);
 
   --bf-tag-grade: rgba(148, 163, 184, 0.16);
   --bf-tag-grade-ink: #e2e8f0;
 
-  --bf-shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.35);
-  --bf-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.4);
-  --bf-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --bf-shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.36);
+  --bf-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.42);
+  --bf-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.52);
   --bf-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.68);
   --bf-shadow-glow: 0 14px 36px -6px rgba(52, 211, 153, 0.28);
 
-  /* Re-bind Legacy Variable Aliases for Dark Theme */
   --bg: var(--bf-bg);
   --card: var(--bf-surface);
   --soft: var(--bf-surface-soft);
@@ -203,26 +237,27 @@ body.bf-theme-dark,
 @media (prefers-color-scheme: dark) {
   html:not([data-bf-theme="light"]):not(.bf-theme-light) {
     color-scheme: dark;
-    --bf-bg: #070e1b;
-    --bf-bg-mesh: radial-gradient(at 15% 10%, rgba(52, 211, 153, 0.11) 0px, transparent 48%),
-                  radial-gradient(at 85% 12%, rgba(244, 114, 182, 0.10) 0px, transparent 46%),
-                  radial-gradient(at 50% 88%, rgba(56, 189, 248, 0.09) 0px, transparent 55%);
-    --bf-surface: #0f1b31;
-    --bf-surface-elevated: rgba(18, 31, 56, 0.88);
-    --bf-surface-soft: #172644;
-    --bf-surface-muted: #0b1426;
-    --bf-glass: rgba(15, 27, 49, 0.82);
-    --bf-glass-border: rgba(148, 163, 184, 0.16);
+    --bf-bg: #060d1b;
+    --bf-bg-mesh: radial-gradient(at 14% 8%, rgba(45, 212, 191, 0.10) 0px, transparent 46%),
+                  radial-gradient(at 86% 12%, rgba(244, 114, 182, 0.09) 0px, transparent 44%),
+                  radial-gradient(at 50% 90%, rgba(96, 165, 250, 0.09) 0px, transparent 54%);
+    --bf-surface: #0e192e;
+    --bf-surface-elevated: rgba(18, 32, 58, 0.92);
+    --bf-surface-soft: #152542;
+    --bf-surface-muted: #0a1324;
+    --bf-glass: rgba(12, 23, 44, 0.84);
+    --bf-glass-border: rgba(148, 163, 184, 0.18);
     --bf-ink: #f1f5f9;
     --bf-sub: #cbd5e1;
     --bf-muted: #94a3b8;
-    --bf-line: #22345a;
-    --bf-line-strong: #354f84;
+    --bf-line: rgba(148, 163, 184, 0.22);
+    --bf-line-strong: rgba(148, 163, 184, 0.36);
     --bf-main: #34d399;
+    --bf-main-dark: #10b981;
     --bf-main-hover: #10b981;
-    --bf-main-soft: rgba(52, 211, 153, 0.15);
-    --bf-main-glow: rgba(52, 211, 153, 0.28);
-    --bf-navy: #061021;
+    --bf-main-soft: rgba(52, 211, 153, 0.16);
+    --bf-main-glow: rgba(52, 211, 153, 0.30);
+    --bf-navy: #050c1a;
     --bf-pink: #f472b6;
     --bf-pink-hover: #ec4899;
     --bf-pink-soft: rgba(244, 114, 182, 0.16);
@@ -231,30 +266,46 @@ body.bf-theme-dark,
     --bf-amber: #fbbf24;
     --bf-amber-soft: rgba(251, 191, 36, 0.16);
     --bf-purple: #a78bfa;
-    --bf-purple-soft: rgba(167, 139, 250, 0.16);
-    --bf-tag-physics: rgba(56, 189, 248, 0.16);
-    --bf-tag-physics-ink: #7dd3fc;
-    --bf-tag-physics-border: rgba(56, 189, 248, 0.32);
+    --bf-purple-soft: rgba(167, 139, 250, 0.18);
+    --bf-danger: #f87171;
+    --bf-danger-soft: rgba(248, 113, 113, 0.16);
+    --bf-success: #34d399;
+    --bf-success-soft: rgba(52, 211, 153, 0.16);
+    --bf-chem: #fb923c;
+    --bf-chem-soft: rgba(251, 146, 60, 0.16);
+    --bf-phys: #60a5fa;
+    --bf-phys-soft: rgba(96, 165, 250, 0.16);
+    --bf-astro: #a78bfa;
+    --bf-astro-soft: rgba(167, 139, 250, 0.18);
+    --bf-bio: #4ade80;
+    --bf-bio-soft: rgba(74, 222, 128, 0.16);
+    --bf-code: #2dd4bf;
+    --bf-code-soft: rgba(45, 212, 191, 0.16);
+    --bf-game: #fb7185;
+    --bf-game-soft: rgba(251, 113, 133, 0.16);
+    --bf-tag-physics: rgba(96, 165, 250, 0.16);
+    --bf-tag-physics-ink: #93c5fd;
+    --bf-tag-physics-border: rgba(96, 165, 250, 0.34);
     --bf-tag-chem: rgba(251, 146, 60, 0.16);
     --bf-tag-chem-ink: #fdba74;
-    --bf-tag-chem-border: rgba(251, 146, 60, 0.32);
-    --bf-tag-bio: rgba(52, 211, 153, 0.16);
-    --bf-tag-bio-ink: #6ee7b7;
-    --bf-tag-bio-border: rgba(52, 211, 153, 0.32);
+    --bf-tag-chem-border: rgba(251, 146, 60, 0.34);
+    --bf-tag-bio: rgba(74, 222, 128, 0.16);
+    --bf-tag-bio-ink: #86efac;
+    --bf-tag-bio-border: rgba(74, 222, 128, 0.34);
     --bf-tag-earth: rgba(167, 139, 250, 0.18);
     --bf-tag-earth-ink: #c4b5fd;
-    --bf-tag-earth-border: rgba(167, 139, 250, 0.34);
-    --bf-tag-coding: rgba(244, 114, 182, 0.16);
-    --bf-tag-coding-ink: #f9a8d4;
-    --bf-tag-coding-border: rgba(244, 114, 182, 0.32);
-    --bf-tag-game: rgba(251, 191, 36, 0.16);
-    --bf-tag-game-ink: #fde68a;
-    --bf-tag-game-border: rgba(251, 191, 36, 0.32);
+    --bf-tag-earth-border: rgba(167, 139, 250, 0.36);
+    --bf-tag-coding: rgba(45, 212, 191, 0.16);
+    --bf-tag-coding-ink: #5eead4;
+    --bf-tag-coding-border: rgba(45, 212, 191, 0.34);
+    --bf-tag-game: rgba(251, 113, 133, 0.16);
+    --bf-tag-game-ink: #fda4af;
+    --bf-tag-game-border: rgba(251, 113, 133, 0.34);
     --bf-tag-grade: rgba(148, 163, 184, 0.16);
     --bf-tag-grade-ink: #e2e8f0;
-    --bf-shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.35);
-    --bf-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.4);
-    --bf-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+    --bf-shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.36);
+    --bf-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.42);
+    --bf-shadow-md: 0 14px 34px rgba(0, 0, 0, 0.52);
     --bf-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.68);
     --bf-shadow-glow: 0 14px 36px -6px rgba(52, 211, 153, 0.28);
     --bg: var(--bf-bg);
@@ -303,6 +354,13 @@ body {
   color: #ffffff;
 }
 
+/* Numeric stability for live readouts */
+.bf-num,
+output,
+[data-live-value] {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Accessibility Skip Link */
 .bf-skip-link {
   position: absolute;
@@ -333,23 +391,30 @@ body {
   width: 100%;
   min-height: var(--bf-topbar-height);
   background: var(--bf-glass);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
   border-bottom: 1px solid var(--bf-line);
   padding: 8px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 12px rgba(11, 34, 57, 0.04);
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bf-topbar.is-scrolled {
+  box-shadow: var(--bf-shadow-sm);
+  border-bottom-color: var(--bf-line-strong);
 }
 
 html.bf-theme-dark .bf-topbar,
 body.bf-theme-dark .bf-topbar,
 [data-bf-theme="dark"] .bf-topbar,
 .bf-topbar.bf-topbar-dark {
-  background: rgba(7, 14, 27, 0.84);
-  border-bottom-color: rgba(148, 163, 184, 0.16);
+  background: rgba(6, 13, 27, 0.86);
+  border-bottom-color: rgba(148, 163, 184, 0.18);
   color: #f1f5f9;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 
 .bf-topbar.bf-topbar-fixed {
@@ -376,6 +441,7 @@ body.bf-theme-dark .bf-topbar,
   text-decoration: none;
   color: inherit;
   min-width: 0;
+  min-height: 44px;
   transition: transform 0.2s var(--bf-ease-out);
 }
 
@@ -384,18 +450,18 @@ body.bf-theme-dark .bf-topbar,
 }
 
 .bf-brand-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #0f2a44 0%, #188067 60%, #ec7ea5 100%);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0b2239 0%, #167a62 58%, #e46f99 100%);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(24, 128, 103, 0.3);
+  box-shadow: 0 4px 14px rgba(22, 122, 98, 0.32);
 }
 
 .bf-brand-text {
@@ -424,7 +490,7 @@ body.bf-theme-dark .bf-brand-title,
 
 .bf-brand-sub {
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--bf-sub);
   white-space: nowrap;
   overflow: hidden;
@@ -449,9 +515,10 @@ body.bf-theme-dark .bf-brand-sub,
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 13px;
+  min-height: 38px;
+  padding: 6px 14px;
   border-radius: var(--bf-radius-pill);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--bf-sub);
   text-decoration: none;
@@ -464,7 +531,7 @@ body.bf-theme-dark .bf-brand-sub,
 .bf-nav a:focus-visible {
   color: var(--bf-main);
   background: var(--bf-main-soft);
-  border-color: rgba(24, 128, 103, 0.25);
+  border-color: rgba(22, 122, 98, 0.28);
   transform: translateY(-1px);
   outline: none;
 }
@@ -474,7 +541,7 @@ body.bf-theme-dark .bf-brand-sub,
   background: var(--bf-main);
   color: #ffffff;
   border-color: var(--bf-main);
-  box-shadow: 0 3px 10px var(--bf-main-glow);
+  box-shadow: 0 3px 12px var(--bf-main-glow);
 }
 
 html.bf-theme-dark .bf-nav a,
@@ -514,14 +581,14 @@ body.bf-theme-dark .bf-nav a.active,
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 36px;
-  padding: 0 13px;
+  min-height: 40px;
+  padding: 0 14px;
   border-radius: var(--bf-radius-pill);
   border: 1px solid var(--bf-line-strong);
   background: var(--bf-surface);
   color: var(--bf-ink);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   box-shadow: var(--bf-shadow-xs);
@@ -555,10 +622,10 @@ body.bf-theme-dark .bf-nav a.active,
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(100deg, rgba(7, 25, 45, 0.88) 0%, rgba(17, 75, 95, 0.72) 55%, rgba(120, 45, 90, 0.62) 100%),
+    linear-gradient(115deg, rgba(6, 18, 34, 0.90) 0%, rgba(14, 70, 84, 0.78) 54%, rgba(110, 42, 86, 0.68) 100%),
     url("../../images/hero.webp") center 68% / cover no-repeat;
   color: #ffffff;
-  padding: 34px 20px 38px;
+  padding: 38px 22px 42px;
   border-radius: 0 0 32px 32px;
   box-shadow: var(--bf-shadow-md);
   text-align: center;
@@ -569,53 +636,66 @@ body.bf-theme-dark .bf-nav a.active,
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.16), transparent 45%),
-              radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.2), transparent 50%);
+  background: radial-gradient(circle at 18% 22%, rgba(52, 211, 153, 0.22), transparent 44%),
+              radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.22), transparent 48%),
+              radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.12), transparent 40%);
   pointer-events: none;
 }
 
 .bf-page-header-inner {
   position: relative;
   z-index: 2;
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
+}
+
+.bf-badge-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .bf-page-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 15px;
+  padding: 6px 16px;
   border-radius: var(--bf-radius-pill);
   background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 12px;
 }
 
-.bf-page-header h1 {
+.bf-page-header h1,
+.bf-page-title {
   margin: 0 0 10px;
-  font-size: clamp(24px, 4.5vw, 38px);
+  font-size: clamp(24px, 4.4vw, 38px);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #ffffff;
   line-height: 1.24;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.28);
 }
 
-.bf-page-header p {
+.bf-page-header p,
+.bf-page-desc {
   margin: 0 auto;
-  max-width: 680px;
-  font-size: clamp(14px, 2vw, 17px);
-  color: rgba(255, 255, 255, 0.92);
+  max-width: 700px;
+  font-size: clamp(14.5px, 2vw, 17px);
+  color: rgba(248, 250, 252, 0.94);
+  line-height: 1.6;
 }
 
 /* ==========================================================================
-   3. Containers, Cards, Badges, Buttons & Callouts
+   3. Containers, Cards, Badges, Buttons & Touch-friendly Controls
    ========================================================================== */
 .bf-container {
   max-width: var(--bf-max-width);
@@ -632,18 +712,23 @@ body.bf-theme-dark .bf-nav a.active,
   transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease, background-color 0.25s ease;
 }
 
+.bf-card:hover {
+  border-color: var(--bf-line-strong);
+}
+
 .bf-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: var(--bf-radius-pill);
   background: var(--bf-surface-soft);
   color: var(--bf-main);
   border: 1px solid transparent;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 .bf-badge.물리, .bf-badge.physics {
@@ -656,17 +741,17 @@ body.bf-theme-dark .bf-nav a.active,
   color: var(--bf-tag-chem-ink);
   border-color: var(--bf-tag-chem-border);
 }
-.bf-badge.생명, .bf-badge.bio {
+.bf-badge.생명, .bf-badge.생물, .bf-badge.bio {
   background: var(--bf-tag-bio);
   color: var(--bf-tag-bio-ink);
   border-color: var(--bf-tag-bio-border);
 }
-.bf-badge.지구과학, .bf-badge.earth {
+.bf-badge.지구과학, .bf-badge.earth, .bf-badge.astro {
   background: var(--bf-tag-earth);
   color: var(--bf-tag-earth-ink);
   border-color: var(--bf-tag-earth-border);
 }
-.bf-badge.코딩, .bf-badge.coding {
+.bf-badge.코딩, .bf-badge.프로그래밍, .bf-badge.coding {
   background: var(--bf-tag-coding);
   color: var(--bf-tag-coding-ink);
   border-color: var(--bf-tag-coding-border);
@@ -682,17 +767,19 @@ body.bf-theme-dark .bf-nav a.active,
   align-items: center;
   justify-content: center;
   gap: 7px;
+  min-height: var(--bf-touch-min);
   padding: 10px 20px;
   border-radius: var(--bf-radius-pill);
   border: 1.5px solid var(--bf-main);
   background: var(--bf-surface);
   color: var(--bf-main);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.2s var(--bf-ease-out);
+  white-space: nowrap;
 }
 
 .bf-btn:hover {
@@ -717,16 +804,124 @@ body.bf-theme-dark .bf-nav a.active,
   background: var(--bf-pink);
   color: #ffffff;
   border-color: var(--bf-pink);
-  box-shadow: 0 6px 16px rgba(236, 126, 165, 0.35);
+  box-shadow: 0 6px 16px rgba(228, 111, 153, 0.32);
 }
 
+.bf-btn.bf-btn-accent:hover {
+  background: var(--bf-pink-hover);
+  border-color: var(--bf-pink-hover);
+}
+
+/* Touch-friendly Range Slider (classroom smartboard & tablet ready) */
+input[type="range"].bf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-height: var(--bf-touch-min);
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].bf-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: var(--bf-radius-pill);
+  background: linear-gradient(90deg, var(--bf-main-soft), var(--bf-line-strong));
+}
+
+input[type="range"].bf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--bf-main);
+  border: 3px solid var(--bf-surface);
+  box-shadow: 0 2px 8px rgba(11, 34, 57, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].bf-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px var(--bf-main-soft);
+}
+
+input[type="range"].bf-slider::-moz-range-track {
+  height: 8px;
+  border-radius: var(--bf-radius-pill);
+  background: linear-gradient(90deg, var(--bf-main-soft), var(--bf-line-strong));
+}
+
+input[type="range"].bf-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bf-main);
+  border: 3px solid var(--bf-surface);
+  box-shadow: 0 2px 8px rgba(11, 34, 57, 0.28);
+}
+
+/* ==========================================================================
+   4. Classroom Learning Components (Steps, Callouts, Tables, Checklists, Quiz)
+   ========================================================================== */
+
+/* Learning Flow Step Navigation */
+.bf-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bf-surface);
+  border: 1px solid var(--bf-line);
+  border-radius: var(--bf-radius-pill);
+  box-shadow: var(--bf-shadow-xs);
+}
+
+.bf-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--bf-radius-pill);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--bf-sub);
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s var(--bf-ease-out);
+}
+
+.bf-step:hover {
+  color: var(--bf-main);
+  background: var(--bf-main-soft);
+}
+
+.bf-step.is-active {
+  background: var(--bf-main);
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--bf-main-glow);
+}
+
+.bf-step.is-done {
+  color: var(--bf-success);
+  background: var(--bf-success-soft);
+  border-color: rgba(5, 150, 105, 0.22);
+}
+
+/* Callout Boxes (Teacher Question / Inquiry Point / Warning / Info) */
 .bf-callout {
   border-left: 5px solid var(--bf-main);
   background: var(--bf-surface-soft);
   border-radius: var(--bf-radius-md);
-  padding: 13px 18px;
+  padding: 14px 18px;
   margin: 12px 0;
   font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--bf-ink);
 }
 
 .bf-callout.warn {
@@ -735,31 +930,170 @@ body.bf-theme-dark .bf-nav a.active,
   color: var(--bf-ink);
 }
 
+.bf-callout.teacher,
+.bf-callout.tip {
+  border-left-color: var(--bf-astro);
+  background: var(--bf-astro-soft);
+  color: var(--bf-ink);
+}
+
+.bf-callout.point,
+.bf-callout.info {
+  border-left-color: var(--bf-phys);
+  background: var(--bf-phys-soft);
+  color: var(--bf-ink);
+}
+
+.bf-callout.success {
+  border-left-color: var(--bf-success);
+  background: var(--bf-success-soft);
+  color: var(--bf-ink);
+}
+
+/* Comparison Table */
+.bf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--bf-line);
+  border-radius: var(--bf-radius-md);
+  background: var(--bf-surface);
+  box-shadow: var(--bf-shadow-xs);
+}
+
+.bf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bf-table th,
+.bf-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--bf-line);
+  vertical-align: middle;
+}
+
+.bf-table thead th {
+  background: var(--bf-surface-soft);
+  color: var(--bf-ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bf-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bf-table tbody tr:hover td {
+  background: var(--bf-surface-muted);
+}
+
+/* Checklist */
+.bf-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.bf-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--bf-touch-min);
+  padding: 10px 14px;
+  border: 1px solid var(--bf-line);
+  border-radius: var(--bf-radius-sm);
+  background: var(--bf-surface-muted);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.bf-checklist input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--bf-main);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Quiz Choice Options */
+.bf-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--bf-touch-min);
+  padding: 11px 16px;
+  border: 1.5px solid var(--bf-line);
+  border-radius: var(--bf-radius-md);
+  background: var(--bf-surface);
+  color: var(--bf-ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s var(--bf-ease-out);
+}
+
+.bf-quiz-option:hover:not(:disabled) {
+  border-color: var(--bf-main);
+  background: var(--bf-main-soft);
+  transform: translateY(-1px);
+}
+
+.bf-quiz-option.is-selected {
+  border-color: var(--bf-phys);
+  background: var(--bf-phys-soft);
+  color: var(--bf-ink);
+}
+
+.bf-quiz-option.is-correct {
+  border-color: var(--bf-success);
+  background: var(--bf-success-soft);
+  color: var(--bf-ink);
+  font-weight: 800;
+}
+
+.bf-quiz-option.is-wrong {
+  border-color: var(--bf-danger);
+  background: var(--bf-danger-soft);
+  color: var(--bf-ink);
+}
+
 /* ==========================================================================
-   4. Standardized Presentation Slide Bottom Bar (.bf-slide-bar)
+   5. Standardized Presentation Slide Bottom Bar (.bf-slide-bar)
    ========================================================================== */
 .bf-slide-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 56px;
+  height: 58px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 16px;
-  background: rgba(12, 35, 59, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0 18px;
+  background: rgba(11, 24, 42, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
   z-index: 90;
 }
 
 .bf-slide-bar a,
 .bf-slide-bar button {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   border-radius: 10px;
   padding: 7px 14px;
@@ -774,14 +1108,14 @@ body.bf-theme-dark .bf-nav a.active,
 
 .bf-slide-bar a:hover,
 .bf-slide-bar button:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.22);
   border-color: var(--bf-pink);
 }
 
 .bf-slide-prog {
   flex: 1;
   height: 7px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: var(--bf-radius-pill);
   overflow: hidden;
 }
@@ -790,30 +1124,33 @@ body.bf-theme-dark .bf-nav a.active,
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--bf-main), var(--bf-pink));
+  background: linear-gradient(90deg, var(--bf-main), #38bdf8 55%, var(--bf-pink));
   transition: width 0.3s ease;
 }
 
 /* ==========================================================================
-   5. Unified Site Footer (.bf-footer)
+   6. Unified Site Footer (.bf-footer)
    ========================================================================== */
 .bf-footer {
   margin-top: 48px;
   padding: 34px 18px 46px;
-  border-top: 1px solid var(--bf-line);
+  border-top: 3px solid transparent;
   text-align: center;
   color: var(--bf-sub);
   font-size: 13.5px;
-  background: var(--bf-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background:
+    linear-gradient(var(--bf-glass), var(--bf-glass)) padding-box,
+    linear-gradient(90deg, #10b981, #38bdf8 50%, #e46f99) border-box;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 html.bf-theme-dark .bf-footer,
 body.bf-theme-dark .bf-footer,
 [data-bf-theme="dark"] .bf-footer {
-  background: rgba(7, 14, 27, 0.78);
-  border-top-color: rgba(148, 163, 184, 0.16);
+  background:
+    linear-gradient(rgba(6, 13, 27, 0.84), rgba(6, 13, 27, 0.84)) padding-box,
+    linear-gradient(90deg, #34d399, #38bdf8 50%, #f472b6) border-box;
 }
 
 .bf-footer-inner {
@@ -823,6 +1160,14 @@ body.bf-theme-dark .bf-footer,
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+
+.bf-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--bf-ink);
 }
 
 .bf-footer-links {
@@ -844,12 +1189,12 @@ body.bf-theme-dark .bf-footer,
 }
 
 /* ==========================================================================
-   6. Animations & Scroll Reveal Utilities
+   7. Animations & Scroll Reveal Utilities
    ========================================================================== */
 @keyframes bfFadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -868,10 +1213,10 @@ body.bf-theme-dark .bf-footer,
 
 @keyframes bfPulseGlow {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(24, 128, 103, 0.35);
+    box-shadow: 0 0 0 0 rgba(22, 122, 98, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(24, 128, 103, 0);
+    box-shadow: 0 0 0 8px rgba(22, 122, 98, 0);
   }
 }
 
@@ -885,7 +1230,7 @@ body.bf-theme-dark .bf-footer,
 
 .bf-reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(18px);
   transition: opacity 0.6s var(--bf-ease-out), transform 0.6s var(--bf-ease-out);
 }
 
@@ -895,8 +1240,34 @@ body.bf-theme-dark .bf-footer,
 }
 
 /* ==========================================================================
-   7. Responsive & Accessibility / Print Rules
+   8. Responsive, Focus, Scrollbar & Print Rules
    ========================================================================== */
+:focus-visible {
+  outline: 3px solid var(--bf-main);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bf-main) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #10b981, #38bdf8 55%, #e46f99);
+  border-radius: 999px;
+  border: 2px solid var(--bf-bg);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 @media (max-width: 720px) {
   .bf-topbar {
     padding: 8px 12px;
@@ -906,13 +1277,14 @@ body.bf-theme-dark .bf-footer,
   }
   .bf-nav a {
     padding: 5px 10px;
-    font-size: 12px;
+    font-size: 12.5px;
+    min-height: 36px;
   }
   .bf-theme-toggle .bf-theme-label {
     display: none;
   }
   .bf-theme-toggle {
-    padding: 0 10px;
+    padding: 0 11px;
   }
   .bf-slide-bar {
     gap: 6px;
@@ -920,7 +1292,7 @@ body.bf-theme-dark .bf-footer,
   }
   .bf-slide-bar a,
   .bf-slide-bar button {
-    padding: 6px 9px;
+    padding: 6px 10px;
     font-size: 12px;
   }
 }
@@ -936,42 +1308,6 @@ body.bf-theme-dark .bf-footer,
     opacity: 1 !important;
     transform: none !important;
   }
-}
-
-/* ==========================================================================
-   8. Finishing touches (focus, scrollbar, footer accent)
-   ========================================================================== */
-:focus-visible {
-  outline: 3px solid var(--bf-main);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--bf-main) transparent;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #10b981, #38bdf8 55%, #f472b6);
-  border-radius: 999px;
-  border: 2px solid var(--bf-bg);
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.bf-footer {
-  border-top: 3px solid transparent;
-  background:
-    linear-gradient(var(--bf-glass), var(--bf-glass)) padding-box,
-    linear-gradient(90deg, #10b981, #38bdf8 50%, #f472b6) border-box;
 }
 
 @media print {

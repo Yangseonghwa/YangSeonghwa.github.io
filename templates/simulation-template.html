@@ -12,46 +12,63 @@
   예: href="../assets/css/beflower.css" -> href="../../assets/css/beflower.css"
       href="../index.html" -> href="../../index.html"
 -->
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem("bf-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-bf-theme", theme);
+      document.documentElement.classList.toggle("bf-theme-dark", theme === "dark");
+      document.documentElement.classList.toggle("bf-theme-light", theme !== "dark");
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="../assets/css/beflower.css">
+<link rel="stylesheet" href="../assets/css/presentation.css">
+<script src="../assets/js/presentation.js" defer></script>
 <style>
   .sim-tabs {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     max-width: var(--bf-max-width);
-    margin: 0 auto 16px;
-    padding: 0 16px;
+    margin: 0 auto 18px;
+    padding: 0 18px;
   }
   .sim-tabs button {
     flex: 1;
     min-width: 150px;
-    padding: 10px 14px;
+    min-height: 44px;
+    padding: 10px 16px;
     border: 1.5px solid var(--bf-line);
     background: var(--bf-surface);
     border-radius: var(--bf-radius-pill);
     cursor: pointer;
     font: inherit;
+    font-size: 14.5px;
     font-weight: 700;
     color: var(--bf-sub);
-    transition: all 0.16s ease;
+    transition: all 0.18s var(--bf-ease-out);
   }
   .sim-tabs button:hover {
     border-color: var(--bf-main);
     color: var(--bf-main);
+    transform: translateY(-1px);
   }
   .sim-tabs button.on {
     background: var(--bf-main);
     color: #ffffff;
     border-color: var(--bf-main);
-    box-shadow: 0 4px 12px rgba(31, 138, 112, 0.25);
+    box-shadow: 0 4px 12px var(--bf-main-glow);
   }
   .sim-grid {
     max-width: var(--bf-max-width);
-    margin: 0 auto 18px;
-    padding: 0 16px;
+    margin: 0 auto 20px;
+    padding: 0 18px;
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    gap: 16px;
+    gap: 18px;
   }
   @media (max-width: 860px) {
     .sim-grid {
@@ -71,7 +88,7 @@
     flex-wrap: wrap;
     gap: 12px 16px;
     align-items: center;
-    margin-top: 12px;
+    margin-top: 14px;
   }
   .ctrl-row label {
     font-size: 14.5px;
@@ -80,32 +97,29 @@
     flex-direction: column;
     gap: 4px;
     flex: 1;
-    min-width: 180px;
-  }
-  .ctrl-row input[type="range"] {
-    width: 100%;
-    accent-color: var(--bf-main);
+    min-width: 190px;
   }
   .stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 14px;
   }
   .stat-box {
     background: var(--bf-surface-soft);
     border: 1px solid var(--bf-line);
     border-radius: var(--bf-radius-md);
-    padding: 10px 14px;
+    padding: 12px 16px;
     font-size: 13px;
     color: var(--bf-sub);
   }
   .stat-box b {
     display: block;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
     color: var(--bf-ink);
-    margin-top: 2px;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
   }
 </style>
 </head>
@@ -129,6 +143,10 @@
     <div class="bf-topbar-actions">
       <a class="bf-btn" href="lesson-slides-template.html">📊 발표 템플릿</a>
       <a class="bf-btn" href="worksheet-template.html">📄 활동지 템플릿</a>
+      <button type="button" class="bf-theme-toggle" id="themeToggle" aria-label="다크 모드 전환">
+        <span class="bf-theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+        <span class="bf-theme-label" id="themeLabel">다크</span>
+      </button>
     </div>
   </div>
 </nav>
@@ -136,29 +154,32 @@
 <!-- 2. 페이지 헤더 배너 (.bf-page-header) -->
 <header class="bf-page-header">
   <div class="bf-page-header-inner">
-    <span class="bf-page-kicker">🧪 중학교 1~3학년 과학 · [영역: 물리/화학/생명/지구과학]</span>
-    <h1>[단원 제목] 인터랙티브 시뮬레이션</h1>
-    <p>변인을 직접 조작하며 입자와 물리량의 변화를 눈으로 관찰하고 그래프로 확인해 보세요.</p>
+    <div class="bf-badge-row">
+      <span class="bf-page-kicker" style="margin:0;">🧪 중학교 1~3학년 과학 · [영역: 물리/화학/생명/지구과학]</span>
+      <span class="bf-page-kicker" style="margin:0;">📽️ 16:9 발표 모드 지원</span>
+    </div>
+    <h1 class="bf-page-title">[단원 제목] 인터랙티브 시뮬레이션</h1>
+    <p class="bf-page-desc">변인을 직접 조작하며 입자와 물리량의 변화를 눈으로 관찰하고 실시간 그래프로 확인해 보세요.</p>
   </div>
 </header>
 
 <!-- 3. 탐구 모드 탭 -->
 <div class="sim-tabs" role="tablist" aria-label="탐구 단계 선택">
-  <button type="button" class="on" onclick="setMode(1)">① 기본 변인 조작</button>
+  <button type="button" class="on" onclick="setMode(1)">① 개념 탐구</button>
   <button type="button" onclick="setMode(2)">② 비교 실험</button>
-  <button type="button" onclick="setMode(3)">③ 그래프 분석</button>
+  <button type="button" onclick="setMode(3)">③ 확인 퀴즈</button>
 </div>
 
 <!-- 4. 메인 시뮬레이션 2단 그리드 -->
 <main>
-  <div class="sim-grid">
+  <div class="sim-grid" data-present-screen="1" data-present-title="인터랙티브 시뮬레이션">
     <!-- 왼쪽: 시뮬레이션 캔버스 및 조작 패널 -->
     <section class="bf-card" aria-label="시뮬레이션 화면">
       <canvas id="simCanvas" width="640" height="360"></canvas>
       <div class="ctrl-row">
         <label>
-          <span>조작 변인 (예: 온도 / 전압 / 거리): <strong id="valLabel">50</strong></span>
-          <input type="range" id="paramSlider" min="10" max="100" value="50">
+          <span>조작 변인 (예: 온도 / 전압 / 거리): <strong class="bf-num" id="valLabel">50</strong></span>
+          <input type="range" class="bf-slider" id="paramSlider" min="10" max="100" value="50">
         </label>
         <button type="button" class="bf-btn bf-btn-primary" id="recordBtn">📍 데이터 기록</button>
         <button type="button" class="bf-btn" id="resetBtn">초기화</button>
@@ -176,16 +197,16 @@
   </div>
 
   <!-- 5. 핵심 개념 정리 카드 -->
-  <section class="bf-container" style="margin-bottom: 32px;">
+  <section class="bf-container" style="margin-bottom: 36px;" data-present-screen="2" data-present-title="핵심 원리 정리">
     <div class="bf-card">
       <span class="bf-badge 물리">💡 핵심 원리 정리</span>
-      <h2 style="margin: 8px 0 8px; color: var(--bf-main); font-size: 20px;">오늘 실험에서 발견한 과학 원리</h2>
+      <h2 style="margin: 10px 0 8px; color: var(--bf-main); font-size: 21px;">오늘 실험에서 발견한 과학 원리</h2>
       <ul style="margin: 0; padding-left: 20px;">
         <li>조작 변인을 높이면 종속 변인이 어떻게 변하는지 관찰합니다.</li>
         <li>기록된 데이터 점들이 이루는 그래프의 모양(비례·반비례 등)을 확인합니다.</li>
       </ul>
-      <div class="bf-callout" style="margin-top: 14px;">
-        <b>교실 생각 거리:</b> 일상생활에서 이 과학 원리가 적용되는 사례를 2가지 이상 찾아 친구와 이야기해 봅시다.
+      <div class="bf-callout teacher" style="margin-top: 14px;">
+        <b>교사 발문 포인트:</b> 일상생활에서 이 과학 원리가 적용되는 사례를 2가지 이상 찾아 친구와 이야기해 봅시다.
       </div>
     </div>
   </section>
@@ -194,6 +215,10 @@
 <!-- 6. 공통 푸터 (.bf-footer) -->
 <footer class="bf-footer">
   <div class="bf-footer-inner">
+    <div class="bf-footer-brand">
+      <span>🌸</span>
+      <span>Beflower의 과학 시뮬레이션 랩 · YangSeonghwa.github.io</span>
+    </div>
     <div class="bf-footer-links">
       <a href="../index.html">🏠 홈으로</a>
       <a href="../index.html#sims">🧪 과학 시뮬레이션</a>
@@ -204,6 +229,23 @@
 </footer>
 
 <script>
+  const themeBtn = document.getElementById('themeToggle');
+  function syncThemeUI() {
+    const isDark = document.documentElement.classList.contains('bf-theme-dark');
+    document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    document.getElementById('themeLabel').textContent = isDark ? '라이트' : '다크';
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.classList.contains('bf-theme-dark') ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-bf-theme', next);
+    document.documentElement.classList.toggle('bf-theme-dark', next === 'dark');
+    document.documentElement.classList.toggle('bf-theme-light', next !== 'dark');
+    try { localStorage.setItem('bf-theme', next); } catch (e) {}
+    syncThemeUI();
+    draw();
+  });
+  syncThemeUI();
+
   const slider = document.getElementById('paramSlider');
   const valLabel = document.getElementById('valLabel');
   const statX = document.getElementById('statX');
@@ -222,27 +264,29 @@
   }
 
   function draw() {
+    const isDark = document.documentElement.classList.contains('bf-theme-dark');
+    const isPresent = document.documentElement.classList.contains('bf-present-mode');
     const v = Number(slider.value);
     valLabel.textContent = v;
     statX.textContent = v + ' 단위';
     statY.textContent = (v * 2) + ' 단위';
 
     simCtx.clearRect(0, 0, simCv.width, simCv.height);
-    simCtx.fillStyle = '#e3f5ef';
+    simCtx.fillStyle = isDark ? 'rgba(52, 211, 153, 0.22)' : '#e0f3ec';
     simCtx.beginPath();
     simCtx.arc(simCv.width / 2, simCv.height / 2, v * 1.1, 0, Math.PI * 2);
     simCtx.fill();
     simCtx.lineWidth = 3;
-    simCtx.strokeStyle = '#1f8a70';
+    simCtx.strokeStyle = isDark ? '#34d399' : '#167a62';
     simCtx.stroke();
 
-    simCtx.fillStyle = '#1d2a30';
-    simCtx.font = 'bold 16px sans-serif';
+    simCtx.fillStyle = isDark ? '#f1f5f9' : '#112027';
+    simCtx.font = `bold ${isPresent ? 18 : 16}px Pretendard, sans-serif`;
     simCtx.textAlign = 'center';
     simCtx.fillText('시뮬레이션 영역 (반지름 비례 예시: ' + v + ')', simCv.width / 2, simCv.height - 20);
 
     grCtx.clearRect(0, 0, grCv.width, grCv.height);
-    grCtx.strokeStyle = '#bdd5ca';
+    grCtx.strokeStyle = isDark ? '#475569' : '#aec8be';
     grCtx.lineWidth = 2;
     grCtx.beginPath();
     grCtx.moveTo(45, 20);
@@ -253,7 +297,7 @@
     points.forEach(([px, py]) => {
       const cx = 45 + (px / 100) * 340;
       const cy = 225 - (py / 200) * 190;
-      grCtx.fillStyle = '#f08fb0';
+      grCtx.fillStyle = isDark ? '#f472b6' : '#e46f99';
       grCtx.beginPath();
       grCtx.arc(cx, cy, 6, 0, Math.PI * 2);
       grCtx.fill();
@@ -271,6 +315,7 @@
     slider.value = 50;
     draw();
   });
+  window.addEventListener('bf-present-change', draw);
   draw();
 </script>
 </body>

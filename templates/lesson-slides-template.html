@@ -20,7 +20,7 @@
   }
   body {
     font-family: var(--bf-font-sans);
-    background: linear-gradient(135deg, var(--bf-navy), var(--bf-main) 70%);
+    background: linear-gradient(135deg, #07192e 0%, #0f4c5c 52%, #167a62 100%);
     color: var(--bf-ink);
     overflow: hidden;
   }
@@ -30,18 +30,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 68px 18px 70px;
+    padding: 74px 20px 72px;
   }
   .slide {
     display: none;
-    width: min(1100px, 100%);
+    width: min(1140px, 100%);
     max-height: 100%;
     overflow-y: auto;
     background: var(--bf-surface);
-    border-radius: 24px;
-    padding: clamp(20px, 4vw, 44px);
-    box-shadow: var(--bf-shadow-lg);
-    animation: slideFade 0.32s ease;
+    border: 1px solid var(--bf-line);
+    border-radius: 26px;
+    padding: clamp(24px, 4vw, 48px);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.32);
+    animation: slideFade 0.32s var(--bf-ease-out);
   }
   .slide.on {
     display: block;
@@ -51,51 +52,70 @@
     to { opacity: 1; transform: none; }
   }
   .kicker {
-    display: inline-block;
-    padding: 4px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 15px;
     border-radius: var(--bf-radius-pill);
-    background: var(--bf-surface-soft);
+    background: var(--bf-main-soft);
     border: 1px solid var(--bf-line);
     color: var(--bf-main);
-    font-weight: 700;
+    font-weight: 800;
     font-size: 14px;
   }
   h1 {
-    font-size: clamp(28px, 5vw, 48px);
-    margin: 12px 0 10px;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
+    font-size: clamp(32px, 5vw, 50px);
+    margin: 14px 0 12px;
+    line-height: 1.22;
+    letter-spacing: -0.03em;
   }
   h2 {
-    font-size: clamp(22px, 3.5vw, 34px);
-    margin: 10px 0 14px;
+    font-size: clamp(26px, 3.6vw, 38px);
+    margin: 12px 0 14px;
     color: var(--bf-main);
+    letter-spacing: -0.025em;
+  }
+  .slide p {
+    font-size: clamp(18px, 2vw, 22px);
+    color: var(--bf-sub);
+    line-height: 1.58;
   }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px;
-    margin-top: 14px;
+    gap: 16px;
+    margin-top: 18px;
   }
   .box {
     border: 1px solid var(--bf-line);
-    border-radius: 16px;
-    padding: 16px 18px;
-    background: var(--bf-surface-soft);
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: var(--bf-surface-muted);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .box:hover {
+    transform: translateY(-2px);
+    border-color: var(--bf-main);
   }
   .box h3 {
     margin: 0 0 6px;
-    font-size: 20px;
+    font-size: 21px;
+    color: var(--bf-ink);
+  }
+  .box p {
+    margin: 0;
+    font-size: 17px;
   }
   .note {
     display: none;
-    margin-top: 16px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: #fffbe6;
-    border: 1px dashed #e0c36a;
-    color: #5c4813;
-    font-size: 15px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--bf-amber-soft);
+    border: 1.5px dashed var(--bf-amber);
+    color: var(--bf-ink);
+    font-size: 16px;
+    line-height: 1.55;
   }
   body.notes .note {
     display: block;
@@ -134,13 +154,13 @@
   <section class="slide on" data-title="1. 표지">
     <span class="kicker">📊 수업 발표 자료 · Beflower</span>
     <h1>[수업 제목을 입력하세요]</h1>
-    <p>이 템플릿은 방향키(←/→)·스페이스바·터치 스와이프·전체화면(F)·교사 메모(N)·인쇄를 기본 지원합니다.</p>
+    <p>이 템플릿은 방향키(←/→)·스페이스바·전체화면(F)·교사 메모(N)·인쇄(Ctrl+P)를 기본 지원합니다.</p>
     <div class="grid">
       <div class="box"><h3>⏱ 수업 시간</h3><p>1~2차시 (45~90분)</p></div>
       <div class="box"><h3>🎯 학습 목표</h3><p>핵심 원리를 조작하고 설명할 수 있다.</p></div>
-      <div class="box"><h3>📄 연계 자료</h3><p><a href="worksheet-template.html">학생용 인쇄 활동지 열기</a></p></div>
+      <div class="box"><h3>📄 연계 자료</h3><p><a href="worksheet-template.html" style="color:var(--bf-main);font-weight:700;">학생용 인쇄 활동지 열기 →</a></p></div>
     </div>
-    <div class="note">[교사 메모] N 키를 누르면 교사용 수업 팁이 표시됩니다. 인쇄(Ctrl+P) 시 모든 슬라이드와 함께 출력됩니다.</div>
+    <div class="note"><b>[교사 메모]</b> N 키를 누르면 교사용 수업 팁이 표시됩니다. 인쇄 시 모든 슬라이드와 함께 출력됩니다.</div>
   </section>
 
   <section class="slide" data-title="2. 핵심 개념">
@@ -151,7 +171,10 @@
       <div class="box"><h3>2️⃣ 개념 B</h3><p>시각 자료나 인터랙티브 위젯을 배치합니다.</p></div>
       <div class="box"><h3>3️⃣ 개념 C</h3><p>실생활 사례 및 질문 거리를 제시합니다.</p></div>
     </div>
-    <div class="note">[교사 메모] 학생들이 직접 예측해 보게 한 뒤 결과를 공개하세요.</div>
+    <div class="bf-callout teacher" style="margin-top:18px;">
+      <b>발문 팁:</b> 결과를 바로 보여주기 전에 학생들에게 먼저 예상해 보도록 안내하세요.
+    </div>
+    <div class="note"><b>[교사 메모]</b> 학생들이 직접 예측해 보게 한 뒤 다음 슬라이드에서 결과를 공개하세요.</div>
   </section>
 </div>
 
@@ -160,7 +183,7 @@
   <a href="../index.html">← 홈으로</a>
   <button id="prevBtn" type="button">◀ 이전</button>
   <div class="bf-slide-prog"><i id="progFill"></i></div>
-  <span id="slideCnt" style="min-width:64px;text-align:center;font-weight:800">1 / 2</span>
+  <span id="slideCnt" class="bf-num" style="min-width:64px;text-align:center;font-weight:800">1 / 2</span>
   <button id="nextBtn" type="button">다음 ▶</button>
   <button id="fsBtn" type="button">전체화면 (F)</button>
   <button id="noteBtn" type="button">교사 메모 (N)</button>

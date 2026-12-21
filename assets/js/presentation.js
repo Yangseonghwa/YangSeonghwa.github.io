@@ -210,9 +210,11 @@
     var prevBtn = qs('#bfPresentPrev', state.bar);
     var nextBtn = qs('#bfPresentNext', state.bar);
 
+    var pct = (((cur + 1) / total) * 100).toFixed(1) + '%';
     if (titleEl) titleEl.textContent = (scr && scr.title) ? scr.title : '';
     if (counterEl) counterEl.textContent = (cur + 1) + ' / ' + total;
-    if (fillEl) fillEl.style.width = (((cur + 1) / total) * 100).toFixed(1) + '%';
+    if (fillEl) fillEl.style.width = pct;
+    state.bar.style.setProperty('--bf-present-progress', pct);
     if (prevBtn) prevBtn.disabled = cur <= 0;
     if (nextBtn) nextBtn.disabled = cur >= total - 1;
     syncThemeButton();

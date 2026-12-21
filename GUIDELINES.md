@@ -44,12 +44,24 @@
 
 | 카테고리 | 메인 컬러 변수 | 소프트 배경 변수 | 뱃지 클래스 |
 | :--- | :--- | :--- | :--- |
-| **화학 / 입자 (Chemistry)** | `--bf-chem` (`#f97316`) | `--bf-chem-soft` (`#fff3e6`) | `.bf-badge.화학`, `.bf-badge.chem` |
-| **물리 / 전기·자기 (Physics)** | `--bf-phys` (`#2563eb`) | `--bf-phys-soft` (`#eaf1ff`) | `.bf-badge.물리`, `.bf-badge.physics` |
-| **지구과학 / 천문 (Astronomy)** | `--bf-astro` (`#6d28d9`) | `--bf-astro-soft` (`#f2ecff`) | `.bf-badge.지구과학`, `.bf-badge.astro` |
-| **생명과학 (Biology)** | `--bf-bio` (`#16a34a`) | `--bf-bio-soft` (`#e8f8ee`) | `.bf-badge.생물`, `.bf-badge.bio` |
-| **프로그래밍 / AI (Coding)** | `--bf-code` (`#0d9488`) | `--bf-code-soft` (`#e6faf6`) | `.bf-badge.프로그래밍`, `.bf-badge.coding` |
-| **게임 / 아케이드 (Games)** | `--bf-game` (`#e11d48`) | `--bf-game-soft` (`#ffe9ef`) | `.bf-badge.게임`, `.bf-badge.game` |
+| **화학 / 입자 (Chemistry)** | `--bf-chem` (`#ea580c`) | `--bf-chem-soft` (`#fff2e8`) | `.bf-badge.화학`, `.bf-badge.chem` |
+| **물리 / 전기·자기 (Physics)** | `--bf-phys` (`#2563eb`) | `--bf-phys-soft` (`#eaf2ff`) | `.bf-badge.물리`, `.bf-badge.physics` |
+| **지구과학 / 천문 (Astronomy)** | `--bf-astro` (`#6d28d9`) | `--bf-astro-soft` (`#f2edff`) | `.bf-badge.지구과학`, `.bf-badge.astro` |
+| **생명과학 (Biology)** | `--bf-bio` (`#16a34a`) | `--bf-bio-soft` (`#e8f8ee`) | `.bf-badge.생명`, `.bf-badge.생물`, `.bf-badge.bio` |
+| **프로그래밍 / AI (Coding)** | `--bf-code` (`#0d9488`) | `--bf-code-soft` (`#e6f9f6`) | `.bf-badge.코딩`, `.bf-badge.프로그래밍`, `.bf-badge.coding` |
+| **게임 / 아케이드 (Games)** | `--bf-game` (`#e11d48`) | `--bf-game-soft` (`#ffeaef`) | `.bf-badge.게임`, `.bf-badge.game` |
+
+### 2.4 교실 수업 친화적 컴포넌트 클래스 (v3.0)
+
+| 클래스 | 용도 및 특징 |
+| :--- | :--- |
+| `.bf-num` | 실시간 수치 표시(`font-variant-numeric: tabular-nums`)로 값 변동 시 레이아웃 흔들림 방지 |
+| `.bf-slider` | `input[type="range"]`용 전자칠판·태블릿 터치 친화 슬라이더(최소 높이 `44px`, 큰 썸) |
+| `.bf-steps`, `.bf-step` | 학습 단계 네비게이션(`.is-active`, `.is-done` 상태 지원) |
+| `.bf-callout.teacher` / `.point` / `.warn` / `.success` | 교사 발문, 탐구 포인트, 주의, 완료 강조 박스 |
+| `.bf-table-wrap`, `.bf-table` | 반응형 비교표(가로 스크롤 보호 및 `tabular-nums` 정렬) |
+| `.bf-checklist` | 터치 친화적 체크리스트 항목(최소 높이 `44px`) |
+| `.bf-quiz-option` | 퀴즈 선택지 버튼(`.is-selected`, `.is-correct`, `.is-wrong` 상태 피드백) |
 
 ### 2.3 타이포그래피 & 레이아웃 토큰
 
