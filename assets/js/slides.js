@@ -1,397 +1,735 @@
 /* ==========================================================================
-   과학 수업 발표자료실 — Slide Viewer & Transition Engine
-   Features:
-   - 7 transitions: morph, cube3d, flip3d, mask, iris, particle, slide (+ auto/none)
-   - Spam-click / rapid-keypress safe token-based transition state machine
-   - Staggered element reveal inside active slide
-   - Lightweight canvas particle burst (idle when not transitioning)
-   - Overview (O/G), Notes (N), Fullscreen (F), Theme (T), Print (?print=1)
-   - Respects prefers-reduced-motion: reduce
+   과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (Clean Rewrite v3.0)
+   - Fixed 1600×900 logical stage with live viewport proportional scaling
+   - Full-bleed subject-aware ambient Canvas + transition FX particle burst
+   - 7 unified cinematic transitions (rapid-key-press safe)
+   - Auto-hiding floating glass HUD dock (mouse move / H key, 2.2s idle fade)
+   - Circular SVG ring timer, progressive reveal (R), Overview (O), Notes (N)
+   - Built-in overflow detector (?debug=1) & A4 landscape print mode (?print=1)
    ========================================================================== */
 
 (() => {
   "use strict";
 
+  const STAGE_W = 1600;
+  const STAGE_H = 900;
+  const HUD_IDLE_MS = 2200;
   const THEME_KEY = "science-deck-theme";
-  const TRANSITION_KEY = "science-deck-transition";
-  const VALID_FX = new Set(["morph", "cube3d", "flip3d", "mask", "iris", "particle", "slide", "none"]);
-  const FX_LABELS = {
-    auto: "슬라이드별 자동",
+  const LITE_KEY = "science-deck-lite";
+  const TRANSITION_LIST = ["morph", "cube3d", "flip3d", "iris", "mask", "particle", "zoom3d", "none"];
+  const TRANSITION_LABELS = {
     morph: "모프",
     cube3d: "3D 큐브",
     flip3d: "3D 플립",
-    mask: "마스크 리빌",
-    iris: "렌즈 아이리스",
-    particle: "파티클 버스트",
-    slide: "공간 슬라이드",
+    iris: "아이리스",
+    mask: "마스크",
+    particle: "파티클",
+    zoom3d: "줌 슬라이드",
     none: "즉시 전환",
   };
-  const ALL_FX_CLASSES = [];
-  VALID_FX.forEach((fx) => {
-    if (fx === "none") return;
-    ALL_FX_CLASSES.push(`t-${fx}-in-fwd`, `t-${fx}-out-fwd`, `t-${fx}-in-bwd`, `t-${fx}-out-bwd`);
-  });
+  const TRANSITION_MS = {
+    morph: 620,
+    cube3d: 680,
+    flip3d: 680,
+    iris: 660,
+    mask: 620,
+    particle: 640,
+    zoom3d: 580,
+    none: 0,
+  };
 
-  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const prefersReduced = () => reducedMotionQuery.matches;
+  const SUBJECT_PALETTES = {
+    physics: { a: "90, 176, 255", b: "46, 230, 255", c: "251, 191, 36" },
+    chemistry: { a: "45, 212, 191", b: "167, 139, 250", c: "252, 211, 77" },
+    biology: { a: "52, 211, 153", b: "56, 189, 248", c: "253, 224, 71" },
+    earth: { a: "56, 189, 248", b: "45, 212, 191", c: "251, 146, 60" },
+    general: { a: "99, 164, 255", b: "46, 230, 197", c: "251, 191, 36" },
+  };
 
   const htmlEl = document.documentElement;
-  const viewport = document.querySelector(".slides-viewport");
-  const slides = Array.from(document.querySelectorAll(".slide"));
-  const progressFill = document.getElementById("progressFill");
-  const slideCounter = document.getElementById("slideCounter");
-  const prevBtn = document.getElementById("prevSlideBtn");
-  const nextBtn = document.getElementById("nextSlideBtn");
-  const overviewBtn = document.getElementById("overviewBtn");
-  const overviewOverlay = document.getElementById("overviewOverlay");
-  const overviewGrid = document.getElementById("overviewGrid");
-  const overviewCloseBtn = document.getElementById("overviewCloseBtn");
-  const notesBtn = document.getElementById("notesBtn");
-  const notesDrawer = document.getElementById("notesDrawer");
-  const notesContent = document.getElementById("notesContent");
-  const printDeckBtn = document.getElementById("printDeckBtn");
-  const fullscreenBtn = document.getElementById("fullscreenBtn");
-  const deckThemeBtn = document.getElementById("deckThemeBtn");
-  const transitionSelect = document.getElementById("transitionSelect");
-  const transitionBadge = document.getElementById("transitionBadge");
+  const bodyEl = document.body;
+  const params = new URLSearchParams(window.location.search);
+  const isPrintMode = params.get("print") === "1" || params.get("print") === "true";
+  const isDebugMode = params.get("debug") === "1" || params.get("debug") === "true";
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const prefersReduced = () => reducedMotionQuery.matches;
+
+  function loadLiteMode() {
+    const q = params.get("lite");
+    if (q === "1" || q === "true") {
+      try { localStorage.setItem(LITE_KEY, "1"); } catch {}
+      return true;
+    }
+    if (q === "0" || q === "false") {
+      try { localStorage.setItem(LITE_KEY, "0"); } catch {}
+      return false;
+    }
+    try { return localStorage.getItem(LITE_KEY) === "1"; } catch { return false; }
+  }
+
+  let liteMode = loadLiteMode();
+  let forcedTransition = params.get("t") || "";
+  if (forcedTransition === "slide") forcedTransition = "zoom3d";
+  if (!TRANSITION_LIST.includes(forcedTransition)) forcedTransition = "";
+
+  const subjectKey = (bodyEl.dataset.subject || "general").toLowerCase();
+  const palette = SUBJECT_PALETTES[subjectKey] || SUBJECT_PALETTES.general;
+
+  // Locate or wrap deck stage
+  const slides = Array.from(document.querySelectorAll("section.slide"));
   if (!slides.length) return;
 
-  // Ensure particle FX canvas exists inside viewport
-  let fxCanvas = document.getElementById("fxCanvas");
-  if (!fxCanvas && viewport) {
-    fxCanvas = document.createElement("canvas");
-    fxCanvas.id = "fxCanvas";
-    fxCanvas.className = "fx-canvas";
-    fxCanvas.setAttribute("aria-hidden", "true");
-    viewport.appendChild(fxCanvas);
-  }
+  let stageViewport = document.getElementById("stageViewport");
+  let stageShell = document.getElementById("stageShell");
+  let deckStage = document.querySelector(".deck-stage");
 
-  let currentIndex = Math.max(
-    0,
-    slides.findIndex((s) => s.classList.contains("is-active"))
-  );
-  let transitionMode = loadTransitionMode();
-  let transitionToken = 0;
-  let cleanupTimer = null;
-  let particleRaf = null;
-  let lastOverviewFocus = null;
+  if (!stageViewport) {
+    stageViewport = document.createElement("main");
+    stageViewport.id = "stageViewport";
+    stageViewport.className = "stage-viewport";
+    stageViewport.setAttribute("aria-label", "슬라이드 발표 무대");
 
-  function pad2(n) {
-    return String(n).padStart(2, "0");
-  }
+    stageShell = document.createElement("div");
+    stageShell.id = "stageShell";
+    stageShell.className = "stage-shell";
 
-  function loadTransitionMode() {
-    try {
-      const saved = localStorage.getItem(TRANSITION_KEY);
-      if (saved === "auto" || VALID_FX.has(saved)) return saved;
-    } catch {
-      // ignore
+    if (!deckStage) {
+      deckStage = document.createElement("div");
+      deckStage.className = "deck-stage";
+      slides[0].parentNode.insertBefore(deckStage, slides[0]);
+      slides.forEach((s) => deckStage.appendChild(s));
     }
-    return "auto";
-  }
-
-  function saveTransitionMode(mode) {
-    transitionMode = mode;
-    try {
-      localStorage.setItem(TRANSITION_KEY, mode);
-    } catch {
-      // ignore
+    deckStage.parentNode.insertBefore(stageViewport, deckStage);
+    stageShell.appendChild(deckStage);
+    stageViewport.appendChild(stageShell);
+  } else if (!stageShell) {
+    stageShell = document.createElement("div");
+    stageShell.id = "stageShell";
+    stageShell.className = "stage-shell";
+    if (deckStage) {
+      stageViewport.appendChild(stageShell);
+      stageShell.appendChild(deckStage);
     }
-    if (transitionSelect) transitionSelect.value = mode;
-    updateTransitionBadge();
   }
 
-  function resolveEffect(targetSlide) {
-    if (prefersReduced()) return "none";
-    if (transitionMode === "auto") {
-      const perSlide = targetSlide?.dataset.transition;
-      if (perSlide && VALID_FX.has(perSlide)) return perSlide;
-      return "morph";
+  // Inject ambient background layers + FX canvas + Progress rail if missing
+  function ensureEl(id, tag, className, prepend = false) {
+    let el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement(tag);
+      el.id = id;
+      el.className = className;
+      el.setAttribute("aria-hidden", "true");
+      if (prepend) bodyEl.insertBefore(el, bodyEl.firstChild);
+      else bodyEl.appendChild(el);
     }
-    return VALID_FX.has(transitionMode) ? transitionMode : "morph";
+    return el;
   }
 
-  function updateTransitionBadge(fxOverride) {
-    if (!transitionBadge) return;
-    const fx = fxOverride || resolveEffect(slides[currentIndex]);
-    transitionBadge.textContent = FX_LABELS[fx] || fx;
+  ensureEl("ambientMesh", "div", "ambient-mesh", true);
+  ensureEl("ambientGrid", "div", "ambient-grid", true);
+  const ambientCanvas = ensureEl("ambientCanvas", "canvas", "", true);
+  const fxCanvas = ensureEl("fxCanvas", "canvas", "", false);
+
+  let progressRail = document.getElementById("progressRail");
+  let progressFill = document.getElementById("progressFill");
+  if (!progressRail) {
+    progressRail = document.createElement("div");
+    progressRail.id = "progressRail";
+    progressRail.className = "progress-rail";
+    progressRail.setAttribute("aria-hidden", "true");
+    progressFill = document.createElement("div");
+    progressFill.id = "progressFill";
+    progressFill.className = "progress-fill";
+    progressRail.appendChild(progressFill);
+    bodyEl.appendChild(progressRail);
   }
 
-  // ---------- Theme ----------
+  // Determine portal home href
+  const homeHref = bodyEl.dataset.home || "../../index.html";
+
+  // Build Auto-Hiding Floating Glass HUD Dock
+  const hud = document.createElement("nav");
+  hud.id = "hudDock";
+  hud.className = "hud-dock";
+  hud.setAttribute("aria-label", "발표 컨트롤");
+  hud.innerHTML = `
+    <a class="hud-btn" href="${homeHref}" title="포털 홈">홈</a>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <button type="button" class="hud-btn" id="hudPrev" title="이전 (←)">◀</button>
+    <span class="hud-counter" id="hudCounter">01 / ${String(slides.length).padStart(2, "0")}</span>
+    <button type="button" class="hud-btn" id="hudNext" title="다음 (→ / Space)">▶</button>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <select class="hud-select" id="hudTransition" aria-label="전환 효과 선택" title="전환 효과">
+      <option value="auto">전환: 자동</option>
+      ${TRANSITION_LIST.map((t) => `<option value="${t}">${TRANSITION_LABELS[t]}</option>`).join("")}
+    </select>
+    <button type="button" class="hud-btn" id="hudOverview" title="개요 (O)">개요</button>
+    <button type="button" class="hud-btn" id="hudNotes" title="교사 메모 (N)">메모</button>
+    <button type="button" class="hud-btn" id="hudTheme" title="테마 (T)">테마</button>
+    <button type="button" class="hud-btn" id="hudFullscreen" title="전체화면 (F)">전체화면</button>
+    <button type="button" class="hud-btn" id="hudLite" title="안전모드">안전모드</button>
+    <button type="button" class="hud-btn" id="hudPrint" title="A4 가로 PDF 인쇄">인쇄</button>
+  `;
+  bodyEl.appendChild(hud);
+
+  // Overview Overlay (O)
+  const overviewOverlay = document.createElement("div");
+  overviewOverlay.id = "overviewOverlay";
+  overviewOverlay.className = "overlay-backdrop";
+  overviewOverlay.hidden = true;
+  overviewOverlay.innerHTML = `
+    <div class="overlay-head">
+      <h2>전체 슬라이드 개요 (${slides.length}장)</h2>
+      <button type="button" class="hud-btn is-active" id="closeOverview">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  `;
+  bodyEl.appendChild(overviewOverlay);
+
+  // Notes Drawer (N)
+  const notesDrawer = document.createElement("aside");
+  notesDrawer.id = "notesDrawer";
+  notesDrawer.className = "notes-drawer";
+  notesDrawer.hidden = true;
+  notesDrawer.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <strong style="font-size:18px;">교사 메모 (N)</strong>
+      <button type="button" class="hud-btn" id="closeNotes">닫기</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  `;
+  bodyEl.appendChild(notesDrawer);
+
+  // HUD Refs
+  const hudPrev = document.getElementById("hudPrev");
+  const hudNext = document.getElementById("hudNext");
+  const hudCounter = document.getElementById("hudCounter");
+  const hudTransition = document.getElementById("hudTransition");
+  const hudOverview = document.getElementById("hudOverview");
+  const hudNotes = document.getElementById("hudNotes");
+  const hudTheme = document.getElementById("hudTheme");
+  const hudFullscreen = document.getElementById("hudFullscreen");
+  const hudLite = document.getElementById("hudLite");
+  const hudPrint = document.getElementById("hudPrint");
+  const overviewGrid = document.getElementById("overviewGrid");
+  const closeOverview = document.getElementById("closeOverview");
+  const notesBody = document.getElementById("notesBody");
+  const closeNotes = document.getElementById("closeNotes");
+
+  if (forcedTransition && hudTransition) {
+    hudTransition.value = forcedTransition;
+  }
+
+  // ---------- Stage Auto-Scaling (Exact 1600×900 Logical Canvas) ----------
+  function updateStageScale() {
+    if (isPrintMode) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scale = Math.min(vw / STAGE_W, vh / STAGE_H);
+    htmlEl.style.setProperty("--stage-scale", scale.toFixed(5));
+  }
+
+  window.addEventListener("resize", updateStageScale, { passive: true });
+  window.addEventListener("orientationchange", updateStageScale, { passive: true });
+  document.addEventListener("fullscreenchange", () => {
+    updateStageScale();
+    if (hudFullscreen) {
+      const isFs = Boolean(document.fullscreenElement);
+      hudFullscreen.classList.toggle("is-active", isFs);
+      hudFullscreen.textContent = isFs ? "창모드" : "전체화면";
+    }
+  });
+
+  // ---------- Theme (Dark Cinematic Default) ----------
   function applyTheme(theme) {
     const next = theme === "light" ? "light" : "dark";
     htmlEl.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {
-      // ignore
-    }
-    if (deckThemeBtn) {
-      deckThemeBtn.textContent = next === "dark" ? "라이트" : "다크";
-      deckThemeBtn.setAttribute(
-        "aria-label",
-        next === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환"
-      );
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+    if (hudTheme) {
+      hudTheme.textContent = next === "dark" ? "라이트" : "다크";
     }
   }
 
   function initTheme() {
     let saved = null;
-    try {
-      saved = localStorage.getItem(THEME_KEY);
-    } catch {
-      saved = null;
-    }
-    if (saved === "light" || saved === "dark") {
-      applyTheme(saved);
-    } else {
-      applyTheme(htmlEl.getAttribute("data-theme") || "dark");
-    }
+    try { saved = localStorage.getItem(THEME_KEY); } catch {}
+    if (saved === "light" || saved === "dark") applyTheme(saved);
+    else applyTheme("dark");
   }
 
-  // ---------- Staggered Reveal Tagging ----------
-  function prepareRevealItems() {
-    slides.forEach((slide) => {
-      const explicit = slide.querySelectorAll("[data-reveal]");
-      if (explicit.length) {
-        explicit.forEach((el, idx) => {
-          el.classList.add("reveal-item");
-          el.style.setProperty("--stagger", String(idx));
-        });
+  // ---------- Lite / Safe Mode ----------
+  let ambientCtrl = null;
+  function applyLiteMode(enabled, persist = true) {
+    liteMode = Boolean(enabled);
+    htmlEl.classList.toggle("is-lite", liteMode);
+    if (persist) {
+      try { localStorage.setItem(LITE_KEY, liteMode ? "1" : "0"); } catch {}
+    }
+    if (hudLite) {
+      hudLite.classList.toggle("is-active", liteMode);
+      hudLite.textContent = liteMode ? "안전모드 ON" : "안전모드";
+    }
+    if (liteMode) ambientCtrl?.stop();
+    else ambientCtrl?.start();
+  }
+
+  // ---------- Ambient Scientific Canvas ----------
+  function initAmbientCanvas() {
+    const ctx = ambientCanvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let rafId = null;
+    let tick = 0;
+    let nodes = [];
+
+    function createNodes() {
+      const count = w < 900 ? 22 : 42;
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.18,
+        r: 1.4 + (i % 4) * 0.9,
+        phase: Math.random() * Math.PI * 2,
+      }));
+    }
+
+    function resize() {
+      w = Math.max(1, window.innerWidth);
+      h = Math.max(1, window.innerHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      ambientCanvas.width = Math.floor(w * dpr);
+      ambientCanvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createNodes();
+      if (liteMode || prefersReduced()) draw(0);
+    }
+
+    function draw(dt) {
+      tick += dt;
+      ctx.clearRect(0, 0, w, h);
+      const isLight = htmlEl.getAttribute("data-theme") === "light";
+      const alphaScale = isLight ? 0.45 : 1;
+
+      // Subtle drifting orbital curves
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.5);
+      ctx.rotate(tick * 0.0005);
+      ctx.strokeStyle = `rgba(${palette.a}, ${(0.09 * alphaScale).toFixed(3)})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w * 0.44, h * 0.24, -0.25, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(${palette.b}, ${(0.07 * alphaScale).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w * 0.36, h * 0.30, 0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      const maxD = w < 900 ? 110 : 155;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!liteMode && !prefersReduced()) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -20) n.x = w + 20;
+          if (n.x > w + 20) n.x = -20;
+          if (n.y < -20) n.y = h + 20;
+          if (n.y > h + 20) n.y = -20;
+        }
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < maxD * maxD) {
+            const a = (1 - Math.sqrt(d2) / maxD) * 0.16 * alphaScale;
+            ctx.strokeStyle = `rgba(${palette.a}, ${a.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.stroke();
+          }
+        }
+        const glow = 0.72 + Math.sin(tick * 0.025 + n.phase) * 0.28;
+        const rgb = i % 7 === 0 ? palette.c : i % 3 === 0 ? palette.b : palette.a;
+        ctx.fillStyle = `rgba(${rgb}, ${(0.55 * glow * alphaScale).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      if (liteMode || prefersReduced() || document.hidden || isPrintMode) {
+        rafId = null;
         return;
       }
-      const candidates = slide.querySelectorAll(
-        ".slide-body h1, .slide-body h2, .slide-body .cover-badge-row, .slide-body .slide-lead, .slide-body .panel-box, .slide-body .fx-card, .slide-body .slide-table tbody tr"
-      );
-      candidates.forEach((el, idx) => {
-        el.classList.add("reveal-item");
-        el.style.setProperty("--stagger", String(Math.min(idx, 8)));
-      });
+      draw(1);
+      rafId = window.requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (liteMode || prefersReduced() || document.hidden || isPrintMode) return;
+      if (!rafId) rafId = window.requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    ambientCtrl = { start, stop };
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
     });
+    start();
   }
 
-  // ---------- Particle Burst FX (runs only during transition) ----------
-  function stopParticles() {
-    if (particleRaf) {
-      window.cancelAnimationFrame(particleRaf);
-      particleRaf = null;
-    }
-    if (fxCanvas) {
-      const ctx = fxCanvas.getContext("2d");
-      if (ctx) ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-    }
-  }
+  // ---------- Transition FX Particle Burst ----------
+  function triggerFxBurst(kind) {
+    if (liteMode || prefersReduced() || isPrintMode || kind === "none") return;
+    const ctx = fxCanvas.getContext("2d");
+    if (!ctx) return;
 
-  function triggerParticleBurst(direction) {
-    if (!fxCanvas || prefersReduced()) return;
-    stopParticles();
-    const rect = viewport.getBoundingClientRect();
-    const w = Math.max(1, Math.floor(rect.width));
-    const h = Math.max(1, Math.floor(rect.height));
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     fxCanvas.width = Math.floor(w * dpr);
     fxCanvas.height = Math.floor(h * dpr);
-    const ctx = fxCanvas.getContext("2d");
-    if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const isDark = htmlEl.getAttribute("data-theme") === "dark";
-    const colors = isDark
-      ? ["#63b0ff", "#2dd4bf", "#fbbf24", "#e0f2fe"]
-      : ["#1456d9", "#0c8a7b", "#c26a0a", "#3b82f6"];
+    const count = kind === "particle" ? 48 : 18;
+    const parts = Array.from({ length: count }, (_, i) => {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = (kind === "particle" ? 3.5 : 2.2) + Math.random() * 6.5;
+      return {
+        x: w * 0.5,
+        y: h * 0.5,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        r: 2 + Math.random() * 4.5,
+        life: 1,
+        rgb: i % 3 === 0 ? palette.c : i % 2 === 0 ? palette.b : palette.a,
+      };
+    });
 
-    const count = w < 640 ? 34 : 58;
-    const particles = Array.from({ length: count }, (_, i) => ({
-      x: w * 0.5 + (Math.random() - 0.5) * w * 0.55,
-      y: h * 0.5 + (Math.random() - 0.5) * h * 0.55,
-      vx: (Math.random() - 0.5) * 9 + direction * 3.2,
-      vy: (Math.random() - 0.5) * 7,
-      r: 2 + Math.random() * 4.2,
-      life: 1,
-      decay: 0.022 + Math.random() * 0.018,
-      color: colors[i % colors.length],
-    }));
-
-    const startTime = performance.now();
-    const maxMs = 740;
-
-    function tick(now) {
-      if (now - startTime > maxMs) {
-        stopParticles();
-        return;
-      }
+    let frame = 0;
+    const maxFrames = 28;
+    function step() {
+      frame += 1;
       ctx.clearRect(0, 0, w, h);
-      let alive = 0;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      const t = frame / maxFrames;
+
+      // Soft light streak flash
+      if (t < 0.45) {
+        const flashA = (1 - t / 0.45) * 0.14;
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, w * 0.55);
+        grad.addColorStop(0, `rgba(${palette.b}, ${flashA.toFixed(3)})`);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      for (const p of parts) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vx *= 0.96;
-        p.vy *= 0.96;
-        p.life -= p.decay;
-        if (p.life <= 0) continue;
-        alive++;
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.color;
+        p.vx *= 0.94;
+        p.vy *= 0.94;
+        p.life = Math.max(0, 1 - t);
+        ctx.fillStyle = `rgba(${p.rgb}, ${(p.life * 0.78).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * (0.6 + p.life * 0.4), 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.globalAlpha = 1;
-      if (alive > 0) {
-        particleRaf = window.requestAnimationFrame(tick);
-      } else {
-        stopParticles();
+
+      if (frame < maxFrames) window.requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, w, h);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  // ---------- Auto-Hiding Floating Glass HUD ----------
+  let hudHideTimer = null;
+  let hudPinned = false;
+
+  function showHud(autoHide = true) {
+    if (isPrintMode) return;
+    hud.classList.add("is-visible");
+    window.clearTimeout(hudHideTimer);
+    if (autoHide && !hudPinned) {
+      hudHideTimer = window.setTimeout(() => {
+        if (!hudPinned && !hud.matches(":hover") && !hud.contains(document.activeElement)) {
+          hud.classList.remove("is-visible");
+        }
+      }, HUD_IDLE_MS);
+    }
+  }
+
+  function toggleHudManual() {
+    if (hud.classList.contains("is-visible")) {
+      hudPinned = false;
+      window.clearTimeout(hudHideTimer);
+      hud.classList.remove("is-visible");
+    } else {
+      hudPinned = true;
+      showHud(false);
+    }
+  }
+
+  window.addEventListener("pointermove", () => {
+    hudPinned = false;
+    showHud(true);
+  }, { passive: true });
+  hud.addEventListener("pointerenter", () => window.clearTimeout(hudHideTimer));
+  hud.addEventListener("pointerleave", () => {
+    if (!hudPinned) showHud(true);
+  });
+
+  // ---------- Slide State & 7 Cinematic Transitions ----------
+  let currentIndex = 0;
+  let transitionGen = 0;
+  let transitionTimer = null;
+
+  function resolveTransition(targetSlide) {
+    if (liteMode || prefersReduced()) return "none";
+    if (forcedTransition) return forcedTransition;
+    const raw = (targetSlide.dataset.transition || "morph").toLowerCase();
+    if (raw === "slide") return "zoom3d";
+    return TRANSITION_LIST.includes(raw) ? raw : "morph";
+  }
+
+  function clearTransitionClasses(slide) {
+    Array.from(slide.classList).forEach((cls) => {
+      if (cls.startsWith("tr-") || cls === "is-entering" || cls === "is-leaving") {
+        slide.classList.remove(cls);
       }
-    }
-    particleRaf = window.requestAnimationFrame(tick);
-  }
-
-  // ---------- Spam-Proof Slide Transition ----------
-  function clearSlideFx(slide) {
-    slide.classList.remove("is-entering", "is-leaving", ...ALL_FX_CLASSES);
-  }
-
-  function snapAllToCurrent() {
-    if (cleanupTimer) {
-      window.clearTimeout(cleanupTimer);
-      cleanupTimer = null;
-    }
-    stopParticles();
-    slides.forEach((s, i) => {
-      clearSlideFx(s);
-      s.classList.toggle("is-active", i === currentIndex);
     });
   }
 
-  function updateUI() {
-    const total = slides.length;
-    const num = currentIndex + 1;
-    if (slideCounter) slideCounter.textContent = `${pad2(num)} / ${pad2(total)}`;
+  function updateChrome() {
+    const numStr = String(currentIndex + 1).padStart(2, "0");
+    const totalStr = String(slides.length).padStart(2, "0");
+    if (hudCounter) hudCounter.textContent = `${numStr} / ${totalStr}`;
     if (progressFill) {
-      const pct = total <= 1 ? 100 : ((num - 1) / (total - 1)) * 100;
+      const pct = slides.length > 1 ? ((currentIndex) / (slides.length - 1)) * 100 : 100;
       progressFill.style.width = `${pct.toFixed(2)}%`;
     }
-    if (prevBtn) prevBtn.disabled = currentIndex <= 0;
-    if (nextBtn) nextBtn.disabled = currentIndex >= total - 1;
-
-    const noteEl = slides[currentIndex].querySelector(".slide-notes");
-    if (notesContent) {
-      notesContent.textContent = noteEl ? noteEl.textContent.trim() : "이 슬라이드에는 교사용 메모가 없습니다.";
-    }
-
-    if (overviewGrid) {
-      overviewGrid.querySelectorAll(".overview-tile").forEach((tile, i) => {
-        tile.classList.toggle("is-current", i === currentIndex);
-      });
-    }
-
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set("s", String(num));
-      window.history.replaceState(null, "", url.toString());
-    } catch {
-      // ignore history errors on file://
-    }
+    if (hudPrev) hudPrev.disabled = currentIndex === 0;
+    if (hudNext) hudNext.disabled = currentIndex === slides.length - 1;
+    updateNotes();
+    updateOverviewHighlight();
   }
 
-  function goToSlide(targetIdx, fxOverride = null) {
-    const clamped = Math.max(0, Math.min(slides.length - 1, targetIdx));
-    if (clamped === currentIndex && !fxOverride) return;
+  function goToSlide(nextIndex, options = {}) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, nextIndex));
+    if (clamped === currentIndex && !options.force) return;
 
     const prevIndex = currentIndex;
-    const direction = clamped >= prevIndex ? 1 : -1;
-    const dirClass = direction >= 0 ? "fwd" : "bwd";
+    const prevSlide = slides[prevIndex];
+    const nextSlide = slides[clamped];
+    const dir = clamped >= prevIndex ? 1 : -1;
+    const kind = options.instant ? "none" : resolveTransition(nextSlide);
+    const dur = TRANSITION_MS[kind] || 0;
 
-    // Cancel any in-flight transition cleanly so rapid key/click spam never breaks layout
-    transitionToken += 1;
-    const myToken = transitionToken;
-    snapAllToCurrent();
-
-    const leaving = slides[prevIndex];
-    const entering = slides[clamped];
-    const fx = fxOverride && VALID_FX.has(fxOverride) ? fxOverride : resolveEffect(entering);
+    // Rapid-key-press safety: clean up any in-flight transition immediately
+    transitionGen += 1;
+    const myGen = transitionGen;
+    window.clearTimeout(transitionTimer);
+    slides.forEach((s, i) => {
+      clearTransitionClasses(s);
+      if (i !== prevIndex && i !== clamped) s.classList.remove("is-active");
+    });
 
     currentIndex = clamped;
-    updateUI();
-    updateTransitionBadge(fx);
+    try { history.replaceState(null, "", `#${currentIndex + 1}`); } catch {}
+    updateChrome();
 
-    if (prevIndex === clamped || fx === "none" || prefersReduced()) {
-      snapAllToCurrent();
+    if (kind === "none" || dur === 0 || prevIndex === clamped) {
+      prevSlide.classList.remove("is-active");
+      nextSlide.classList.add("is-active");
       return;
     }
 
-    leaving.classList.remove("is-active");
-    leaving.classList.add("is-leaving", `t-${fx}-out-${dirClass}`);
-    entering.classList.remove("is-active");
-    entering.classList.add("is-entering", `t-${fx}-in-${dirClass}`);
+    triggerFxBurst(kind);
+    prevSlide.classList.remove("is-active");
+    prevSlide.classList.add("is-leaving");
+    nextSlide.classList.add("is-active", "is-entering");
 
-    if (fx === "particle") {
-      triggerParticleBurst(direction);
+    if (kind === "cube3d" || kind === "flip3d" || kind === "zoom3d") {
+      prevSlide.classList.add(`tr-${kind}-out-${dir > 0 ? "fwd" : "rev"}`);
+      nextSlide.classList.add(`tr-${kind}-in-${dir > 0 ? "fwd" : "rev"}`);
+    } else if (kind === "mask") {
+      prevSlide.classList.add("tr-mask-out");
+      nextSlide.classList.add(`tr-mask-in-${dir > 0 ? "fwd" : "rev"}`);
+    } else {
+      prevSlide.classList.add(`tr-${kind}-out`);
+      nextSlide.classList.add(`tr-${kind}-in`);
     }
 
-    const durationMs = fx === "slide" ? 580 : 720;
-    cleanupTimer = window.setTimeout(() => {
-      if (myToken !== transitionToken) return;
-      clearSlideFx(leaving);
-      clearSlideFx(entering);
-      entering.classList.add("is-active");
-      stopParticles();
-      cleanupTimer = null;
-    }, durationMs);
+    transitionTimer = window.setTimeout(() => {
+      if (myGen !== transitionGen) return;
+      clearTransitionClasses(prevSlide);
+      clearTransitionClasses(nextSlide);
+    }, dur + 40);
   }
 
-  // ---------- Overview ----------
+  // ---------- Progressive Reveal ([data-reveal-step]) ----------
+  function initReveals() {
+    slides.forEach((slide) => {
+      const steps = Array.from(slide.querySelectorAll("[data-reveal-step]"));
+      steps.sort((a, b) => Number(a.dataset.revealStep) - Number(b.dataset.revealStep));
+      steps.forEach((el) => {
+        if (isPrintMode) el.classList.add("is-revealed");
+        el.addEventListener("click", () => {
+          el.classList.toggle("is-revealed");
+        });
+      });
+    });
+  }
+
+  function revealNextStep() {
+    const active = slides[currentIndex];
+    if (!active) return false;
+    const steps = Array.from(active.querySelectorAll("[data-reveal-step]"))
+      .sort((a, b) => Number(a.dataset.revealStep) - Number(b.dataset.revealStep));
+    const nextHidden = steps.find((el) => !el.classList.contains("is-revealed"));
+    if (nextHidden) {
+      nextHidden.classList.add("is-revealed");
+      return true;
+    }
+    return false;
+  }
+
+  // ---------- Circular SVG Classroom Timer ----------
+  function initTimers() {
+    const widgets = document.querySelectorAll("[data-timer]");
+    const CIRC = 2 * Math.PI * 96; // r=96
+
+    widgets.forEach((widget) => {
+      const total = Math.max(5, Number(widget.dataset.timer) || 180);
+      let remaining = total;
+      let timerId = null;
+
+      widget.innerHTML = `
+        <div class="timer-ring-box">
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="timer-ring-bg" cx="110" cy="110" r="96"></circle>
+            <circle class="timer-ring-fg" cx="110" cy="110" r="96" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="0"></circle>
+          </svg>
+          <span class="timer-digits">00:00</span>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="timer-btn is-primary" data-timer-toggle>시작</button>
+          <button type="button" class="timer-btn" data-timer-reset>초기화</button>
+        </div>
+      `;
+
+      const fg = widget.querySelector(".timer-ring-fg");
+      const digits = widget.querySelector(".timer-digits");
+      const toggleBtn = widget.querySelector("[data-timer-toggle]");
+      const resetBtn = widget.querySelector("[data-timer-reset]");
+
+      function render() {
+        const m = Math.floor(remaining / 60);
+        const s = remaining % 60;
+        digits.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        const frac = 1 - remaining / total;
+        fg.style.strokeDashoffset = (CIRC * frac).toFixed(1);
+        fg.classList.toggle("is-urgent", remaining <= Math.min(30, total * 0.2));
+      }
+
+      function stop() {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+        toggleBtn.textContent = "시작";
+      }
+
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (timerId) {
+          stop();
+        } else {
+          if (remaining <= 0) remaining = total;
+          toggleBtn.textContent = "일시정지";
+          timerId = window.setInterval(() => {
+            remaining = Math.max(0, remaining - 1);
+            render();
+            if (remaining === 0) stop();
+          }, 1000);
+        }
+      });
+
+      resetBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stop();
+        remaining = total;
+        render();
+      });
+
+      render();
+    });
+  }
+
+  // ---------- Overview & Teacher Notes ----------
   function buildOverview() {
-    if (!overviewGrid) return;
     overviewGrid.innerHTML = slides
       .map((slide, idx) => {
-        const title = slide.dataset.title || `슬라이드 ${idx + 1}`;
-        const fx = slide.dataset.transition || "morph";
-        const fxLabel = FX_LABELS[fx] || fx;
-        return `<button type="button" class="overview-tile${idx === currentIndex ? " is-current" : ""}" data-slide-index="${idx}">
-          <div class="overview-tile-meta">
-            <span>${pad2(idx + 1)} / ${pad2(slides.length)}</span>
-            <span>${fxLabel}</span>
-          </div>
-          <div class="overview-tile-title">${title}</div>
-        </button>`;
+        const titleEl = slide.querySelector(".slide-title, .cover-title, .divider-title");
+        const title = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : `슬라이드 ${idx + 1}`;
+        const tr = slide.dataset.transition || "morph";
+        return `
+          <button type="button" class="overview-item" data-ov-idx="${idx}">
+            <span class="ov-meta">${String(idx + 1).padStart(2, "0")} · ${tr}</span>
+            <span class="ov-title">${title}</span>
+          </button>
+        `;
       })
       .join("");
-    overviewGrid.querySelectorAll(".overview-tile").forEach((tile) => {
-      tile.addEventListener("click", () => {
-        const idx = Number(tile.dataset.slideIndex);
-        closeOverview();
+    overviewGrid.querySelectorAll("[data-ov-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.ovIdx);
+        overviewOverlay.hidden = true;
         goToSlide(idx);
       });
     });
   }
 
-  function openOverview() {
-    if (!overviewOverlay) return;
-    lastOverviewFocus = document.activeElement;
-    buildOverview();
-    overviewOverlay.hidden = false;
-    overviewBtn?.setAttribute("aria-expanded", "true");
-    window.requestAnimationFrame(() => overviewCloseBtn?.focus());
+  function updateOverviewHighlight() {
+    overviewGrid.querySelectorAll(".overview-item").forEach((el, i) => {
+      el.classList.toggle("is-current", i === currentIndex);
+    });
   }
 
-  function closeOverview() {
-    if (!overviewOverlay || overviewOverlay.hidden) return;
-    overviewOverlay.hidden = true;
-    overviewBtn?.setAttribute("aria-expanded", "false");
-    if (lastOverviewFocus && typeof lastOverviewFocus.focus === "function") {
-      lastOverviewFocus.focus();
-    }
+  function updateNotes() {
+    const active = slides[currentIndex];
+    const note = active?.querySelector(".speaker-notes, aside.notes")?.textContent?.trim()
+      || active?.dataset.note
+      || "이 슬라이드에 등록된 교사 메모가 없습니다.";
+    notesBody.textContent = note;
   }
 
-  // ---------- Notes & Fullscreen ----------
+  function toggleOverview() {
+    overviewOverlay.hidden = !overviewOverlay.hidden;
+    if (!overviewOverlay.hidden) notesDrawer.hidden = true;
+  }
+
   function toggleNotes() {
-    if (!notesDrawer) return;
-    const willOpen = notesDrawer.hidden;
-    notesDrawer.hidden = !willOpen;
-    notesBtn?.setAttribute("aria-expanded", String(willOpen));
+    notesDrawer.hidden = !notesDrawer.hidden;
+    if (!notesDrawer.hidden) overviewOverlay.hidden = true;
   }
 
   function toggleFullscreen() {
@@ -402,57 +740,112 @@
     }
   }
 
-  // ---------- Bind Events ----------
-  prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
-  nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
-  overviewBtn?.addEventListener("click", () =>
-    overviewOverlay?.hidden ? openOverview() : closeOverview()
-  );
-  overviewCloseBtn?.addEventListener("click", closeOverview);
-  notesBtn?.addEventListener("click", toggleNotes);
-  printDeckBtn?.addEventListener("click", () => window.print());
-  fullscreenBtn?.addEventListener("click", toggleFullscreen);
-  deckThemeBtn?.addEventListener("click", () => {
-    const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-  });
+  // ---------- Debug Overflow Detector (?debug=1) ----------
+  function runDebugAudit() {
+    const issues = [];
+    const savedIndex = currentIndex;
+    const prevVisibility = slides.map((s) => s.style.visibility);
+    const prevOpacity = slides.map((s) => s.style.opacity);
+    const prevDisplay = slides.map((s) => s.style.display);
 
-  if (transitionSelect) {
-    transitionSelect.value = transitionMode;
-    transitionSelect.addEventListener("change", () => {
-      saveTransitionMode(transitionSelect.value);
-      // Preview the chosen transition immediately on the current slide if valid
-      const nextIdx = currentIndex < slides.length - 1 ? currentIndex + 1 : 0;
-      goToSlide(nextIdx, resolveEffect(slides[nextIdx]));
+    slides.forEach((slide, idx) => {
+      slide.style.visibility = "visible";
+      slide.style.opacity = "1";
+      slide.style.display = "flex";
+
+      const stageRect = slide.getBoundingClientRect();
+      const slideNum = idx + 1;
+
+      if (slide.scrollHeight > slide.clientHeight + 2) {
+        issues.push({ slide: slideNum, type: "slide-overflow-y", detail: `${slide.scrollHeight} > ${slide.clientHeight}` });
+      }
+      if (slide.scrollWidth > slide.clientWidth + 2) {
+        issues.push({ slide: slideNum, type: "slide-overflow-x", detail: `${slide.scrollWidth} > ${slide.clientWidth}` });
+      }
+
+      const cards = slide.querySelectorAll(
+        ".glass-card, .card, .intent-card, .contrast-card, .spectrum-card, .diagram-callout, .summary-row, .bridge-panel, .dialogue-prompt-card, .timer-widget"
+      );
+      cards.forEach((card, cIdx) => {
+        if (card.scrollHeight > card.clientHeight + 2) {
+          issues.push({
+            slide: slideNum,
+            type: "card-overflow-y",
+            detail: `${card.className.split(" ")[0]}#${cIdx}: ${card.scrollHeight} > ${card.clientHeight}`,
+          });
+        }
+        const r = card.getBoundingClientRect();
+        if (
+          r.right > stageRect.right + 4 ||
+          r.bottom > stageRect.bottom + 4 ||
+          r.left < stageRect.left - 4 ||
+          r.top < stageRect.top - 4
+        ) {
+          issues.push({
+            slide: slideNum,
+            type: "stage-escape",
+            detail: `${card.className.split(" ")[0]}#${cIdx}`,
+          });
+        }
+      });
+
+      slide.style.visibility = prevVisibility[idx];
+      slide.style.opacity = prevOpacity[idx];
+      slide.style.display = prevDisplay[idx];
     });
+
+    window.__SLIDE_DEBUG_REPORT__ = {
+      slideCount: slides.length,
+      issueCount: issues.length,
+      issues,
+    };
+
+    const badge = document.createElement("div");
+    badge.className = `debug-badge${issues.length ? " has-error" : ""}`;
+    badge.textContent = issues.length
+      ? `DEBUG: 오버플로 ${issues.length}건 (콘솔 확인)`
+      : `DEBUG: 전 슬라이드(${slides.length}장) 짤림 0건 ✓`;
+    bodyEl.appendChild(badge);
+
+    if (issues.length) console.warn("[SLIDE DEBUG] Overflow/Boundary issues:", issues);
+    else console.info("[SLIDE DEBUG] All slides passed 1600x900 boundary audit.", window.__SLIDE_DEBUG_REPORT__);
+
+    currentIndex = savedIndex;
   }
 
-  // Optional showcase demo buttons inside slides
-  document.querySelectorAll("[data-demo-fx]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const fx = btn.dataset.demoFx;
-      if (!fx || !VALID_FX.has(fx)) return;
-      saveTransitionMode(fx);
-      const nextIdx = (currentIndex + 1) % slides.length;
-      goToSlide(nextIdx, fx);
-    });
+  // ---------- Event Bindings ----------
+  hudPrev?.addEventListener("click", () => goToSlide(currentIndex - 1));
+  hudNext?.addEventListener("click", () => goToSlide(currentIndex + 1));
+  hudTransition?.addEventListener("change", () => {
+    const val = hudTransition.value;
+    forcedTransition = val === "auto" ? "" : val;
+  });
+  hudOverview?.addEventListener("click", toggleOverview);
+  closeOverview?.addEventListener("click", () => { overviewOverlay.hidden = true; });
+  hudNotes?.addEventListener("click", toggleNotes);
+  closeNotes?.addEventListener("click", () => { notesDrawer.hidden = true; });
+  hudTheme?.addEventListener("click", () => {
+    applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  hudFullscreen?.addEventListener("click", toggleFullscreen);
+  hudLite?.addEventListener("click", () => applyLiteMode(!liteMode));
+  hudPrint?.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("print", "1");
+    window.location.href = url.toString();
   });
 
-  // Keyboard shortcuts
   window.addEventListener("keydown", (e) => {
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    if (isPrintMode) return;
+    const tag = document.activeElement?.tagName || "";
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
 
     if (e.key === "Escape") {
-      if (overviewOverlay && !overviewOverlay.hidden) {
-        closeOverview();
-        return;
-      }
-      if (notesDrawer && !notesDrawer.hidden) {
-        toggleNotes();
-      }
+      overviewOverlay.hidden = true;
+      notesDrawer.hidden = true;
       return;
     }
-    if (overviewOverlay && !overviewOverlay.hidden) return;
+    if (!overviewOverlay.hidden) return;
 
     switch (e.key) {
       case "ArrowRight":
@@ -463,7 +856,6 @@
         break;
       case "ArrowLeft":
       case "PageUp":
-      case "Backspace":
         e.preventDefault();
         goToSlide(currentIndex - 1);
         break;
@@ -475,88 +867,87 @@
         e.preventDefault();
         goToSlide(slides.length - 1);
         break;
+      case "r":
+      case "R":
+        e.preventDefault();
+        revealNextStep();
+        break;
       case "o":
       case "O":
-      case "g":
-      case "G":
         e.preventDefault();
-        openOverview();
+        toggleOverview();
         break;
       case "n":
       case "N":
         e.preventDefault();
         toggleNotes();
         break;
+      case "t":
+      case "T":
+        e.preventDefault();
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        break;
       case "f":
       case "F":
         e.preventDefault();
         toggleFullscreen();
         break;
-      case "t":
-      case "T":
+      case "h":
+      case "H":
         e.preventDefault();
-        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        toggleHudManual();
         break;
       default:
         break;
     }
   });
 
-  // Touch swipe navigation
-  let touchStartX = 0;
-  let touchStartY = 0;
-  viewport?.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    },
-    { passive: true }
-  );
-  viewport?.addEventListener(
-    "touchend",
-    (e) => {
-      if (e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) goToSlide(currentIndex + 1);
-        else goToSlide(currentIndex - 1);
-      }
-    },
-    { passive: true }
-  );
-
-  // Stop particle animation cleanly before printing
-  window.addEventListener("beforeprint", () => {
-    snapAllToCurrent();
-  });
+  // Touch Swipe
+  let touchStartX = null;
+  stageViewport.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0]?.clientX ?? null;
+  }, { passive: true });
+  stageViewport.addEventListener("touchend", (e) => {
+    if (touchStartX === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 50) {
+      goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+    }
+  }, { passive: true });
 
   // ---------- Boot ----------
   initTheme();
-  prepareRevealItems();
+  applyLiteMode(liteMode, false);
+  initReveals();
+  initTimers();
+  buildOverview();
 
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const startSlide = Number(params.get("s"));
-    if (Number.isInteger(startSlide) && startSlide >= 1 && startSlide <= slides.length) {
-      currentIndex = startSlide - 1;
+  if (isPrintMode) {
+    htmlEl.classList.add("is-print");
+    slides.forEach((s) => s.classList.add("is-active"));
+    window.setTimeout(() => {
+      if (params.get("autoprint") === "1") window.print();
+    }, 350);
+  } else {
+    updateStageScale();
+    initAmbientCanvas();
+    const hashNum = Number(window.location.hash.replace("#", ""));
+    const startIdx = Number.isInteger(hashNum) && hashNum >= 1 && hashNum <= slides.length ? hashNum - 1 : 0;
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === startIdx));
+    currentIndex = startIdx;
+    updateChrome();
+    if (isDebugMode) {
+      window.setTimeout(runDebugAudit, 250);
     }
-  } catch {
-    // ignore
   }
 
-  snapAllToCurrent();
-  updateUI();
-  updateTransitionBadge();
-
-  try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("print") === "1") {
-      window.setTimeout(() => window.print(), 450);
-    }
-  } catch {
-    // ignore
-  }
+  // Expose minimal API for automation/verification
+  window.__SLIDE_DECK__ = {
+    count: slides.length,
+    getIndex: () => currentIndex,
+    goTo: (i, opts) => goToSlide(i, opts),
+    runDebugAudit,
+    toggleHud: toggleHudManual,
+  };
 })();

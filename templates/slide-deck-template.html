@@ -3,199 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!--
-    [새 발표자료 작성 안내]
-    1. 이 파일을 lessons/<단원-폴더명>/index.html 로 복사하세요.
-    2. lessons/<단원-폴더명>/index.html 로 옮긴 뒤에는 아래 경로를 수정하세요:
-       - ../assets/css/slides.css  ->  ../../assets/css/slides.css
-       - ../assets/js/slides.js    ->  ../../assets/js/slides.js
-       - ../index.html             ->  ../../index.html
-    3. 각 <section class="slide"> 에 data-transition 값을 지정할 수 있습니다.
-       가능한 값: morph | cube3d | flip3d | mask | iris | particle | slide | none
-    4. data/lessons.json 에 새 항목을 추가하면 포털 카드가 자동으로 생성됩니다.
-  -->
   <title>수업 제목을 입력하세요 — 과학 수업 발표자료실</title>
+  <!-- lessons/<slug>/index.html로 복사할 때 ../assets/ → ../../assets/ 로 변경하세요 (pages_tool.py add-lesson은 자동 보정) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="../assets/css/slides.css">
 </head>
-<body>
-  <div class="progress-track" aria-hidden="true">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
+<body data-subject="general" data-home="../index.html">
 
-  <div class="deck-shell">
-    <header class="deck-topbar">
-      <div class="topbar-left">
-        <a class="deck-back-link" href="../index.html">← 포털로</a>
-        <span class="deck-title-bar">수업 제목을 입력하세요 (템플릿)</span>
-      </div>
-      <div class="topbar-right">
-        <span class="transition-badge" id="transitionBadge" aria-live="polite">모프</span>
-        <label class="sr-only" for="transitionSelect">전환 효과 선택</label>
-        <select class="ctrl-select" id="transitionSelect" aria-label="슬라이드 전환 효과 선택">
-          <option value="auto">전환: 자동(슬라이드별)</option>
-          <option value="morph">전환: 모프</option>
-          <option value="cube3d">전환: 3D 큐브</option>
-          <option value="flip3d">전환: 3D 플립</option>
-          <option value="mask">전환: 마스크 리빌</option>
-          <option value="iris">전환: 렌즈 아이리스</option>
-          <option value="particle">전환: 파티클 버스트</option>
-          <option value="slide">전환: 공간 슬라이드</option>
-          <option value="none">전환: 즉시 전환</option>
-        </select>
-        <button type="button" class="ctrl-btn" id="deckThemeBtn" aria-label="라이트 모드로 전환">라이트</button>
-      </div>
-    </header>
-
-    <main class="deck-stage" aria-label="16:9 슬라이드 뷰어">
-      <div class="slides-viewport">
-
-        <!-- 슬라이드 1: 표지 -->
-        <section class="slide slide-cover is-active" data-title="표지" data-transition="morph">
-          <div class="slide-header" style="border-color: rgba(255,255,255,0.18);">
-            <span class="slide-kicker">UNIT · 단원명</span>
-            <span class="slide-num-tag" style="color:#cbd5e1;">01 / 04</span>
-          </div>
-          <div class="slide-body">
-            <div class="cover-badge-row">
-              <span class="cover-tag">중1 · 과학</span>
-            </div>
-            <h1>여기에 수업 제목을<br>입력하세요</h1>
-            <p class="slide-lead">핵심 학습 목표나 수업 한 줄 소개를 작성합니다.</p>
-          </div>
-          <div class="slide-footer">
-            <span>과학 수업 발표자료실</span>
-            <span>← / → · Space · O(개요) · F(전체화면) · N(메모)</span>
-          </div>
-          <aside class="slide-notes">표지 슬라이드 교사용 메모를 작성하세요.</aside>
-        </section>
-
-        <!-- 슬라이드 2: 2단 비교 -->
-        <section class="slide" data-title="핵심 개념 비교" data-transition="cube3d">
-          <div class="slide-header">
-            <span class="slide-kicker">01 · CONCEPT</span>
-            <span class="slide-num-tag">02 / 04</span>
-          </div>
-          <div class="slide-body">
-            <h2>핵심 개념 제목을 입력하세요</h2>
-            <div class="cols-2">
-              <div class="panel-box accent-left">
-                <h3>항목 A</h3>
-                <ul class="slide-list">
-                  <li>핵심 설명 첫 번째</li>
-                  <li>핵심 설명 두 번째</li>
-                </ul>
-              </div>
-              <div class="panel-box teal-left">
-                <h3>항목 B</h3>
-                <ul class="slide-list">
-                  <li>비교 설명 첫 번째</li>
-                  <li>비교 설명 두 번째</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="slide-footer">
-            <span>단원명</span>
-            <span>핵심 개념 정리</span>
-          </div>
-          <aside class="slide-notes">2번 슬라이드 교사용 메모</aside>
-        </section>
-
-        <!-- 슬라이드 3: 탐구 질문 -->
-        <section class="slide" data-title="탐구 질문" data-transition="mask">
-          <div class="slide-header">
-            <span class="slide-kicker">02 · INQUIRY</span>
-            <span class="slide-num-tag">03 / 04</span>
-          </div>
-          <div class="slide-body">
-            <h2>함께 생각해 볼 탐구 질문</h2>
-            <div class="panel-box warn-left">
-              <h3>질문</h3>
-              <p style="margin:0;">학생들과 토의할 핵심 발문을 작성하세요.</p>
-            </div>
-            <p class="slide-lead">모둠 토의 안내 문구를 여기에 적습니다.</p>
-          </div>
-          <div class="slide-footer">
-            <span>단원명</span>
-            <span>토의 · 탐구</span>
-          </div>
-          <aside class="slide-notes">3번 슬라이드 교사용 메모</aside>
-        </section>
-
-        <!-- 슬라이드 4: 정리 -->
-        <section class="slide" data-title="수업 정리" data-transition="iris">
-          <div class="slide-header">
-            <span class="slide-kicker">03 · SUMMARY</span>
-            <span class="slide-num-tag">04 / 04</span>
-          </div>
-          <div class="slide-body">
-            <h2>오늘 배운 내용 정리</h2>
-            <div class="panel-box accent-left">
-              <ul class="slide-list">
-                <li>정리 포인트 1</li>
-                <li>정리 포인트 2</li>
-                <li>다음 차시 예고</li>
-              </ul>
-            </div>
-          </div>
-          <div class="slide-footer">
-            <span>단원명</span>
-            <span>수업 마무리</span>
-          </div>
-          <aside class="slide-notes">4번 슬라이드 교사용 메모</aside>
-        </section>
-
-      </div>
-    </main>
-
-    <div class="notes-drawer" id="notesDrawer" hidden>
-      <strong>교사용 메모</strong>
-      <span id="notesContent"></span>
+  <!-- 01. 표지 (morph) -->
+  <section class="slide arch-cover is-active" data-transition="morph" data-note="표지 슬라이드 메모를 입력하세요.">
+    <svg class="cover-orbit-svg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+      <g class="cover-orbit-spin">
+        <ellipse cx="300" cy="300" rx="250" ry="96" transform="rotate(-24 300 300)" stroke="rgba(90,176,255,0.42)" stroke-width="2"/>
+        <ellipse cx="300" cy="300" rx="205" ry="78" transform="rotate(34 300 300)" stroke="rgba(46,230,197,0.40)" stroke-width="1.8"/>
+      </g>
+      <circle cx="300" cy="300" r="11" fill="#fbbf24"/>
+    </svg>
+    <div class="slide-meta-row" data-stagger style="--stagger-i:0">
+      <span class="badge-pill">학년 · 과목</span>
+      <span class="slide-num-pill">01 / 10</span>
     </div>
-
-    <footer class="deck-controls" aria-label="슬라이드 제어 도구">
-      <div class="controls-group">
-        <button type="button" class="ctrl-btn" id="prevSlideBtn" aria-label="이전 슬라이드">
-          <span>←</span><span class="ctrl-label">이전</span>
-        </button>
-        <span class="slide-counter" id="slideCounter" aria-live="polite">01 / 04</span>
-        <button type="button" class="ctrl-btn" id="nextSlideBtn" aria-label="다음 슬라이드">
-          <span class="ctrl-label">다음</span><span>→</span>
-        </button>
-      </div>
-
-      <div class="controls-group">
-        <button type="button" class="ctrl-btn" id="overviewBtn" aria-expanded="false" aria-controls="overviewOverlay">
-          <span>개요</span><span class="ctrl-label">(O)</span>
-        </button>
-        <button type="button" class="ctrl-btn" id="notesBtn" aria-expanded="false" aria-controls="notesDrawer">
-          <span>메모</span><span class="ctrl-label">(N)</span>
-        </button>
-        <button type="button" class="ctrl-btn" id="printDeckBtn">
-          <span>인쇄·PDF</span>
-        </button>
-        <button type="button" class="ctrl-btn" id="fullscreenBtn">
-          <span>전체화면</span><span class="ctrl-label">(F)</span>
-        </button>
-      </div>
-    </footer>
-  </div>
-
-  <div
-    class="overview-overlay"
-    id="overviewOverlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="overviewHeading"
-    hidden
-  >
-    <div class="overview-header">
-      <h2 id="overviewHeading">전체 슬라이드 개요</h2>
-      <button type="button" class="ctrl-btn" id="overviewCloseBtn">닫기 (Esc)</button>
+    <div class="cover-main">
+      <h1 class="cover-title" data-stagger style="--stagger-i:1">수업 제목을 입력하세요</h1>
+      <p class="cover-lead" data-stagger style="--stagger-i:2">이곳에 수업 한 줄 요약을 입력하세요.</p>
     </div>
-    <div class="overview-grid" id="overviewGrid"></div>
-  </div>
+    <div class="slide-foot">
+      <span>과학 수업 발표자료실 · v2.0 5구간 마스터 템플릿</span>
+      <span>← / → 이동 · H HUD</span>
+    </div>
+  </section>
+
+  <!-- 02. ①구간 표지 (zoom3d) -->
+  <section class="slide arch-divider" data-transition="zoom3d">
+    <div class="divider-ghost-num" aria-hidden="true">01</div>
+    <div class="slide-meta-row">
+      <span class="badge-pill is-amber">STAGE 01 · 개념 탄생 배경</span>
+      <span class="slide-num-pill">02 / 10</span>
+    </div>
+    <div class="divider-center">
+      <h2 class="divider-title">왜 이 개념이<br><span class="grad-text">태어났을까?</span></h2>
+      <p class="divider-desc">환경적 압력과 과학자의 호기심을 각각 살펴봅니다.</p>
+    </div>
+    <div class="stage-roadmap">
+      <div class="roadmap-step is-current"><span class="rm-idx">01</span><span>탄생 배경</span></div>
+      <div class="roadmap-step"><span class="rm-idx">02</span><span>핵심 개념</span></div>
+      <div class="roadmap-step"><span class="rm-idx">03</span><span>역할 실천</span></div>
+      <div class="roadmap-step"><span class="rm-idx">04</span><span>대화 토픽</span></div>
+      <div class="roadmap-step"><span class="rm-idx">05</span><span>미래 의도</span></div>
+    </div>
+  </section>
+
+  <!-- 03. ① 과학자의 의도 카드 (iris) -->
+  <section class="slide arch-intent" data-transition="iris">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">01 · 압력과 의도</span>
+        <span class="slide-num-pill">03 / 10</span>
+      </div>
+      <h2 class="slide-title">환경적 압력 vs 과학자의 의도</h2>
+    </div>
+    <div class="slide-body">
+      <div class="intent-stage">
+        <div class="intent-card is-pressure">
+          <div><span class="badge-pill is-amber">환경적 압력</span><h3 class="intent-card-title" style="margin-top:16px;">시대적 요구 요약</h3></div>
+          <p class="intent-card-desc">당시 사회가 해결해야 했던 문제나 환경적 배경을 2~3줄로 작성합니다.</p>
+          <div class="intent-meter-row">
+            <span class="intent-meter-label">압력 강도</span>
+            <div class="intent-meter-track"><div class="intent-meter-fill" data-level="mid"></div></div>
+            <span class="intent-meter-value">중</span>
+          </div>
+        </div>
+        <div class="intent-arrow-core"><div class="intent-arrow-badge">→</div></div>
+        <div class="intent-card is-curiosity">
+          <div><span class="badge-pill">과학자의 의도</span><h3 class="intent-card-title" style="margin-top:16px;">순수한 질문·호기심</h3></div>
+          <p class="intent-card-desc">과학자가 무엇을 궁금해하거나 이루고 싶었는지 2~3줄로 작성합니다.</p>
+          <div class="intent-meter-row">
+            <span class="intent-meter-label">의도 강도</span>
+            <div class="intent-meter-track"><div class="intent-meter-fill" data-level="high"></div></div>
+            <span class="intent-meter-value">강</span>
+          </div>
+        </div>
+      </div>
+      <div class="evidence-strip">
+        <span class="badge-pill is-teal">교육적 추정 안내</span>
+        <span>수업 이해를 돕기 위한 교육적 추정이며, 교과서 p.? 내용을 함께 확인하세요.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. ② 핵심 개념 1 (morph) -->
+  <section class="slide arch-diagram" data-transition="morph">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">02 · 핵심 개념 ①</span>
+        <span class="slide-num-pill">04 / 10</span>
+      </div>
+      <h2 class="slide-title">핵심 개념 1: <span class="grad-text">이름과 원리</span></h2>
+    </div>
+    <div class="slide-body">
+      <div class="diagram-grid">
+        <div class="diagram-canvas">
+          <svg viewBox="0 0 800 480" fill="none" role="img" aria-label="핵심 개념 도식 자리표시자">
+            <circle cx="400" cy="240" r="140" stroke="rgba(90,176,255,0.45)" stroke-width="3" stroke-dasharray="10 10"/>
+            <path class="svg-draw" d="M 160 320 Q 400 80 640 320" stroke="#2ee6c5" stroke-width="6" stroke-linecap="round"/>
+            <text x="400" y="250" text-anchor="middle" fill="#c5d4ee" font-size="28" font-weight="800">SVG 도식 영역</text>
+          </svg>
+        </div>
+        <div class="diagram-callouts">
+          <div class="diagram-callout"><span class="diagram-callout-num">POINT 01</span><h3>정의</h3><p>개념의 뜻을 한 줄로 명확하게 적습니다.</p></div>
+          <div class="diagram-callout"><span class="diagram-callout-num">POINT 02</span><h3>원리</h3><p>현상이 일어나는 이유를 짧게 적습니다.</p></div>
+          <div class="diagram-callout"><span class="diagram-callout-num">POINT 03</span><h3>예시</h3><p>교과서 p.?의 대표 사례를 연결합니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. ② 핵심 개념 2 — 오개념 대비 (flip3d) -->
+  <section class="slide arch-contrast" data-transition="flip3d">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">02 · 핵심 개념 ② · 오개념 점검</span>
+        <span class="slide-num-pill">05 / 10</span>
+      </div>
+      <h2 class="slide-title">흔한 직관 <span class="glow-text">VS</span> 과학적 해석</h2>
+    </div>
+    <div class="slide-body">
+      <div class="contrast-stage">
+        <div class="contrast-card is-myth">
+          <span class="badge-pill is-danger">흔한 직관</span>
+          <p class="contrast-quote">학생들이 자주 떠올리는 오개념을 한 문장으로 적습니다.</p>
+          <p class="contrast-body">왜 그렇게 생각하기 쉬운지 짧게 짚어 줍니다.</p>
+          <div class="contrast-note">반례·질문 힌트</div>
+        </div>
+        <div class="contrast-vs-core"><div class="contrast-vs-badge">VS</div></div>
+        <div class="contrast-card is-science">
+          <span class="badge-pill is-teal">과학적 해석</span>
+          <p class="contrast-quote">교과서 근거에 기반한 과학 개념을 적습니다.</p>
+          <p class="contrast-body">핵심 원리와 근거를 간결하게 정리합니다.</p>
+          <div class="contrast-note">교과서 p.? 참고</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. ② 핵심 개념 3 — 관찰 표 (cube3d) -->
+  <section class="slide" data-transition="cube3d">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">02 · 자료 · 관찰 표</span>
+        <span class="slide-num-pill">06 / 10</span>
+      </div>
+      <h2 class="slide-title">핵심 자료 비교</h2>
+    </div>
+    <div class="slide-body">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>구분</th><th>조건</th><th>결과</th><th>해석</th></tr></thead>
+          <tbody>
+            <tr><td><strong>사례 A</strong></td><td>조건 1</td><td>결과 1</td><td>핵심 의미 1</td></tr>
+            <tr><td><strong>사례 B</strong></td><td>조건 2</td><td>결과 2</td><td>핵심 의미 2</td></tr>
+            <tr><td><strong>사례 C</strong></td><td>조건 3</td><td>결과 3</td><td>핵심 의미 3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. ③구간 표지 (particle) -->
+  <section class="slide arch-divider" data-transition="particle">
+    <div class="divider-ghost-num" aria-hidden="true">03</div>
+    <div class="slide-meta-row">
+      <span class="badge-pill is-teal">STAGE 03 · 수준·역할별 실천</span>
+      <span class="slide-num-pill">07 / 10</span>
+    </div>
+    <div class="divider-center">
+      <h2 class="divider-title">배운 개념을<br><span class="grad-text">삶과 연결하기</span></h2>
+      <p class="divider-desc">현재 학생 → 향후 일반인(시민) → 전문가의 3단계로 확장해 봅니다.</p>
+    </div>
+    <div class="stage-roadmap">
+      <div class="roadmap-step"><span class="rm-idx">01</span><span>탄생 배경</span></div>
+      <div class="roadmap-step"><span class="rm-idx">02</span><span>핵심 개념</span></div>
+      <div class="roadmap-step is-current"><span class="rm-idx">03</span><span>역할 실천</span></div>
+      <div class="roadmap-step"><span class="rm-idx">04</span><span>대화 토픽</span></div>
+      <div class="roadmap-step"><span class="rm-idx">05</span><span>미래 의도</span></div>
+    </div>
+  </section>
+
+  <!-- 08. ③ 3단 역할 실천 스펙트럼 (zoom3d) -->
+  <section class="slide arch-spectrum" data-transition="zoom3d">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">03 · 성장 경로 실천</span>
+        <span class="slide-num-pill">08 / 10</span>
+      </div>
+      <h2 class="slide-title">현재 학생 → 향후 일반인 → 전문가</h2>
+    </div>
+    <div class="slide-body">
+      <div class="spectrum-grid">
+        <article class="spectrum-card is-tier-1">
+          <div><span class="badge-pill is-teal">STEP 01</span><h3 class="spectrum-role" style="margin-top:14px;">현재 학생</h3></div>
+          <ul class="spectrum-list"><li>교실·일상에서 실천할 활동 1</li><li>관찰·탐구 활동 2</li></ul>
+          <span class="spectrum-tag">CLASSROOM</span>
+        </article>
+        <article class="spectrum-card is-tier-2">
+          <div><span class="badge-pill">STEP 02</span><h3 class="spectrum-role" style="margin-top:14px;">향후 일반인(시민)</h3></div>
+          <ul class="spectrum-list"><li>과학적 소양으로 판단할 일 1</li><li>사회 문제에 참여할 일 2</li></ul>
+          <span class="spectrum-tag">CITIZEN</span>
+        </article>
+        <article class="spectrum-card is-tier-3">
+          <div><span class="badge-pill is-amber">STEP 03</span><h3 class="spectrum-role" style="margin-top:14px;">전문가</h3></div>
+          <ul class="spectrum-list"><li>관련 분야 연구·기술 개발 1</li><li>사회적 난제 해결 2</li></ul>
+          <span class="spectrum-tag">EXPERT</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. ④ 의도 발휘 대화 토픽 (mask) -->
+  <section class="slide arch-dialogue" data-transition="mask">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">04 · 의도 발휘 대화</span>
+        <span class="slide-num-pill">09 / 10</span>
+      </div>
+      <h2 class="slide-title">생각을 나누는 대화 시간</h2>
+    </div>
+    <div class="slide-body">
+      <div class="dialogue-layout">
+        <div class="dialogue-main">
+          <div class="dialogue-prompt-card">
+            <span class="badge-pill is-amber">대화 토픽</span>
+            <p class="dialogue-question">오늘 배운 개념을 바탕으로,<br>학생이 자신의 의도를 세울 발문을 적으세요.</p>
+            <p class="dialogue-sub">정답이 없는 대화입니다. 짝·모둠과 자유롭게 이야기를 나눠 보세요.</p>
+          </div>
+          <div class="reveal-stack">
+            <div class="hint-card" data-reveal-step="1"><span class="hint-badge">R · 힌트 1</span><span>교사가 건넬 첫 번째 도움 질문을 적으세요.</span></div>
+            <div class="hint-card" data-reveal-step="2"><span class="hint-badge">R · 힌트 2</span><span>두 번째 확장 질문을 적으세요.</span></div>
+          </div>
+        </div>
+        <div class="timer-widget" data-timer="180"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ⑤ 정리 & E1 미래 의도 기록 브릿지 (iris) -->
+  <section class="slide arch-bridge" data-transition="iris">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">05 · 정리 및 미래 의도 기록</span>
+        <span class="slide-num-pill">10 / 10</span>
+      </div>
+      <h2 class="slide-title">오늘의 정리 &amp; <span class="grad-text">E1 기록</span></h2>
+    </div>
+    <div class="slide-body">
+      <div class="bridge-grid">
+        <div class="summary-stack">
+          <div class="summary-row"><div class="summary-num">01</div><div><h3>탄생 배경 요약</h3><p>환경적 압력과 과학자의 의도를 한 줄로 정리합니다.</p></div></div>
+          <div class="summary-row"><div class="summary-num">02</div><div><h3>핵심 개념 요약</h3><p>오늘 배운 가장 중요한 원리 한 줄을 적습니다.</p></div></div>
+          <div class="summary-row"><div class="summary-num">03</div><div><h3>역할 실천 요약</h3><p>오늘부터 내가 해볼 작은 실천 한 가지를 적습니다.</p></div></div>
+        </div>
+        <div class="bridge-panel">
+          <div>
+            <span class="badge-pill is-amber">학습지 영역 5 · E1 미래 의도 기록란</span>
+            <h3 style="margin:18px 0 10px;font-size:32px;font-weight:900;">말하지 못한 생각도<br>나의 기록으로 남겨요</h3>
+            <p style="margin:0;font-size:20px;color:var(--ink-2);">발언하지 못한 학생도 학습지 마지막 칸에 자신의 의도를 적어 마무리합니다.</p>
+          </div>
+          <div class="bridge-prompt-box">“오늘 배운 ○○을(를) 바탕으로, 나는 앞으로 ○○하는 일에 도전하고 싶다.”</div>
+          <span style="font-size:16px;font-weight:700;color:var(--accent-3);">→ 학습지 E1 칸에 작성</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script src="../assets/js/slides.js"></script>
 </body>

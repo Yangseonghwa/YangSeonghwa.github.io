@@ -3,11 +3,11 @@
 마지막 갱신: 2026-12-26 by gemini
 
 ## 목적
-중학교 과학 교사가 교실 스크린에서 별도 프로그램 없이 바로 발표하고 전 슬라이드를 PDF로 배포할 수 있는 **16:9 슬라이드 덱 배포 포털 및 뷰어**를 제공합니다.
+중·고등 과학 교사가 교실 스크린에서 별도 프로그램 없이 바로 발표하고 전 슬라이드를 PDF로 배포할 수 있는 **1600×900 풀스크린 16:9 슬라이드 덱 배포 포털 및 뷰어(v3.0)**를 제공합니다.
 
 ## 현재 상태
-- 포털(`index.html`), 16:9 발표 뷰어(`assets/css/slides.css`, `assets/js/slides.js`), 카탈로그(`data/lessons.json`), 예시 발표자료(`lessons/example-guide/index.html`, 8장 전환 쇼케이스), 제작 템플릿(`templates/slide-deck-template.html`)으로 전면 재설계되었습니다.
-- 옛 수업 자료·시뮬레이션·게임 파일은 삭제된 상태를 유지하며, 현재는 사용법·전환 쇼케이스 예시 1개와 템플릿만 포함합니다.
+- v3.0 클린 재작성으로 `assets/css/slides.css`, `assets/js/slides.js`, 포털(`index.html`, `portal.css`, `portal.js`), 예시 쇼케이스(`lessons/example-guide/index.html`, 12장), 마스터 템플릿(`templates/slide-deck-template.html`, 10장), 규격서(`GUIDELINES.md`), `data/lessons.json`을 전면 재구축했습니다.
+- 상·하단 고정 바를 완전히 삭제하고 `100vw × 100dvh` 풀스크린 무대 + `1600×900` 비례 스케일링 + 자동 숨김 플로팅 HUD(`H`) + `?debug=1` 오버플로 감지기를 도입했습니다.
 - 외부 의존성은 Pretendard 웹폰트 CDN 하나만 유지합니다.
 
 ## 실행 방법
