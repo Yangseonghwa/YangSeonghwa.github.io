@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[예시] 수업 발표자료 구성 및 전환 효과 쇼케이스 — 과학 수업 발표자료실</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="deck-shell">
+    <header class="deck-topbar">
+      <div class="topbar-left">
+        <a class="deck-back-link" href="../../index.html">← 포털로</a>
+        <span class="deck-title-bar">[예시] 수업 발표자료 구성 및 전환 효과 쇼케이스</span>
+      </div>
+      <div class="topbar-right">
+        <span class="example-pill">예시 자료 · SAMPLE</span>
+        <span class="transition-badge" id="transitionBadge" aria-live="polite">모프</span>
+        <label class="sr-only" for="transitionSelect">전환 효과 선택</label>
+        <select class="ctrl-select" id="transitionSelect" aria-label="슬라이드 전환 효과 선택">
+          <option value="auto">전환: 자동(쇼케이스)</option>
+          <option value="morph">전환: 모프</option>
+          <option value="cube3d">전환: 3D 큐브</option>
+          <option value="flip3d">전환: 3D 플립</option>
+          <option value="mask">전환: 마스크 리빌</option>
+          <option value="iris">전환: 렌즈 아이리스</option>
+          <option value="particle">전환: 파티클 버스트</option>
+          <option value="slide">전환: 공간 슬라이드</option>
+          <option value="none">전환: 즉시 전환</option>
+        </select>
+        <button type="button" class="ctrl-btn" id="deckThemeBtn" aria-label="라이트 모드로 전환">라이트</button>
+      </div>
+    </header>
+
+    <main class="deck-stage" aria-label="16:9 슬라이드 뷰어">
+      <div class="slides-viewport">
+
+        <!-- Slide 1: Cover (morph) -->
+        <section class="slide slide-cover is-active" data-title="표지 — 예시 자료 및 쇼케이스 안내" data-transition="morph">
+          <svg class="cover-orb" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+            <ellipse cx="180" cy="180" rx="150" ry="58" transform="rotate(-26 180 180)" stroke="rgba(147,197,253,0.62)" stroke-width="1.6"/>
+            <ellipse cx="180" cy="180" rx="124" ry="46" transform="rotate(34 180 180)" stroke="rgba(94,234,212,0.56)" stroke-width="1.5"/>
+            <circle cx="180" cy="180" r="12" fill="#fde68a"/>
+            <circle cx="62" cy="240" r="6" fill="#93c5fd"/>
+            <circle cx="294" cy="122" r="5" fill="#5eead4"/>
+          </svg>
+          <div class="slide-header" style="border-color: rgba(255,255,255,0.18);">
+            <span class="slide-kicker">SCIENCE PRESENTATION DECK · SAMPLE</span>
+            <span class="slide-num-tag" style="color:#cbd5e1;">01 / 08</span>
+          </div>
+          <div class="slide-body">
+            <div class="cover-badge-row">
+              <span class="cover-tag cover-tag-example">예시 자료 (실제 수업 아님)</span>
+              <span class="cover-tag">공통 · 과학 · 7종 전환</span>
+            </div>
+            <h1>수업 발표자료 구성 및<br>전환 효과 쇼케이스</h1>
+            <p class="slide-lead">
+              이 덱은 방향키(→)를 누를 때마다 7가지 전환 효과를 순서대로 보여줍니다.
+              상단 선택 메뉴에서 원하는 전환으로 고정하거나, 빠르게 연타해도 깨지지 않는지 확인해 보세요.
+            </p>
+          </div>
+          <div class="slide-footer">
+            <span>과학 수업 발표자료실</span>
+            <span>← / → · Space · O(개요) · F(전체화면) · N(메모) · T(테마)</span>
+          </div>
+          <aside class="slide-notes">
+            수업 시작 전 F 키를 누르면 전체화면으로 전환됩니다. 이 자료는 사용법과 전환 효과를 보여주는 예시입니다.
+          </aside>
+        </section>
+
+        <!-- Slide 2: Controls (cube3d) -->
+        <section class="slide" data-title="교실 발표 단축키와 조작법" data-transition="cube3d">
+          <div class="slide-header">
+            <span class="slide-kicker">01 · VIEWER CONTROLS · 3D CUBE</span>
+            <span class="slide-num-tag">02 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>교실 스크린에서 바로 쓰는 조작법</h2>
+            <div class="cols-2">
+              <div class="panel-box accent-left">
+                <h3>슬라이드 이동</h3>
+                <ul class="slide-list">
+                  <li><span class="kbd-chip">→</span> / <span class="kbd-chip">Space</span> : 다음 슬라이드</li>
+                  <li><span class="kbd-chip">←</span> / <span class="kbd-chip">Backspace</span> : 이전 슬라이드</li>
+                  <li><span class="kbd-chip">Home</span> / <span class="kbd-chip">End</span> : 첫 장 · 마지막 장</li>
+                  <li>전자칠판·태블릿: 좌우 스와이프</li>
+                </ul>
+              </div>
+              <div class="panel-box warn-left">
+                <h3>수업 보조 기능</h3>
+                <ul class="slide-list">
+                  <li><span class="kbd-chip">O</span> 또는 <span class="kbd-chip">G</span> : 전체 슬라이드 개요</li>
+                  <li><span class="kbd-chip">F</span> : 전체화면 전환 / 해제</li>
+                  <li><span class="kbd-chip">N</span> : 교사용 메모 열기 · 닫기</li>
+                  <li><span class="kbd-chip">T</span> : 다크 · 라이트 테마 전환</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>[예시] 전환 효과: 3D 큐브 (cube3d)</span>
+            <span>1280×720 기준 제목 ≥ 36px · 본문 ≥ 20px</span>
+          </div>
+          <aside class="slide-notes">
+            이번 슬라이드는 3D 큐브 회전 전환으로 입장했습니다.
+          </aside>
+        </section>
+
+        <!-- Slide 3: Transition Showcase (mask) -->
+        <section class="slide" data-title="전환 효과 7종 즉시 미리보기" data-transition="mask">
+          <div class="slide-header">
+            <span class="slide-kicker">02 · TRANSITION SHOWCASE · MASK REVEAL</span>
+            <span class="slide-num-tag">03 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>클릭해서 전환 효과를 바로 체험해 보세요</h2>
+            <div class="fx-grid">
+              <button type="button" class="fx-card" data-demo-fx="morph">
+                <strong>모프 (morph)</strong>
+                <span>깊이감 있는 확대·흐림 교차</span>
+              </button>
+              <button type="button" class="fx-card" data-demo-fx="cube3d">
+                <strong>3D 큐브 (cube3d)</strong>
+                <span>원근감이 살아 있는 입체 회전</span>
+              </button>
+              <button type="button" class="fx-card" data-demo-fx="flip3d">
+                <strong>3D 플립 (flip3d)</strong>
+                <span>카드 뒤집기 형태의 축 회전</span>
+              </button>
+              <button type="button" class="fx-card" data-demo-fx="mask">
+                <strong>마스크 리빌 (mask)</strong>
+                <span>대각선 클립 와이프 등장</span>
+              </button>
+              <button type="button" class="fx-card" data-demo-fx="iris">
+                <strong>렌즈 아이리스 (iris)</strong>
+                <span>관측 렌즈처럼 원형 확장</span>
+              </button>
+              <button type="button" class="fx-card" data-demo-fx="particle">
+                <strong>파티클 버스트 (particle)</strong>
+                <span>입자 확산과 함께 화면 전환</span>
+              </button>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>[예시] 전환 효과: 마스크 리빌 (mask)</span>
+            <span>prefers-reduced-motion 환경에서는 자동 정지</span>
+          </div>
+          <aside class="slide-notes">
+            카드를 클릭하면 해당 전환 효과를 선택하고 다음 슬라이드로 즉시 전환합니다.
+          </aside>
+        </section>
+
+        <!-- Slide 4: 2-Column Comparison (iris) -->
+        <section class="slide" data-title="레이아웃 예시 — 2단 개념 비교" data-transition="iris">
+          <div class="slide-header">
+            <span class="slide-kicker">03 · LAYOUT EXAMPLE · LENS IRIS</span>
+            <span class="slide-num-tag">04 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>예시: 두 개념을 나란히 비교할 때</h2>
+            <div class="cols-2">
+              <div class="panel-box accent-left">
+                <h3>빛의 반사 (예시 항목 A)</h3>
+                <ul class="slide-list">
+                  <li>빛이 표면에 부딪혀 되돌아 나오는 현상</li>
+                  <li>입사각과 반사각의 크기는 항상 같음</li>
+                  <li>거울, 잔잔한 수면에서 관찰 가능</li>
+                </ul>
+              </div>
+              <div class="panel-box teal-left">
+                <h3>빛의 굴절 (예시 항목 B)</h3>
+                <ul class="slide-list">
+                  <li>서로 다른 물질 경계면에서 꺾이는 현상</li>
+                  <li>물질마다 빛의 속력이 달라서 발생</li>
+                  <li>물속 빨대, 볼록·오목 렌즈에 활용</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>[예시] 전환 효과: 렌즈 아이리스 (iris)</span>
+            <span>실제 수업 내용 작성 시 이 영역을 교체하세요</span>
+          </div>
+          <aside class="slide-notes">
+            원형 렌즈가 중앙에서 열리는 아이리스 전환으로 입장했습니다.
+          </aside>
+        </section>
+
+        <!-- Slide 5: Data Table (particle) -->
+        <section class="slide" data-title="레이아웃 예시 — 실험 관찰 표" data-transition="particle">
+          <div class="slide-header">
+            <span class="slide-kicker">04 · LAYOUT EXAMPLE · PARTICLE BURST</span>
+            <span class="slide-num-tag">05 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>예시: 실험 결과나 핵심 특성을 표로 정리할 때</h2>
+            <table class="slide-table">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>빛의 경로 변화</th>
+                  <th>주요 활용 예시</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>평면거울</td>
+                  <td>정반사로 상의 좌우가 바뀌어 보임</td>
+                  <td>화장 거울, 잠망경</td>
+                </tr>
+                <tr>
+                  <td>볼록 렌즈</td>
+                  <td>빛을 한곳으로 모음 (초점)</td>
+                  <td>돋보기, 현미경, 원시 교정</td>
+                </tr>
+                <tr>
+                  <td>오목 렌즈</td>
+                  <td>빛을 사방으로 퍼지게 함</td>
+                  <td>근시 교정용 안경</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="slide-footer">
+            <span>[예시] 전환 효과: 파티클 버스트 (particle)</span>
+            <span>표는 3~4열, 4~5행 이내로 간결하게 권장</span>
+          </div>
+          <aside class="slide-notes">
+            파티클 캔버스는 전환 순간에만 작동하고 정지 시 CPU를 사용하지 않습니다.
+          </aside>
+        </section>
+
+        <!-- Slide 6: 3-Column Steps (flip3d) -->
+        <section class="slide" data-title="레이아웃 예시 — 3단계 탐구 절차" data-transition="flip3d">
+          <div class="slide-header">
+            <span class="slide-kicker">05 · LAYOUT EXAMPLE · 3D FLIP</span>
+            <span class="slide-num-tag">06 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>예시: 탐구 과정 3단 카드 구성</h2>
+            <div class="cols-3">
+              <div class="panel-box accent-left">
+                <h3>1단계 · 문제 인식</h3>
+                <p style="margin:0;">관찰 현상에서 궁금한 점을 질문으로 구체화합니다.</p>
+              </div>
+              <div class="panel-box teal-left">
+                <h3>2단계 · 실험 설계</h3>
+                <p style="margin:0;">조작·통제 변인을 구분해 측정 방법을 정합니다.</p>
+              </div>
+              <div class="panel-box warn-left">
+                <h3>3단계 · 결론 도출</h3>
+                <p style="margin:0;">수집한 자료를 표로 정리하고 과학적 근거로 해석합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>[예시] 전환 효과: 3D 플립 (flip3d)</span>
+            <span>요소별 순차 등장(stagger)이 자동 적용됩니다</span>
+          </div>
+          <aside class="slide-notes">
+            3단 카드 레이아웃(.cols-3)은 실험 절차나 핵심 원리 3가지를 요약할 때 유용합니다.
+          </aside>
+        </section>
+
+        <!-- Slide 7: Inquiry Question (slide) -->
+        <section class="slide" data-title="레이아웃 예시 — 탐구 질문" data-transition="slide">
+          <div class="slide-header">
+            <span class="slide-kicker">06 · LAYOUT EXAMPLE · SPATIAL SLIDE</span>
+            <span class="slide-num-tag">07 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>예시: 학생 토의를 이끄는 핵심 질문</h2>
+            <div class="panel-box warn-left">
+              <h3>생각해 보기</h3>
+              <p style="margin:0;">
+                맑은 물이 담긴 컵 바닥에 동전을 두고, 동전이 보이지 않는 각도까지 뒤로 물러난 뒤
+                컵에 물을 채우면 동전이 다시 보입니다. 빛의 경로는 어떻게 변했을까요?
+              </p>
+            </div>
+            <p class="slide-lead">
+              모둠별로 빛의 진행 경로를 화살표로 그려 보고, 그 이유를 한 문장으로 발표해 봅시다.
+            </p>
+          </div>
+          <div class="slide-footer">
+            <span>[예시] 전환 효과: 공간 슬라이드 (slide)</span>
+            <span>N 키를 누르면 교사용 메모를 확인할 수 있습니다</span>
+          </div>
+          <aside class="slide-notes">
+            학생들이 물에서 공기로 나올 때 빛이 꺾인다는 점을 스스로 말하도록 유도합니다.
+          </aside>
+        </section>
+
+        <!-- Slide 8: Print & Authoring (morph) -->
+        <section class="slide" data-title="PDF 인쇄 및 새 자료 추가 방법" data-transition="morph">
+          <div class="slide-header">
+            <span class="slide-kicker">07 · PRINT &amp; AUTHORING · MORPH</span>
+            <span class="slide-num-tag">08 / 08</span>
+          </div>
+          <div class="slide-body">
+            <h2>PDF 인쇄 및 새 수업 자료 추가 방법</h2>
+            <div class="cols-2">
+              <div class="panel-box accent-left">
+                <h3>전 슬라이드 PDF 저장</h3>
+                <ul class="slide-list">
+                  <li>하단 <strong>인쇄·PDF</strong> 클릭 (또는 Ctrl+P)</li>
+                  <li>대상을 <strong>PDF로 저장</strong>으로 선택</li>
+                  <li>방향: <strong>가로(A4 Landscape)</strong> 자동 설정</li>
+                  <li>전 슬라이드가 정지 상태로 1장씩 출력</li>
+                </ul>
+              </div>
+              <div class="panel-box teal-left">
+                <h3>새 자료 추가 (2단계)</h3>
+                <ul class="slide-list">
+                  <li><code>templates/slide-deck-template.html</code> 복사</li>
+                  <li><code>lessons/&lt;폴더명&gt;/index.html</code>로 저장</li>
+                  <li><code>data/lessons.json</code>에 항목 1개 추가</li>
+                  <li>포털 메인에 표지 카드가 자동 생성됨</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="slide-footer">
+            <span>[예시 자료] 마지막 슬라이드 · 모프 (morph)</span>
+            <span>← 포털로 돌아가 새 자료를 추가해 보세요</span>
+          </div>
+          <aside class="slide-notes">
+            인쇄 시 컨트롤 바와 전환 효과 캔버스가 자동으로 숨겨지고 슬라이드와 교사용 메모만 출력됩니다.
+          </aside>
+        </section>
+
+      </div>
+    </main>
+
+    <div class="notes-drawer" id="notesDrawer" hidden>
+      <strong>교사용 메모</strong>
+      <span id="notesContent"></span>
+    </div>
+
+    <footer class="deck-controls" aria-label="슬라이드 제어 도구">
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="prevSlideBtn" aria-label="이전 슬라이드">
+          <span>←</span><span class="ctrl-label">이전</span>
+        </button>
+        <span class="slide-counter" id="slideCounter" aria-live="polite">01 / 08</span>
+        <button type="button" class="ctrl-btn" id="nextSlideBtn" aria-label="다음 슬라이드">
+          <span class="ctrl-label">다음</span><span>→</span>
+        </button>
+      </div>
+
+      <div class="controls-group">
+        <button type="button" class="ctrl-btn" id="overviewBtn" aria-expanded="false" aria-controls="overviewOverlay">
+          <span>개요</span><span class="ctrl-label">(O)</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="notesBtn" aria-expanded="false" aria-controls="notesDrawer">
+          <span>메모</span><span class="ctrl-label">(N)</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="printDeckBtn">
+          <span>인쇄·PDF</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="fullscreenBtn">
+          <span>전체화면</span><span class="ctrl-label">(F)</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div
+    class="overview-overlay"
+    id="overviewOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="overviewHeading"
+    hidden
+  >
+    <div class="overview-header">
+      <h2 id="overviewHeading">전체 슬라이드 개요</h2>
+      <button type="button" class="ctrl-btn" id="overviewCloseBtn">닫기 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>

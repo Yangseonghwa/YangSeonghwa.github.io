@@ -1,1719 +1,299 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beflower의 과학 시뮬레이션 랩</title>
-<meta name="description" content="과학 교사 Beflower가 만드는 중학교 학년별 과학 웹 시뮬레이션과 프로그램(바이브 코딩) 수업 모음">
-<meta property="og:title" content="Beflower의 과학 시뮬레이션 랩">
-<meta property="og:description" content="눈으로 보고 손으로 조작하며 배우는 중학교 과학 시뮬레이션 &amp; AI 바이브 코딩 수업 연구실">
-<meta property="og:image" content="images/hero-og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<link rel="preload" as="image" href="images/hero.webp" type="image/webp">
-<script>
-  (function() {
-    try {
-      var saved = localStorage.getItem("bf-theme");
-      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var theme = saved ? saved : (prefersDark ? "dark" : "light");
-      document.documentElement.setAttribute("data-bf-theme", theme);
-      if (theme === "dark") {
-        document.documentElement.classList.add("bf-theme-dark");
-      } else {
-        document.documentElement.classList.add("bf-theme-light");
-      }
-    } catch (e) {}
-  })();
-</script>
-<link rel="stylesheet" href="assets/css/beflower.css">
-<style>
-  /* ==========================================================================
-     Main Classroom Portal Layout & Component Styles (index.html v3.0)
-     ========================================================================== */
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* 1. Hero Banner */
-  .hero {
-    position: relative;
-    min-height: clamp(500px, 74vh, 660px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #ffffff;
-    padding: 76px 20px 124px;
-    background: linear-gradient(135deg, #06182c 0%, #0f485b 48%, #167a62 78%, #d46291 100%);
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: -2%;
-    background: url("images/hero.webp") center 62% / cover no-repeat;
-    opacity: 0.96;
-    animation: bfHeroDrift 26s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-
-  @keyframes bfHeroDrift {
-    from { transform: scale(1.02) translateY(0); }
-    to { transform: scale(1.08) translateY(-1.2%); }
-  }
-
-  /* Twinkling star layer above the hero artwork */
-  .hero-stars {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1.7px),
-      radial-gradient(circle, rgba(186, 230, 253, 0.85) 1px, transparent 1.6px),
-      radial-gradient(circle, rgba(251, 207, 232, 0.8) 1.2px, transparent 1.9px);
-    background-size: 190px 190px, 270px 270px, 340px 340px;
-    background-position: 12px 30px, 90px 120px, 180px 60px;
-    opacity: 0.44;
-    animation: bfTwinkle 4.5s ease-in-out infinite alternate;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
-    mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
-  }
-
-  @keyframes bfTwinkle {
-    from { opacity: 0.26; }
-    to { opacity: 0.54; }
-  }
-
-  /* Falling cherry-blossom petals */
-  .hero-petals {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .hero-petals span {
-    position: absolute;
-    top: -6%;
-    width: 13px;
-    height: 17px;
-    border-radius: 90% 4px 90% 4px;
-    background: linear-gradient(135deg, #ffe0ec 0%, #f9a8c9 55%, #ec7ea5 100%);
-    box-shadow: 0 2px 8px rgba(244, 114, 182, 0.35);
-    opacity: 0;
-    animation: bfPetalFall 13s linear infinite;
-  }
-
-  .hero-petals span:nth-child(1) { left: 6%;  animation-delay: -2s;  animation-duration: 14s; }
-  .hero-petals span:nth-child(2) { left: 18%; animation-delay: -8s;  animation-duration: 17s; width: 10px; height: 13px; }
-  .hero-petals span:nth-child(3) { left: 32%; animation-delay: -5s;  animation-duration: 12s; }
-  .hero-petals span:nth-child(4) { left: 47%; animation-delay: -11s; animation-duration: 16s; width: 9px; height: 12px; }
-  .hero-petals span:nth-child(5) { left: 61%; animation-delay: -3s;  animation-duration: 13s; }
-  .hero-petals span:nth-child(6) { left: 74%; animation-delay: -9s;  animation-duration: 18s; width: 11px; height: 14px; }
-  .hero-petals span:nth-child(7) { left: 86%; animation-delay: -6s;  animation-duration: 12.5s; }
-  .hero-petals span:nth-child(8) { left: 94%; animation-delay: -13s; animation-duration: 15s; width: 9px; height: 12px; }
-
-  @keyframes bfPetalFall {
-    0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
-    8% { opacity: 0.84; }
-    50% { transform: translate3d(4vw, 40vh, 0) rotate(195deg); opacity: 0.72; }
-    100% { transform: translate3d(-2vw, 82vh, 0) rotate(360deg); opacity: 0; }
-  }
-
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 68% 62% at 50% 44%, rgba(4, 14, 28, 0.62) 0%, rgba(4, 14, 28, 0.28) 58%, rgba(4, 14, 28, 0) 80%),
-      linear-gradient(180deg, rgba(4, 14, 28, 0.36) 0%, rgba(4, 14, 28, 0.04) 30%, rgba(4, 14, 28, 0.06) 68%, rgba(4, 14, 28, 0.48) 100%);
-  }
-
-  .hero-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(44px);
-    opacity: 0.16;
-    mix-blend-mode: screen;
-    pointer-events: none;
-    z-index: 1;
-    animation: bfFloat 6s ease-in-out infinite;
-  }
-
-  .hero-orb.orb-1 {
-    width: 240px;
-    height: 240px;
-    background: #34d399;
-    top: -40px;
-    left: 6%;
-  }
-
-  .hero-orb.orb-2 {
-    width: 280px;
-    height: 280px;
-    background: #f472b6;
-    bottom: 20px;
-    right: 8%;
-    animation-delay: -3s;
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    max-width: 840px;
-    width: 100%;
-    animation: bfFadeUp 0.7s var(--bf-ease-out) both;
-  }
-
-  .hero-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 18px;
-    border-radius: var(--bf-radius-pill);
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #f8fafc;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
-  }
-
-  .hero-kicker-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 10px #34d399;
-  }
-
-  .hero h1 {
-    margin: 0 0 14px;
-    font-size: clamp(32px, 5.6vw, 56px);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.18;
-    text-shadow: 0 3px 18px rgba(2, 10, 22, 0.78), 0 8px 42px rgba(2, 10, 22, 0.56);
-  }
-
-  .hero h1 .hero-accent {
-    background: linear-gradient(120deg, #a7f3d0 0%, #fbcfe8 52%, #bae6fd 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-lead {
-    margin: 0 auto 8px;
-    max-width: 650px;
-    font-size: clamp(15.5px, 2.2vw, 18.5px);
-    font-weight: 500;
-    color: rgba(248, 250, 252, 0.94);
-    line-height: 1.62;
-    text-shadow: 0 2px 14px rgba(2, 10, 22, 0.8);
-  }
-
-  .hero-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 24px;
-  }
-
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 12px 26px;
-    border-radius: var(--bf-radius-pill);
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    transition: transform 0.22s var(--bf-ease-out), box-shadow 0.22s var(--bf-ease-out), background-color 0.2s ease;
-  }
-
-  .cta-primary {
-    background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
-    color: #ffffff;
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-  }
-
-  .cta-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 32px rgba(16, 185, 129, 0.56);
-  }
-
-  .cta-secondary {
-    background: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.38);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-  }
-
-  .cta-secondary:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.26);
-    border-color: #ffffff;
-  }
-
-  /* Quick Category Chips in Hero */
-  .hero-chips {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-  }
-
-  .hero-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 5px 14px;
-    border-radius: var(--bf-radius-pill);
-    background: rgba(9, 20, 38, 0.48);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #f1f5f9;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .hero-chip:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #6ee7b7;
-    transform: translateY(-1px);
-  }
-
-  /* Hero Live Metrics Strip */
-  .hero-stats {
-    display: inline-grid;
-    grid-template-columns: repeat(3, minmax(96px, 1fr));
-    gap: 8px;
-    margin-top: 26px;
-    padding: 12px 18px;
-    border-radius: var(--bf-radius-lg);
-    background: rgba(8, 19, 36, 0.56);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .hero-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 2px 14px;
-  }
-
-  .hero-stat + .hero-stat {
-    border-left: 1px solid rgba(255, 255, 255, 0.16);
-  }
-
-  .hero-stat-num {
-    font-size: 22px;
-    font-weight: 900;
-    color: #6ee7b7;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-  }
-
-  .hero-stat-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(241, 245, 249, 0.86);
-    white-space: nowrap;
-  }
-
-  .wave {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 66px;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .wave path {
-    fill: var(--bf-bg);
-    transition: fill 0.28s ease;
-  }
-
-  /* 2. Main Layout & Sticky Quick-Tabs */
-  main {
-    max-width: var(--bf-max-width);
-    margin: 0 auto;
-    padding: 8px 18px 68px;
-  }
-
-  .site-tabs {
-    position: sticky;
-    top: calc(var(--bf-topbar-height, 62px) + 10px);
-    z-index: 30;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    padding: 8px 12px;
-    margin: -28px auto 26px;
-    max-width: 720px;
-    border-radius: var(--bf-radius-pill);
-    background: var(--bf-glass);
-    backdrop-filter: blur(18px) saturate(190%);
-    -webkit-backdrop-filter: blur(18px) saturate(190%);
-    border: 1px solid var(--bf-line-strong);
-    box-shadow: var(--bf-shadow-md);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
-  }
-
-  .site-tabs a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 40px;
-    padding: 7px 16px;
-    border: 1px solid transparent;
-    border-radius: var(--bf-radius-pill);
-    background: transparent;
-    color: var(--bf-sub);
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: all 0.2s var(--bf-ease-out);
-  }
-
-  .site-tabs a:hover,
-  .site-tabs a:focus-visible {
-    color: var(--bf-main);
-    background: var(--bf-main-soft);
-    outline: none;
-  }
-
-  .site-tabs a.is-active {
-    background: var(--bf-main);
-    color: #ffffff;
-    box-shadow: 0 4px 12px var(--bf-main-glow);
-  }
-
-  /* 3. Section Containers */
-  section.hub-section {
-    position: relative;
-    overflow: hidden;
-    background: var(--bf-surface);
-    border: 1px solid var(--bf-line);
-    border-radius: var(--bf-radius-xl);
-    padding: 32px;
-    margin-bottom: 26px;
-    box-shadow: var(--bf-shadow-md);
-    scroll-margin-top: 132px;
-    transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-  }
-
-  section.hub-section::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #10b981 0%, #2563eb 50%, #e46f99 100%);
-    opacity: 0.92;
-  }
-
-  .section-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-  }
-
-  .section-title-group h2 {
-    margin: 0;
-    font-size: clamp(20px, 2.6vw, 25px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--bf-ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-title-group .lead2 {
-    margin: 5px 0 0;
-    color: var(--bf-sub);
-    font-size: 14.5px;
-  }
-
-  .section-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: var(--bf-radius-pill);
-    background: var(--bf-surface-soft);
-    border: 1px solid var(--bf-line);
-    color: var(--bf-main);
-    font-size: 13px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* 4. Grade Explorer Bento Grid */
-  .grades {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-  }
-
-  .grade {
-    position: relative;
-    border: 1px solid var(--bf-line);
-    border-radius: var(--bf-radius-lg);
-    padding: 24px 22px 20px;
-    background: var(--bf-surface-muted);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease, background-color 0.24s ease;
-  }
-
-  .grade::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background: var(--gc);
-  }
-
-  .grade:nth-child(1) { --gc: linear-gradient(90deg, #0284c7, #10b981); }
-  .grade:nth-child(2) { --gc: linear-gradient(90deg, #6d28d9, #2563eb); }
-  .grade:nth-child(3) { --gc: linear-gradient(90deg, #94a3b8, #64748b); }
-
-  .grade:hover,
-  .grade.is-selected {
-    transform: translateY(-4px);
-    box-shadow: var(--bf-shadow-glow);
-    border-color: var(--bf-main);
-    background: var(--bf-surface);
-  }
-
-  .grade.is-coming-soon {
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--bf-surface-muted),
-      var(--bf-surface-muted) 12px,
-      var(--bf-surface-soft) 12px,
-      var(--bf-surface-soft) 24px
-    );
-  }
-
-  .grade-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .grade .icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 15px;
-    background: var(--bf-surface);
-    border: 1px solid var(--bf-line);
-    display: grid;
-    place-items: center;
-    color: var(--bf-main);
-    box-shadow: var(--bf-shadow-xs);
-    transition: transform 0.25s var(--bf-ease-spring);
-  }
-
-  .grade:hover .icon {
-    transform: scale(1.08) rotate(-4deg);
-  }
-
-  .grade-count-badge {
-    padding: 4px 11px;
-    border-radius: var(--bf-radius-pill);
-    background: var(--bf-main-soft);
-    color: var(--bf-main);
-    font-size: 12.5px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .grade-count-badge.is-soon {
-    background: var(--bf-amber-soft);
-    color: var(--bf-amber);
-  }
-
-  .grade .num {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--bf-main);
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-
-  .grade h3 {
-    margin: 3px 0 8px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--bf-ink);
-  }
-
-  .grade-topics {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    color: var(--bf-sub);
-    line-height: 1.55;
-  }
-
-  .grade-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px dashed var(--bf-line);
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--bf-sub);
-  }
-
-  .grade:hover .grade-foot {
-    color: var(--bf-main);
-  }
-
-  /* 5. Quick Lesson Explorer Bar (Grade Tabs + Area Chips + Search) */
-  .sim-toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 18px;
-    border-radius: var(--bf-radius-lg);
-    background: var(--bf-surface-muted);
-    border: 1px solid var(--bf-line);
-    margin-bottom: 22px;
-  }
-
-  .sim-toolbar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    align-items: center;
-  }
-
-  .filter-label {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--bf-muted);
-    margin-right: 4px;
-    letter-spacing: 0.03em;
-  }
-
-  .filters button {
-    min-height: 44px;
-    border: 1px solid var(--bf-line);
-    background: var(--bf-surface);
-    color: var(--bf-sub);
-    border-radius: var(--bf-radius-pill);
-    padding: 8px 16px;
-    cursor: pointer;
-    font: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: all 0.18s var(--bf-ease-out);
-  }
-
-  .filters button:hover {
-    border-color: var(--bf-main);
-    color: var(--bf-main);
-    transform: translateY(-1px);
-  }
-
-  .filters button.on {
-    background: var(--bf-main);
-    color: #ffffff;
-    border-color: var(--bf-main);
-    box-shadow: 0 4px 12px var(--bf-main-glow);
-  }
-
-  .search-box {
-    position: relative;
-    flex: 1 1 250px;
-    max-width: 340px;
-  }
-
-  .search-box input {
-    width: 100%;
-    min-height: 44px;
-    padding: 9px 38px 9px 38px;
-    border-radius: var(--bf-radius-pill);
-    border: 1.5px solid var(--bf-line);
-    background: var(--bf-surface);
-    color: var(--bf-ink);
-    font: inherit;
-    font-size: 14px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .search-box input::placeholder {
-    color: var(--bf-muted);
-  }
-
-  .search-box input:focus {
-    outline: none;
-    border-color: var(--bf-main);
-    box-shadow: 0 0 0 3px var(--bf-main-soft);
-  }
-
-  .search-icon {
-    position: absolute;
-    left: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 14px;
-    pointer-events: none;
-    opacity: 0.72;
-  }
-
-  .search-clear {
-    position: absolute;
-    right: 6px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--bf-muted);
-    cursor: pointer;
-    font-size: 14px;
-    display: none;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .search-clear:hover {
-    background: var(--bf-surface-soft);
-    color: var(--bf-ink);
-  }
-
-  .search-clear.visible {
-    display: inline-flex;
-  }
-
-  /* 6. Rich Simulation Cards Grid */
-  .sims {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-    gap: 18px;
-  }
-
-  .sim {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--bf-line);
-    border-radius: var(--bf-radius-lg);
-    padding: 20px;
-    background: var(--bf-surface);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    box-shadow: var(--bf-shadow-xs);
-    transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
-    animation: bfFadeUp 0.42s var(--bf-ease-out) both;
-    --card-accent: var(--bf-main);
-    --card-accent-soft: var(--bf-main-soft);
-  }
-
-  .sim[data-area="물리"] { --card-accent: var(--bf-phys); --card-accent-soft: var(--bf-phys-soft); }
-  .sim[data-area="화학"] { --card-accent: var(--bf-chem); --card-accent-soft: var(--bf-chem-soft); }
-  .sim[data-area="생명"] { --card-accent: var(--bf-bio); --card-accent-soft: var(--bf-bio-soft); }
-  .sim[data-area="지구과학"] { --card-accent: var(--bf-astro); --card-accent-soft: var(--bf-astro-soft); }
-  .sim[data-area="코딩"] { --card-accent: var(--bf-code); --card-accent-soft: var(--bf-code-soft); }
-
-  .sim::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--card-accent);
-    opacity: 0.85;
-    transition: height 0.2s ease, opacity 0.2s ease;
-  }
-
-  .sim:hover {
-    box-shadow: var(--bf-shadow-lg);
-    transform: translateY(-4px);
-    border-color: var(--card-accent);
-  }
-
-  .sim:hover::before {
-    height: 5px;
-    opacity: 1;
-  }
-
-  .sim-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-
-  .sim-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-    background: var(--card-accent-soft);
-    color: var(--card-accent);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border: 1px solid color-mix(in srgb, var(--card-accent) 22%, transparent);
-    transition: transform 0.24s var(--bf-ease-spring);
-  }
-
-  .sim:hover .sim-icon {
-    transform: scale(1.08) rotate(-3deg);
-  }
-
-  .sim-tags {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: var(--bf-radius-pill);
-    border: 1px solid transparent;
-    line-height: 1.3;
-  }
-
-  .tag.물리 { background: var(--bf-tag-physics); color: var(--bf-tag-physics-ink); border-color: var(--bf-tag-physics-border); }
-  .tag.화학 { background: var(--bf-tag-chem); color: var(--bf-tag-chem-ink); border-color: var(--bf-tag-chem-border); }
-  .tag.생명 { background: var(--bf-tag-bio); color: var(--bf-tag-bio-ink); border-color: var(--bf-tag-bio-border); }
-  .tag.지구과학 { background: var(--bf-tag-earth); color: var(--bf-tag-earth-ink); border-color: var(--bf-tag-earth-border); }
-  .tag.코딩 { background: var(--bf-tag-coding); color: var(--bf-tag-coding-ink); border-color: var(--bf-tag-coding-border); }
-  .tag.발표 { background: var(--bf-tag-physics); color: var(--bf-tag-physics-ink); border-color: var(--bf-tag-physics-border); }
-  .tag.grade-tag { background: var(--bf-tag-grade); color: var(--bf-tag-grade-ink); }
-  .tag.feat-tag {
-    background: var(--bf-surface-soft);
-    color: var(--bf-sub);
-    border-color: var(--bf-line);
-    font-size: 11.5px;
-    padding: 2px 8px;
-  }
-
-  .sim h4 {
-    margin: 2px 0 7px;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--bf-ink);
-    line-height: 1.38;
-  }
-
-  .sim p {
-    margin: 0 0 10px;
-    color: var(--bf-sub);
-    font-size: 13.8px;
-    line-height: 1.56;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .sim-feats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .sim-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid var(--bf-line);
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--card-accent);
-  }
-
-  .sim-arrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--card-accent-soft);
-    transition: transform 0.2s var(--bf-ease-out);
-  }
-
-  .sim:hover .sim-arrow {
-    transform: translate(2px, -2px);
-  }
-
-  /* Empty / Coming Soon Card */
-  .empty {
-    text-align: center;
-    color: var(--bf-sub);
-    padding: 44px 20px;
-    border: 2px dashed var(--bf-line-strong);
-    border-radius: var(--bf-radius-lg);
-    background: var(--bf-surface-muted);
-    font-size: 15px;
-    line-height: 1.65;
-  }
-
-  .coming-soon-card {
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 36px 24px;
-    border-radius: var(--bf-radius-xl);
-    background: var(--bf-surface-muted);
-    border: 2px dashed var(--bf-line-strong);
-    text-align: center;
-  }
-
-  .coming-soon-card .cs-icon {
-    width: 58px;
-    height: 58px;
-    margin: 0 auto 14px;
-    border-radius: 18px;
-    background: var(--bf-amber-soft);
-    color: var(--bf-amber);
-    display: grid;
-    place-items: center;
-  }
-
-  .coming-soon-card h3 {
-    margin: 0 0 8px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--bf-ink);
-  }
-
-  .coming-soon-card p {
-    margin: 0 0 18px;
-    color: var(--bf-sub);
-    font-size: 14.5px;
-    line-height: 1.6;
-  }
-
-  /* 7. Programming / Vibe Coding Lesson Cards */
-  .lessons {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 18px;
-  }
-
-  .lesson {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--bf-line);
-    border-radius: var(--bf-radius-lg);
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    background: linear-gradient(165deg, var(--bf-surface) 0%, var(--bf-surface-muted) 100%);
-    box-shadow: var(--bf-shadow-xs);
-    transition: transform 0.24s var(--bf-ease-out), box-shadow 0.24s var(--bf-ease-out), border-color 0.24s ease;
-    animation: bfFadeUp 0.45s var(--bf-ease-out) both;
-  }
-
-  .lesson::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--bf-code), var(--bf-phys));
-  }
-
-  .lesson:hover {
-    box-shadow: var(--bf-shadow-lg);
-    transform: translateY(-4px);
-    border-color: var(--bf-code);
-  }
-
-  .lesson h4 {
-    margin: 4px 0 7px;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--bf-ink);
-    line-height: 1.38;
-  }
-
-  .lesson p {
-    margin: 0;
-    color: var(--bf-sub);
-    font-size: 14px;
-    line-height: 1.58;
-  }
-
-  .lesson-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 12px;
-    border-top: 1px solid var(--bf-line);
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--bf-code);
-  }
-
-  /* 8. About Teacher Beflower Bento Card */
-  .about {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 24px;
-    align-items: center;
-    padding: 24px;
-    border-radius: var(--bf-radius-lg);
-    background: var(--bf-surface-muted);
-    border: 1px solid var(--bf-line);
-  }
-
-  .about .avatar {
-    width: 86px;
-    height: 86px;
-    border-radius: 24px;
-    background: linear-gradient(135deg, var(--bf-main-soft), var(--bf-pink-soft));
-    border: 1px solid var(--bf-line-strong);
-    display: grid;
-    place-items: center;
-    font-size: 44px;
-    box-shadow: var(--bf-shadow-sm);
-  }
-
-  .about-title {
-    margin: 0 0 6px;
-    font-size: 18.5px;
-    font-weight: 800;
-    color: var(--bf-ink);
-  }
-
-  .about p {
-    margin: 4px 0;
-    color: var(--bf-sub);
-    font-size: 14.5px;
-    line-height: 1.62;
-  }
-
-  .about-pillars {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0;
-  }
-
-  .about-pillar {
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: var(--bf-radius-pill);
-    background: var(--bf-surface);
-    border: 1px solid var(--bf-line);
-    color: var(--bf-sub);
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-  }
-
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 40px;
-    padding: 8px 15px;
-    border-radius: var(--bf-radius-sm);
-    background: var(--bf-surface);
-    border: 1px solid var(--bf-line);
-    color: var(--bf-ink);
-    font-size: 13.5px;
-    font-weight: 700;
-    transition: all 0.18s var(--bf-ease-out);
-  }
-
-  .links a:hover {
-    border-color: var(--bf-main);
-    color: var(--bf-main);
-    transform: translateY(-2px);
-    box-shadow: var(--bf-shadow-xs);
-  }
-
-  @media (max-width: 640px) {
-    .hero {
-      padding: 58px 16px 104px;
-      min-height: 470px;
-    }
-    .hero-petals span:nth-child(n+5) {
-      display: none;
-    }
-    .hero-stats {
-      grid-template-columns: repeat(3, 1fr);
-      width: 100%;
-      padding: 10px 6px;
-    }
-    .hero-stat {
-      padding: 2px 6px;
-    }
-    section.hub-section {
-      padding: 22px 16px;
-    }
-    .about {
-      grid-template-columns: 1fr;
-      text-align: center;
-      justify-items: center;
-    }
-    .about-pillars,
-    .links {
-      justify-content: center;
-    }
-    .search-box {
-      max-width: 100%;
-    }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과학 수업 발표자료실 — 교실용 16:9 슬라이드 배포 포털</title>
+  <meta name="description" content="중학교 과학 수업을 위한 16:9 발표자료 배포 포털. 고급 슬라이드 전환, 교실 가독성 최적화, 전 슬라이드 PDF 인쇄를 지원합니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
 </head>
 <body>
-<a class="bf-skip-link" href="#sims">본문 시뮬레이션 바로가기</a>
+  <a class="skip-link" href="#mainContent">본문으로 바로가기</a>
 
-<nav class="bf-topbar" id="topbar" aria-label="전역 상단 네비게이션">
-  <div class="bf-topbar-inner">
-    <a class="bf-brand" href="index.html">
-      <span class="bf-brand-logo" aria-hidden="true">🌸</span>
-      <span class="bf-brand-text">
-        <span class="bf-brand-title">Beflower의 과학 시뮬레이션 랩</span>
-        <span class="bf-brand-sub">중학교 과학 실험실 · 바이브 코딩 수업</span>
-      </span>
-    </a>
-    <div class="bf-topbar-actions">
-      <div class="bf-nav">
-        <a class="active" href="index.html" aria-current="page">🏠 홈</a>
-        <a href="#sims">🧪 시뮬레이션</a>
-        <a href="#coding">💻 프로그램 수업</a>
-        <a href="snake-game/index.html">🐍 스네이크 게임</a>
-      </div>
-      <button type="button" class="bf-theme-toggle" id="themeToggle" aria-label="다크 모드 전환" title="라이트/다크 테마 전환">
-        <span class="bf-theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
-        <span class="bf-theme-label" id="themeLabel">다크</span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-orb orb-1" aria-hidden="true"></div>
-  <div class="hero-orb orb-2" aria-hidden="true"></div>
-  <div class="hero-stars" aria-hidden="true"></div>
-  <div class="hero-petals" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="hero-inner">
-    <div class="hero-kicker">
-      <span class="hero-kicker-dot" aria-hidden="true"></span>
-      <span>Beflower · Modern Classroom Science Studio</span>
-    </div>
-    <h1>
-      눈으로 보고 손으로 실험하는<br>
-      <span class="hero-accent">Beflower 과학 시뮬레이션 랩</span>
-    </h1>
-    <p class="hero-lead">교실 전자칠판과 학생 태블릿에서 바로 띄워 쓰는 인터랙티브 과학 실험실과<br>AI와 대화하며 나만의 웹을 만드는 바이브 코딩 수업을 한곳에 모았습니다.</p>
-
-    <div class="hero-actions">
-      <a class="cta cta-primary" href="#sims">🧪 수업 자료 바로 찾기 →</a>
-      <a class="cta cta-secondary" href="#coding">💻 프로그램 수업 보기 →</a>
-    </div>
-
-    <div class="hero-chips" aria-label="빠른 카테고리 이동">
-      <button type="button" class="hero-chip" data-quick-grade="1">🌍 중1 과학</button>
-      <button type="button" class="hero-chip" data-quick-grade="2">⚡ 중2 과학</button>
-      <button type="button" class="hero-chip" data-quick-grade="3">🧬 중3 준비 중</button>
-      <button type="button" class="hero-chip" data-quick-jump="#coding">💻 바이브 코딩</button>
-    </div>
-
-    <div class="hero-stats" aria-label="연구실 콘텐츠 현황">
-      <div class="hero-stat">
-        <span class="hero-stat-num" id="statSimCount">9</span>
-        <span class="hero-stat-label">과학 시뮬레이션</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num" id="statLessonCount">1</span>
-        <span class="hero-stat-label">바이브 코딩 수업</span>
-      </div>
-      <div class="hero-stat">
-        <span class="hero-stat-num">16:9</span>
-        <span class="hero-stat-label">교실 발표 모드</span>
-      </div>
-    </div>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,38 C280,82 520,2 760,32 C1000,62 1220,66 1440,22 L1440,70 L0,70 Z"></path>
-  </svg>
-</header>
-
-<main>
-  <nav class="site-tabs" aria-label="콘텐츠 섹션 바로가기">
-    <a href="#grades" data-section="grades">📚 학년별 탐색</a>
-    <a href="#sims" data-section="sims" class="is-active">🧪 시뮬레이션</a>
-    <a href="#coding" data-section="coding">💻 프로그램 수업</a>
-    <a href="#about" data-section="about">👋 소개</a>
-  </nav>
-
-  <section id="grades" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>📚 학년별 바로가기</h2>
-        <p class="lead2">학년 카드를 클릭하면 아래 시뮬레이션 목록이 해당 학년으로 즉시 필터링됩니다.</p>
-      </div>
-      <span class="section-pill">중학교 1~3학년 교육과정</span>
-    </div>
-    <div class="grades">
-      <a class="grade" href="#sims" data-grade="1">
-        <div>
-          <div class="grade-top">
-            <div class="icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <span class="grade-count-badge">실험실 <span class="cnt">3</span>개</span>
-          </div>
-          <div class="num">GRADE 1</div>
-          <h3>중학교 1학년</h3>
-          <p class="grade-topics">태양계 구성 천체 · 태양의 표면과 대기 · 별의 일주운동</p>
-        </div>
-        <div class="grade-foot">
-          <span>1학년 실험실 모아보기</span>
-          <span aria-hidden="true">→</span>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="14" rx="2.5"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="18" x2="12" y2="21"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>과학 수업 발표자료실</span>
+          <span class="brand-sub">Science Slide Archive</span>
+        </span>
       </a>
-      <a class="grade" href="#sims" data-grade="2">
-        <div>
-          <div class="grade-top">
-            <div class="icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <span class="grade-count-badge">실험실 <span class="cnt">6</span>개</span>
-          </div>
-          <div class="num">GRADE 2</div>
-          <h3>중학교 2학년</h3>
-          <p class="grade-topics">전기와 자기 · 별의 밝기와 등급 · 색깔과 거리 · 우리은하 · 성운과 성단</p>
-        </div>
-        <div class="grade-foot">
-          <span>2학년 실험실 모아보기</span>
-          <span aria-hidden="true">→</span>
-        </div>
-      </a>
-      <a class="grade is-coming-soon" href="#sims" data-grade="3">
-        <div>
-          <div class="grade-top">
-            <div class="icon" aria-hidden="true" style="color: var(--bf-amber);">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M10 9l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9"/></svg>
-            </div>
-            <span class="grade-count-badge is-soon">준비 중 · <span class="cnt">0</span>개</span>
-          </div>
-          <div class="num" style="color: var(--bf-amber);">GRADE 3</div>
-          <h3>중학교 3학년</h3>
-          <p class="grade-topics">역학적 에너지 보존 · 화학 반응의 규칙 · 세포 분열과 유전 · 기권과 날씨 (순차 공개 예정)</p>
-        </div>
-        <div class="grade-foot">
-          <span>공개 예정 안내 보기</span>
-          <span aria-hidden="true">→</span>
-        </div>
-      </a>
-    </div>
-  </section>
 
-  <section id="sims" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>🧪 과학 시뮬레이션 실험실</h2>
-        <p class="lead2">학년 탭, 과목 필터, 키워드 검색으로 수업 직전 원하는 시뮬레이션을 빠르게 열어 보세요.</p>
-      </div>
-      <span class="section-pill" id="simResultCount">전체 실험실 9개</span>
-    </div>
-
-    <div class="sim-toolbar" role="region" aria-label="시뮬레이션 필터 및 검색">
-      <div class="sim-toolbar-row">
-        <div class="filters" id="gradeFilter" aria-label="학년별 필터"></div>
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input type="search" id="simSearch" placeholder="제목·키워드 검색 (예: 태양계, 별, 전기)" aria-label="시뮬레이션 검색">
-          <button type="button" class="search-clear" id="simSearchClear" aria-label="검색어 지우기">✕</button>
-        </div>
-      </div>
-      <div class="sim-toolbar-row">
-        <div class="filters" id="areaFilter" aria-label="과학 영역별 필터"></div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="openGuideBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>제작 안내</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm"
+          id="themeToggleBtn"
+          aria-pressed="false"
+          aria-label="다크 모드로 전환"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="theme-label">다크</span>
+        </button>
       </div>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
 
-    <div class="sims" id="simList"></div>
-  </section>
+  <section class="hero" aria-labelledby="heroHeading">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-  <section id="coding" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>💻 프로그램 수업 (바이브 코딩)</h2>
-        <p class="lead2">AI와 함께 말로 설명하며 웹 앱과 시뮬레이션을 직접 만들고 배포하는 수업 자료입니다.</p>
-      </div>
-      <span class="section-pill">AI · GitHub Pages 실습</span>
-    </div>
-    <div class="lessons" id="lessonList">
-      <div class="empty">수업 자료를 불러오는 중입니다.</div>
-    </div>
-  </section>
-
-  <section id="about" class="hub-section bf-reveal">
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2>👋 연구실 소개</h2>
-        <p class="lead2">학생들의 눈높이에서 과학의 즐거움을 디자인합니다.</p>
-      </div>
-    </div>
-    <div class="about">
-      <div class="avatar" aria-hidden="true">👨‍🏫</div>
+    <div class="container hero-inner">
       <div>
-        <h3 class="about-title">Beflower · 중학교 과학 교사</h3>
-        <p>AI와 함께 바이브 코딩으로 수업용 웹 시뮬레이션과 디지털 학습 도구를 만들고 있습니다. 학생들이 공식을 외우기보다 개념을 직접 조작하며 스스로 원리를 발견하도록 돕는 것이 목표입니다.</p>
-        <div class="about-pillars">
-          <span class="about-pillar">🔬 직접 조작하는 과학 실험</span>
-          <span class="about-pillar">📽️ 16:9 교실 발표 모드 내장</span>
-          <span class="about-pillar">🌗 라이트 · 다크 테마 완벽 지원</span>
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Middle School Science · Interactive Deck Portal</span>
         </div>
-        <div class="links">
-          <a href="https://github.com/YangSeonghwa" target="_blank" rel="noopener">🐙 GitHub 프로필</a>
-          <a href="https://github.com/YangSeonghwa/education" target="_blank" rel="noopener">📂 education 저장소</a>
-          <a href="templates/simulation-template.html">🎨 디자인 템플릿 미리보기</a>
+        <h1 class="hero-title" id="heroHeading">
+          교실 스크린을 깨우는<br>
+          <span class="hero-title-accent">과학 수업 발표자료</span>
+        </h1>
+        <p class="hero-lead">
+          별도 설치 없이 브라우저에서 16:9 전체화면으로 바로 발표하세요.
+          3D 큐브·모프·마스크 리빌·파티클 등 7가지 전환 효과와
+          전 슬라이드 PDF 인쇄를 한곳에서 제공합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="lessons/example-guide/index.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+            <span>예시 자료 바로 발표하기</span>
+          </a>
+          <button type="button" class="btn" id="heroGuideBtn">
+            새 자료 제작 안내
+          </button>
+        </div>
+        <div class="hero-specs">
+          <span class="hero-spec-item"><span class="hero-spec-dot" aria-hidden="true"></span>1280×720+ 가독성 기준</span>
+          <span class="hero-spec-item"><span class="hero-spec-dot" aria-hidden="true"></span>7종 전환 · 연타 안전</span>
+          <span class="hero-spec-item"><span class="hero-spec-dot" aria-hidden="true"></span>전 슬라이드 PDF 인쇄</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="specimen-3d" id="specimen3d">
+          <div class="specimen-backplate"></div>
+          <div class="float-chip float-chip-1">
+            <span class="chip-dot-teal"></span>
+            <span>3D · Morph · Particle</span>
+          </div>
+          <div class="float-chip float-chip-2">
+            <span class="chip-dot-amber"></span>
+            <span>View Transitions Ready</span>
+          </div>
+          <div class="hero-specimen">
+            <div class="specimen-bar">
+              <div class="specimen-dots"><span></span><span></span><span></span></div>
+              <span>16:9 DECK · SHOWCASE</span>
+            </div>
+            <div class="specimen-slide">
+              <div class="specimen-glow"></div>
+              <svg class="specimen-orbit-svg" viewBox="0 0 260 260" fill="none">
+                <ellipse cx="130" cy="130" rx="108" ry="42" transform="rotate(-28 130 130)" stroke="rgba(147,197,253,0.65)" stroke-width="1.4"/>
+                <ellipse cx="130" cy="130" rx="88" ry="34" transform="rotate(32 130 130)" stroke="rgba(94,234,212,0.58)" stroke-width="1.3"/>
+                <circle cx="130" cy="130" r="9" fill="#fde68a"/>
+                <circle cx="48" cy="174" r="4.5" fill="#93c5fd"/>
+                <circle cx="206" cy="88" r="4" fill="#5eead4"/>
+              </svg>
+              <div class="specimen-top">
+                <span>SLIDE 01 · OBSERVATORY</span>
+                <span class="specimen-badge">예시 포함</span>
+              </div>
+              <div class="specimen-body">
+                <strong>수업 발표자료 구성 및<br>전환 효과 쇼케이스</strong>
+                <span>← / → · Space · O(개요) · F(전체화면) · N(메모)</span>
+              </div>
+              <div class="specimen-footer">
+                <span>중학교 과학 · 공통</span>
+                <span>01 / 08</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+
+    <a href="#mainContent" class="hero-scroll-cue">
+      <span>자료실 둘러보기</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </a>
   </section>
-</main>
 
-<footer class="bf-footer">
-  <div class="bf-footer-inner">
-    <div class="bf-footer-brand">
-      <span>🌸</span>
-      <span>Beflower의 과학 시뮬레이션 랩 · YangSeonghwa.github.io</span>
+  <section class="pillars-section" aria-label="발표자료실 특징">
+    <div class="container">
+      <div class="pillars-grid">
+        <article class="pillar-card reveal reveal-d1">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <h2>7종 고급 전환 엔진</h2>
+          <p>모프·3D 큐브·3D 플립·마스크 리빌·렌즈 아이리스·파티클·공간 슬라이드를 지원하며, 빠르게 연타해도 깨지지 않습니다.</p>
+        </article>
+
+        <article class="pillar-card reveal reveal-d2">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h2>교실 뒷자리까지 또렷하게</h2>
+          <p>1280×720 기준 제목 36px 이상, 본문 20px 이상을 유지하고, 화면 밖 애니메이션을 자동 정지해 저사양 교실 PC에서도 부드럽습니다.</p>
+        </article>
+
+        <article class="pillar-card reveal reveal-d3">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9V2h12v7"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+          </div>
+          <h2>원클릭 PDF 인쇄 배포</h2>
+          <p>인쇄 시 모든 애니메이션과 컨트롤 바가 숨겨지고 전 슬라이드가 A4 가로 1장씩 정지 상태로 깔끔하게 출력됩니다.</p>
+        </article>
+      </div>
     </div>
-    <div class="bf-footer-links">
-      <a href="index.html">🏠 홈</a>
-      <a href="#sims">🧪 과학 시뮬레이션</a>
-      <a href="#coding">💻 프로그램 수업</a>
-      <a href="templates/simulation-template.html">🎨 템플릿</a>
-      <a href="https://github.com/YangSeonghwa/YangSeonghwa.github.io" target="_blank" rel="noopener">GitHub 저장소</a>
+  </section>
+
+  <main class="main-content" id="mainContent">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div>
+          <h2>발표자료 아카이브</h2>
+          <p>현재 사이트 동작과 전환 효과를 확인하는 예시 1개와 제작 템플릿이 등록되어 있습니다.</p>
+        </div>
+      </div>
+
+      <section class="toolbar reveal reveal-d1" aria-label="발표자료 검색 및 필터">
+        <div class="toolbar-top">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label class="sr-only" for="searchInput">발표자료 검색</label>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="단원명, 키워드, 학년으로 검색..."
+              autocomplete="off"
+            >
+            <span class="search-kbd" aria-hidden="true">/</span>
+          </div>
+
+          <div>
+            <label class="sr-only" for="subjectSelect">과목 필터</label>
+            <select id="subjectSelect" class="select-field">
+              <option value="all">과목 전체</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-sm" id="resetFiltersBtn">초기화</button>
+        </div>
+
+        <div class="toolbar-bottom">
+          <div class="grade-pills" id="gradePills" role="group" aria-label="학년 필터">
+            <span class="pill-indicator" id="pillIndicator" aria-hidden="true"></span>
+            <button type="button" class="pill-btn" data-grade="all" aria-pressed="true">전체</button>
+            <button type="button" class="pill-btn" data-grade="중1" aria-pressed="false">중1</button>
+            <button type="button" class="pill-btn" data-grade="중2" aria-pressed="false">중2</button>
+            <button type="button" class="pill-btn" data-grade="중3" aria-pressed="false">중3</button>
+            <button type="button" class="pill-btn" data-grade="공통" aria-pressed="false">공통</button>
+          </div>
+
+          <div class="toolbar-meta">
+            <span id="resultCount" aria-live="polite">총 0개 자료</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="발표자료 목록">
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <line x1="8" y1="20" x2="16" y2="20"></line>
+              <line x1="12" y1="16" x2="12" y2="20"></line>
+            </svg>
+          </div>
+          <h2 id="emptyTitle">조건에 맞는 발표자료가 없습니다</h2>
+          <p id="emptyDesc">선택한 학년·과목 필터나 검색어를 초기화해 다시 확인해 보세요.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="emptyAction">필터 초기화</button>
+        </div>
+
+        <div class="template-banner reveal">
+          <div>
+            <h3>새 수업 발표자료 시작하기</h3>
+            <p><code>templates/slide-deck-template.html</code>을 복사하고 <code>data/lessons.json</code>에 등록하면 즉시 배포할 수 있습니다.</p>
+          </div>
+          <a class="btn btn-sm" href="templates/slide-deck-template.html">템플릿 파일 열기 →</a>
+        </div>
+      </section>
     </div>
-    <div>© <span id="y"></span> Beflower · AI와 함께 만드는 과학·프로그램 수업 연구실</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>과학 수업 발표자료실 · 정적 웹 기반 교실 발표 아카이브</span>
+      <span><a href="templates/slide-deck-template.html">새 자료 템플릿 열기</a></span>
+    </div>
+  </footer>
+
+  <div
+    class="modal-backdrop"
+    id="portalModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">자료 개요</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="modalCloseBtn" aria-label="창 닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
   </div>
-</footer>
 
-<script>
-/* ==========================================================================
-   1. Theme Toggle & Scrolled Topbar Elevation
-   ========================================================================== */
-const $ = id => document.getElementById(id);
-
-function getActiveTheme() {
-  return document.documentElement.getAttribute("data-bf-theme") === "dark" ? "dark" : "light";
-}
-
-function applyTheme(theme, save = true) {
-  const root = document.documentElement;
-  root.setAttribute("data-bf-theme", theme);
-  root.classList.toggle("bf-theme-dark", theme === "dark");
-  root.classList.toggle("bf-theme-light", theme !== "dark");
-  if (document.body) {
-    document.body.classList.toggle("bf-theme-dark", theme === "dark");
-  }
-  const icon = $("themeIcon");
-  const label = $("themeLabel");
-  const btn = $("themeToggle");
-  if (icon && label && btn) {
-    if (theme === "dark") {
-      icon.textContent = "☀️";
-      label.textContent = "라이트";
-      btn.setAttribute("aria-label", "라이트 모드로 전환");
-      btn.setAttribute("aria-pressed", "true");
-    } else {
-      icon.textContent = "🌙";
-      label.textContent = "다크";
-      btn.setAttribute("aria-label", "다크 모드로 전환");
-      btn.setAttribute("aria-pressed", "false");
-    }
-  }
-  if (save) {
-    try { localStorage.setItem("bf-theme", theme); } catch (e) {}
-  }
-}
-
-applyTheme(getActiveTheme(), false);
-
-if ($("themeToggle")) {
-  $("themeToggle").addEventListener("click", () => {
-    applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
-  });
-}
-
-if (window.matchMedia) {
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
-    try {
-      if (!localStorage.getItem("bf-theme")) {
-        applyTheme(e.matches ? "dark" : "light", false);
-      }
-    } catch (err) {}
-  });
-}
-
-const topbar = $("topbar");
-if (topbar) {
-  const syncScroll = () => topbar.classList.toggle("is-scrolled", window.scrollY > 12);
-  window.addEventListener("scroll", syncScroll, { passive: true });
-  syncScroll();
-}
-
-/* ==========================================================================
-   2. Inline SVG Topic Icons (Zero External CDN Dependency)
-   ========================================================================== */
-function getTopicSvg(item) {
-  const text = `${item.title || ""} ${item.area || ""} ${item.url || ""}`;
-  if (/태양계|solar-system/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-22 12 12)"/><circle cx="19.5" cy="9.2" r="1.4" fill="currentColor"/></svg>`;
-  }
-  if (/태양|sun-surface/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
-  }
-  if (/일주운동|diurnal/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="17" cy="6" r="1" fill="currentColor"/></svg>`;
-  }
-  if (/전기|자기|electricity/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
-  }
-  if (/밝기|등급|색깔|brightness|color-distance/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-  }
-  if (/우리은하|milky-way/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 12c2.8-3.8 8-3.5 9 1.5s-5 7.5-9 4.5"/><path d="M12 12c-2.8 3.8-8 3.5-9-1.5s5-7.5 9-4.5"/></svg>`;
-  }
-  if (/성운|성단|관측|nebula|deep-sky/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>`;
-  }
-  if (/코딩|홈페이지|programming/.test(text)) {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`;
-  }
-  return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M10 9l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9"/></svg>`;
-}
-
-function getFeatureBadges(item) {
-  const txt = `${item.title || ""} ${item.desc || ""}`;
-  const out = [];
-  if (/시뮬레이션|인터랙티브/.test(txt)) out.push("시뮬레이션");
-  if (/발표|프레젠테이션|슬라이드/.test(txt)) out.push("발표 모드");
-  if (/퀴즈/.test(txt)) out.push("퀴즈");
-  if (/관측|일지/.test(txt)) out.push("관측 일지");
-  if (/비교표/.test(txt)) out.push("비교표");
-  if (/프롬프트|배포/.test(txt)) out.push("실습 가이드");
-  return out.slice(0, 3);
-}
-
-/* ==========================================================================
-   3. Science Simulations Dynamic Hub (sims.json)
-   ========================================================================== */
-let SIMS = [];
-const AREAS = ["물리", "화학", "생명", "지구과학"];
-const ICON = { "물리": "⚡", "화학": "⚗️", "생명": "🌱", "지구과학": "🪐" };
-let g = 0, a = "전체", q = "";
-
-function chip(parent, label, on, fn) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.textContent = label;
-  if (on) b.className = "on";
-  b.setAttribute("aria-pressed", on ? "true" : "false");
-  b.onclick = fn;
-  parent.appendChild(b);
-}
-
-function render() {
-  const gf = $("gradeFilter");
-  const af = $("areaFilter");
-  gf.innerHTML = '<span class="filter-label">학년</span>';
-  af.innerHTML = '<span class="filter-label">과목</span>';
-
-  [[0, "전체"], [1, "중1"], [2, "중2"], [3, "중3"]].forEach(([v, l]) =>
-    chip(gf, l, g === v, () => { g = v; render(); })
-  );
-  chip(gf, "💻 프로그램 수업", false, () => {
-    const el = $("coding");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  });
-
-  ["전체", ...AREAS].forEach(v =>
-    chip(af, (ICON[v] || "✨") + " " + v, a === v, () => { a = v; render(); })
-  );
-
-  document.querySelectorAll(".grade").forEach(el => {
-    const gr = +el.dataset.grade;
-    el.classList.toggle("is-selected", g === gr);
-    el.querySelector(".cnt").textContent = SIMS.filter(s => s.grade === gr).length;
-  });
-
-  const kw = q.trim().toLowerCase();
-  const list = SIMS.filter(s => {
-    const matchGrade = !g || s.grade === g;
-    const matchArea = a === "전체" || s.area === a;
-    const matchKw = !kw ||
-      (s.title && s.title.toLowerCase().includes(kw)) ||
-      (s.desc && s.desc.toLowerCase().includes(kw)) ||
-      (s.area && s.area.toLowerCase().includes(kw));
-    return matchGrade && matchArea && matchKw;
-  });
-
-  const countPill = $("simResultCount");
-  if (countPill) {
-    countPill.textContent = `실험실 ${list.length}개 표시 중`;
-  }
-
-  const box = $("simList");
-  box.innerHTML = "";
-  if (!list.length) {
-    box.style.display = "block";
-    if (g === 3 && a === "전체" && !kw) {
-      box.innerHTML = `
-        <div class="coming-soon-card">
-          <div class="cs-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h3>중학교 3학년 과학 콘텐츠 준비 중</h3>
-          <p>역학적 에너지 보존, 화학 반응의 규칙, 세포 분열과 유전, 기권과 날씨 단원의 인터랙티브 시뮬레이션을 순차적으로 공개할 예정입니다.</p>
-          <button type="button" class="bf-btn bf-btn-primary" id="showAllBtn">전체 학년 실험실 보기</button>
-        </div>
-      `;
-      const btn = $("showAllBtn");
-      if (btn) btn.addEventListener("click", () => { g = 0; a = "전체"; render(); });
-    } else {
-      box.innerHTML = '<div class="empty">🌱 조건에 맞는 시뮬레이션이 아직 없어요.<br>다른 학년이나 과목을 선택하거나 검색어를 지워 보세요!</div>';
-    }
-  } else {
-    box.style.display = "grid";
-    list.forEach((s, idx) => {
-      const el = document.createElement("a");
-      el.className = "sim";
-      el.href = s.url;
-      el.dataset.area = s.area || "";
-      el.style.animationDelay = `${Math.min(idx * 40, 240)}ms`;
-      const feats = getFeatureBadges(s);
-      el.innerHTML = `
-        <div>
-          <div class="sim-head">
-            <div class="sim-tags">
-              <span class="tag ${s.area}">${ICON[s.area] || "🔬"} ${s.area}</span>
-              <span class="tag grade-tag">중${s.grade}</span>
-            </div>
-            <span class="sim-icon" aria-hidden="true">${getTopicSvg(s)}</span>
-          </div>
-          <h4></h4>
-          <p></p>
-          <div class="sim-feats">${feats.map(f => `<span class="tag feat-tag">${f}</span>`).join("")}</div>
-        </div>
-        <div class="sim-footer">
-          <span>수업 열기</span>
-          <span class="sim-arrow" aria-hidden="true">↗</span>
-        </div>
-      `;
-      el.querySelector("h4").textContent = s.title;
-      el.querySelector("p").textContent = s.desc || "";
-      box.appendChild(el);
-    });
-  }
-}
-
-document.querySelectorAll(".grade").forEach(el =>
-  el.addEventListener("click", () => {
-    g = +el.dataset.grade;
-    a = "전체";
-    render();
-  })
-);
-
-document.querySelectorAll("[data-quick-grade]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    g = +btn.dataset.quickGrade;
-    a = "전체";
-    render();
-    const sec = $("sims");
-    if (sec) sec.scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-document.querySelectorAll("[data-quick-jump]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const target = document.querySelector(btn.dataset.quickJump);
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  });
-});
-
-const searchInput = $("simSearch");
-const searchClear = $("simSearchClear");
-if (searchInput && searchClear) {
-  searchInput.addEventListener("input", e => {
-    q = e.target.value || "";
-    searchClear.classList.toggle("visible", q.length > 0);
-    render();
-  });
-  searchClear.addEventListener("click", () => {
-    q = "";
-    searchInput.value = "";
-    searchClear.classList.remove("visible");
-    searchInput.focus();
-    render();
-  });
-}
-
-$("y").textContent = new Date().getFullYear();
-render();
-
-fetch("sims.json", { cache: "no-cache" })
-  .then(r => r.json())
-  .then(d => {
-    SIMS = Array.isArray(d) ? d : [];
-    if ($("statSimCount")) $("statSimCount").textContent = SIMS.length;
-    render();
-  })
-  .catch(() => {});
-
-/* ==========================================================================
-   4. Programming Lessons (lessons.json)
-   ========================================================================== */
-fetch("lessons.json", { cache: "no-cache" })
-  .then(r => r.json())
-  .then(list => {
-    const box = $("lessonList");
-    if (!Array.isArray(list) || !list.length) {
-      box.innerHTML = '<div class="empty">아직 올라온 수업 자료가 없어요.</div>';
-      return;
-    }
-    if ($("statLessonCount")) $("statLessonCount").textContent = list.length;
-    box.innerHTML = "";
-    list.forEach((l, idx) => {
-      const el = document.createElement("a");
-      el.className = "lesson";
-      el.href = l.url;
-      el.style.animationDelay = `${Math.min(idx * 60, 240)}ms`;
-      el.innerHTML = `
-        <div>
-          <div class="sim-head">
-            <div class="sim-tags">
-              <span class="tag 코딩">💻 프로그램</span>
-              <span class="tag 발표"></span>
-              ${l.level ? `<span class="tag grade-tag">${l.level}</span>` : ""}
-            </div>
-            <span class="sim-icon" style="--card-accent: var(--bf-code); --card-accent-soft: var(--bf-code-soft);" aria-hidden="true">${getTopicSvg({ title: l.title, area: "코딩", url: l.url })}</span>
-          </div>
-          <h4></h4>
-          <p></p>
-        </div>
-        <div class="lesson-footer">
-          <span>수업 열기</span>
-          <span class="sim-arrow" style="--card-accent: var(--bf-code); --card-accent-soft: var(--bf-code-soft);" aria-hidden="true">→</span>
-        </div>
-      `;
-      el.querySelector(".tag.발표").textContent = l.type || "수업";
-      el.querySelector("h4").textContent = l.title;
-      el.querySelector("p").textContent = l.desc || "";
-      box.appendChild(el);
-    });
-  })
-  .catch(() => {
-    $("lessonList").innerHTML = '<div class="empty">수업 자료를 불러오지 못했어요.</div>';
-  });
-
-/* ==========================================================================
-   5. Scroll Reveal & Section Quick-Tab Spy (IntersectionObserver)
-   ========================================================================== */
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  document.querySelectorAll(".bf-reveal").forEach(el => revealObserver.observe(el));
-
-  const tabLinks = document.querySelectorAll(".site-tabs a[data-section]");
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        tabLinks.forEach(link => {
-          link.classList.toggle("is-active", link.dataset.section === id);
-        });
-      }
-    });
-  }, { rootMargin: "-25% 0px -60% 0px" });
-
-  document.querySelectorAll("section.hub-section").forEach(sec => sectionObserver.observe(sec));
-} else {
-  document.querySelectorAll(".bf-reveal").forEach(el => el.classList.add("is-visible"));
-}
-</script>
+  <script src="assets/js/portal.js"></script>
 </body>
 </html>
