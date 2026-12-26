@@ -52,18 +52,9 @@ yangseonghwa.github.io/
 ```
 
 ### `data/lessons.json` 스키마
-- `id` (string): 고유 식별자
-- `title` (string): 발표자료 제목
-- `grade` (string): `"중1"`, `"중2"`, `"중3"`, `"공통"`
-- `subject` (string): 과목명 (예: `"과학"`)
-- `coverTheme` (string, 선택): `"cobalt"`, `"teal"`, `"amber"`, `"slate"`
-- `isExample` (boolean, 선택): 예시 자료 배지 표시 여부
-- `slideCount` (number): 총 슬라이드 수
-- `updated` (string): 최종 수정일 (`YYYY-MM-DD`)
-- `url` (string): 발표자료 상대 경로 (예: `"lessons/example-guide/index.html"`)
-- `summary` (string): 카드 요약 문구
-- `tags` (string[]): 검색용 태그 배열
-- `objectives` / `slides` / `teacherTip` (선택): 개요 모달용 메타 정보
+> **필독**: 수업을 추가하기 전에 단일 기준 문서인 [**GUIDELINES.md**](GUIDELINES.md)를 먼저 읽으세요.
+
+필드 상세, 레이아웃 마크업, 전환 7종, 품질 기준 및 완료 전 체크리스트는 모두 [GUIDELINES.md](GUIDELINES.md)를 따릅니다.
 
 ## 기술 스택
 - 순수 HTML5 / CSS3 / Vanilla JavaScript (빌드 단계 없음)

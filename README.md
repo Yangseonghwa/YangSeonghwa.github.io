@@ -23,8 +23,7 @@ python3 -m http.server 8000
 브라우저에서 `http://127.0.0.1:8000`으로 접속합니다.
 
 ## 새 발표자료 추가 방법
-1. `templates/slide-deck-template.html`을 `lessons/<폴더명>/index.html`로 복사하고 `../` 경로를 `../../`로 수정합니다.
-2. `data/lessons.json` 배열에 항목 1개를 추가하면 포털 메인에 카드가 자동으로 생성됩니다.
-3. 또는 저장소 루트에서 `python3 scripts/pages_tool.py add-lesson --slug <슬러그> --grade 중1 --title "<제목>" --summary "<요약>"` 명령으로 파일 생성과 목록 등록을 한 번에 할 수 있습니다.
+> **필독**: 수업을 추가하기 전에 단일 기준 문서인 [**GUIDELINES.md**](GUIDELINES.md)를 먼저 읽으세요.
 
-자세한 설계 규칙은 [GUIDELINES.md](GUIDELINES.md), 구조·검증은 [PROJECT.md](PROJECT.md), 배포 절차는 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)를 참고하세요.
+수업 추가 절차(CLI 스캐폴딩·템플릿 복사·`data/lessons.json` 등록·검사·커밋·푸시), 전환 7종, 레이아웃 예시, 품질 기준 및 체크리스트는 모두 [GUIDELINES.md](GUIDELINES.md)에서 관리합니다.  
+구조·검증은 [PROJECT.md](PROJECT.md), 배포 절차는 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)를 참고하세요.
