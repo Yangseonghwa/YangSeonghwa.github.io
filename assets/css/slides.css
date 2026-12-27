@@ -1,5 +1,5 @@
 /* ==========================================================================
-   과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (Clean Rewrite v3.0)
+   과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (v3.1 Luminous Observatory)
    Logical Stage: 1600 × 900 (scaled proportionally via transform: scale)
    Safe Inner Area: 1432 × 764 (padding: 68px 84px)
    External Dependency: Pretendard webfont CDN only.
@@ -13,6 +13,8 @@
   --stage-h: 900px;
   --pad-y: 68px;
   --pad-x: 84px;
+  --px: 0;
+  --py: 0;
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -26,8 +28,11 @@
   --ink-2: #c5d4ee;
   --ink-3: #8ea3c7;
   --line: rgba(168, 200, 255, 0.16);
-  --line-strong: rgba(168, 200, 255, 0.32);
-  --specular: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(168, 200, 255, 0.34);
+  --specular: rgba(255, 255, 255, 0.28);
+  --specular-soft: rgba(255, 255, 255, 0.12);
+  --horizon-line: rgba(120, 178, 255, 0.11);
+  --vignette-edge: rgba(2, 5, 14, 0.56);
 
   /* Subject Default: general */
   --accent: #63a4ff;
@@ -111,7 +116,10 @@ html[data-theme="light"] {
   --ink-3: #5b6f8f;
   --line: rgba(15, 23, 42, 0.12);
   --line-strong: rgba(15, 23, 42, 0.24);
-  --specular: rgba(255, 255, 255, 0.92);
+  --specular: rgba(255, 255, 255, 0.94);
+  --specular-soft: rgba(255, 255, 255, 0.62);
+  --horizon-line: rgba(20, 88, 214, 0.085);
+  --vignette-edge: rgba(148, 174, 216, 0.22);
 
   --accent: #1458d6;
   --accent-2: #0a8f7e;
@@ -177,45 +185,109 @@ a {
 }
 
 /* ==========================================================================
-   Full-Bleed Ambient Mesh Aurora + Canvas
+   Full-Bleed Ambient Dual Aurora + Perspective Horizon Grid + Vignette
+   (Pure soft radial gradients — zero large animated blur for classroom PCs)
    ========================================================================== */
 .ambient-mesh {
   position: fixed;
-  inset: -12%;
+  inset: -16%;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(46% 42% at 18% 22%, var(--mesh-a), transparent 72%),
-    radial-gradient(42% 40% at 84% 28%, var(--mesh-b), transparent 72%),
-    radial-gradient(48% 44% at 52% 88%, var(--mesh-c), transparent 72%),
+    radial-gradient(48% 44% at 16% 20%, var(--mesh-a), transparent 72%),
+    radial-gradient(44% 42% at 86% 24%, var(--mesh-b), transparent 72%),
+    radial-gradient(50% 44% at 50% 90%, var(--mesh-c), transparent 72%),
     var(--bg-deep);
-  filter: blur(28px);
-  animation: aurora-drift 22s ease-in-out infinite alternate;
+  transform: translate3d(calc(var(--px, 0) * -22px), calc(var(--py, 0) * -14px), 0);
+  will-change: transform;
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+}
+
+.ambient-aurora-2 {
+  position: fixed;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    radial-gradient(38% 34% at 72% 72%, var(--mesh-a), transparent 70%),
+    radial-gradient(36% 30% at 28% 76%, var(--mesh-b), transparent 70%),
+    radial-gradient(28% 24% at 50% 16%, var(--mesh-c), transparent 68%);
+  transform: translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 12px), 0);
+  will-change: transform, opacity;
+  animation: aurora-drift-b 30s ease-in-out infinite alternate;
 }
 
 @keyframes aurora-drift {
-  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
-  50% { transform: translate3d(1.5%, 1.2%, 0) scale(1.04); }
-  100% { transform: translate3d(-0.8%, 1.6%, 0) scale(1.02); }
+  0% { opacity: 0.90; }
+  50% { opacity: 1; }
+  100% { opacity: 0.86; }
+}
+
+@keyframes aurora-drift-b {
+  0% { opacity: 0.56; }
+  50% { opacity: 0.82; }
+  100% { opacity: 0.60; }
+}
+
+.ambient-perspective {
+  position: fixed;
+  left: -25%;
+  right: -25%;
+  bottom: -14%;
+  height: 54vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 520px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 100%);
+}
+
+.ambient-perspective::before {
+  content: "";
+  position: absolute;
+  inset: -40% 0 0 0;
+  background-image:
+    linear-gradient(var(--horizon-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--horizon-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: rotateX(68deg) translate3d(calc(var(--px, 0) * -28px), 0, 0);
+  transform-origin: center top;
+  animation: horizon-flow 16s linear infinite;
+}
+
+@keyframes horizon-flow {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 64px, 0 0; }
 }
 
 .ambient-grid {
   position: fixed;
-  inset: 0;
+  inset: -4%;
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 184, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 184, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(148, 184, 255, 0.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 184, 255, 0.042) 1px, transparent 1px);
   background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 18%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 18%, transparent 100%);
+  transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px), 0);
+  mask-image: radial-gradient(ellipse 88% 80% at 50% 50%, #000 18%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 80% at 50% 50%, #000 18%, transparent 100%);
 }
 
 html[data-theme="light"] .ambient-grid {
   background-image:
-    linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(15, 23, 42, 0.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.042) 1px, transparent 1px);
+}
+
+.ambient-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 82% 78% at 50% 50%, transparent 48%, var(--vignette-edge) 100%);
 }
 
 #ambientCanvas {
@@ -286,7 +358,11 @@ html[data-theme="light"] .ambient-grid {
   background: var(--bg-stage);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
-  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.44), inset 0 1px 0 var(--specular);
+  box-shadow:
+    0 38px 104px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 var(--specular),
+    inset 1px 0 0 var(--specular-soft);
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
@@ -297,7 +373,10 @@ html[data-theme="light"] .ambient-grid {
 }
 
 html[data-theme="light"] .slide {
-  box-shadow: 0 28px 72px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 30px 80px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.72);
 }
 
 .slide::before {
@@ -308,8 +387,53 @@ html[data-theme="light"] .slide {
   right: 6%;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
-  opacity: 0.72;
+  opacity: 0.78;
   pointer-events: none;
+}
+
+/* Occasional subtle light-sweep sheen across the active cover slide */
+.arch-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.065) 48%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.04) 52%,
+    transparent 64%
+  );
+  transform: translate3d(-120%, 0, 0);
+  opacity: 0;
+}
+
+html[data-theme="light"] .arch-cover::after {
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 62%
+  );
+}
+
+.slide.is-active.arch-cover::after {
+  animation: sheen-sweep 11s ease-in-out 1.4s infinite;
+}
+
+@keyframes sheen-sweep {
+  0%, 72% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  76% { opacity: 1; }
+  94% { transform: translate3d(120%, 0, 0); opacity: 1; }
+  100% { transform: translate3d(120%, 0, 0); opacity: 0; }
+}
+
+@keyframes title-shimmer {
+  0%, 60% { background-position: 0% 50%; }
+  85% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .slide.is-active {
@@ -426,6 +550,18 @@ html[data-theme="light"] .slide {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.arch-cover .cover-title .grad-text,
+.arch-divider .divider-title .grad-text {
+  background-image: linear-gradient(112deg, var(--accent) 0%, var(--accent-2) 42%, #ffffff 50%, var(--accent-2) 58%, var(--accent) 100%);
+  background-size: 240% 100%;
+  animation: title-shimmer 10s ease-in-out infinite;
+}
+
+html[data-theme="light"] .arch-cover .cover-title .grad-text,
+html[data-theme="light"] .arch-divider .divider-title .grad-text {
+  background-image: linear-gradient(112deg, var(--accent) 0%, var(--accent-2) 44%, #3b82f6 50%, var(--accent-2) 56%, var(--accent) 100%);
 }
 
 .glow-text {
@@ -604,13 +740,31 @@ html[data-theme="light"] .slide {
 }
 
 .glass-card::after,
-.card::after {
+.card::after,
+.intent-card::after,
+.contrast-card::after,
+.spectrum-card::after,
+.diagram-canvas::after,
+.dialogue-prompt-card::after,
+.timer-widget::after,
+.bridge-panel::after {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--specular), transparent);
   pointer-events: none;
+}
+
+.intent-card,
+.contrast-card,
+.spectrum-card,
+.diagram-canvas,
+.dialogue-prompt-card,
+.timer-widget,
+.bridge-panel {
+  position: relative;
+  box-shadow: var(--shadow-card), inset 1px 0 0 var(--specular-soft);
 }
 
 .glass-card h3,
@@ -1481,9 +1635,22 @@ html[data-theme="light"] .diagram-canvas {
 }
 
 .timer-btn.is-primary {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   border-color: transparent;
   color: #051020;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 20px -8px var(--accent-glow);
+}
+
+.timer-btn.is-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.34) 50%, transparent 70%);
+  transform: translate3d(-120%, 0, 0);
+  animation: sheen-sweep 9s ease-in-out 2s infinite;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1664,6 +1831,7 @@ html[data-theme="light"] .hud-dock {
   background: var(--accent-soft);
   color: var(--accent);
   border-color: var(--accent);
+  box-shadow: inset 0 1px 0 var(--specular-soft);
 }
 
 .hud-select {
@@ -1826,13 +1994,36 @@ html[data-theme="light"] .notes-drawer {
 }
 
 /* ==========================================================================
-   Safe / Lite Mode (?lite=1) & Reduced Motion
+   Safe / Lite Mode (?lite=1), Tab Hidden Pause & Reduced Motion
    ========================================================================== */
+html.is-tab-hidden .ambient-mesh,
+html.is-tab-hidden .ambient-aurora-2,
+html.is-tab-hidden .ambient-perspective::before,
+html.is-tab-hidden .cover-orbit-spin,
+html.is-tab-hidden .svg-pulse,
+html.is-tab-hidden .slide.is-active.arch-cover::after,
+html.is-tab-hidden .arch-cover .cover-title .grad-text,
+html.is-tab-hidden .arch-divider .divider-title .grad-text,
+html.is-tab-hidden .timer-btn.is-primary::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-mesh,
+  .ambient-aurora-2,
+  .ambient-perspective::before,
   .cover-orbit-spin,
-  .svg-pulse {
+  .svg-pulse,
+  .slide.is-active.arch-cover::after,
+  .arch-cover .cover-title .grad-text,
+  .arch-divider .divider-title .grad-text,
+  .timer-btn.is-primary::after {
     animation: none !important;
+  }
+  .ambient-mesh,
+  .ambient-aurora-2,
+  .ambient-grid {
+    transform: none !important;
   }
   .slide [data-stagger] {
     opacity: 1 !important;
@@ -1849,9 +2040,25 @@ html[data-theme="light"] .notes-drawer {
 }
 
 html.is-lite .ambient-mesh,
+html.is-lite .ambient-aurora-2,
+html.is-lite .ambient-perspective::before,
 html.is-lite .cover-orbit-spin,
-html.is-lite .svg-pulse {
+html.is-lite .svg-pulse,
+html.is-lite .slide.is-active.arch-cover::after,
+html.is-lite .arch-cover .cover-title .grad-text,
+html.is-lite .arch-divider .divider-title .grad-text,
+html.is-lite .timer-btn.is-primary::after {
   animation: none !important;
+}
+
+html.is-lite .ambient-mesh,
+html.is-lite .ambient-aurora-2,
+html.is-lite .ambient-grid {
+  transform: none !important;
+}
+
+html.is-lite .ambient-perspective {
+  display: none !important;
 }
 
 html.is-lite #ambientCanvas,
@@ -1891,7 +2098,10 @@ html.is-print body {
 }
 
 html.is-print .ambient-mesh,
+html.is-print .ambient-aurora-2,
+html.is-print .ambient-perspective,
 html.is-print .ambient-grid,
+html.is-print .ambient-vignette,
 html.is-print #ambientCanvas,
 html.is-print #fxCanvas,
 html.is-print .progress-rail,
@@ -1978,7 +2188,10 @@ html.is-print .intent-meter-fill[data-level="low"] { width: 26% !important; }
   }
 
   .ambient-mesh,
+  .ambient-aurora-2,
+  .ambient-perspective,
   .ambient-grid,
+  .ambient-vignette,
   #ambientCanvas,
   #fxCanvas,
   .progress-rail,

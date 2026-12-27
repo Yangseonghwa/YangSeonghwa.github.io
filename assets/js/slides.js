@@ -1,7 +1,10 @@
 /* ==========================================================================
-   과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (Clean Rewrite v3.0)
+   과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (v3.1 Luminous Observatory)
    - Fixed 1600×900 logical stage with live viewport proportional scaling
-   - Full-bleed subject-aware ambient Canvas + transition FX particle burst
+   - Full-bleed dual aurora + perspective horizon grid + vignette backdrop
+   - Background-only smoothed mouse parallax (--px / --py, zero text wobble)
+   - Multi-depth ambient Canvas (stars + constellation + orbital arcs) + FX burst
+   - Tab-hidden CSS/Canvas animation pause (html.is-tab-hidden)
    - 7 unified cinematic transitions (rapid-key-press safe)
    - Auto-hiding floating glass HUD dock (mouse move / H key, 2.2s idle fade)
    - Circular SVG ring timer, progressive reveal (R), Overview (O), Notes (N)
@@ -127,9 +130,12 @@
     return el;
   }
 
-  ensureEl("ambientMesh", "div", "ambient-mesh", true);
-  ensureEl("ambientGrid", "div", "ambient-grid", true);
   const ambientCanvas = ensureEl("ambientCanvas", "canvas", "", true);
+  ensureEl("ambientVignette", "div", "ambient-vignette", true);
+  ensureEl("ambientGrid", "div", "ambient-grid", true);
+  ensureEl("ambientPerspective", "div", "ambient-perspective", true);
+  ensureEl("ambientAurora2", "div", "ambient-aurora-2", true);
+  ensureEl("ambientMesh", "div", "ambient-mesh", true);
   const fxCanvas = ensureEl("fxCanvas", "canvas", "", false);
 
   let progressRail = document.getElementById("progressRail");
@@ -259,8 +265,92 @@
     else applyTheme("dark");
   }
 
-  // ---------- Lite / Safe Mode ----------
+  // ---------- Lite / Safe Mode & Background-Only Parallax ----------
   let ambientCtrl = null;
+  let parallaxCtrl = null;
+  const parallax = { targetX: 0, targetY: 0, curX: 0, curY: 0 };
+
+  function syncTabHidden() {
+    htmlEl.classList.toggle("is-tab-hidden", document.hidden);
+    if (document.hidden) {
+      ambientCtrl?.stop();
+      parallaxCtrl?.stop();
+    } else if (!liteMode && !prefersReduced() && !isPrintMode) {
+      ambientCtrl?.start();
+    }
+  }
+  document.addEventListener("visibilitychange", syncTabHidden);
+
+  function initParallax() {
+    let rafId = null;
+
+    function applyVars() {
+      htmlEl.style.setProperty("--px", parallax.curX.toFixed(4));
+      htmlEl.style.setProperty("--py", parallax.curY.toFixed(4));
+    }
+
+    function step() {
+      if (document.hidden || liteMode || prefersReduced() || isPrintMode) {
+        rafId = null;
+        return;
+      }
+      parallax.curX += (parallax.targetX - parallax.curX) * 0.08;
+      parallax.curY += (parallax.targetY - parallax.curY) * 0.08;
+      applyVars();
+      if (
+        Math.abs(parallax.targetX - parallax.curX) > 0.001 ||
+        Math.abs(parallax.targetY - parallax.curY) > 0.001
+      ) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        parallax.curX = parallax.targetX;
+        parallax.curY = parallax.targetY;
+        applyVars();
+        rafId = null;
+      }
+    }
+
+    function kick() {
+      if (!rafId && !document.hidden && !liteMode && !prefersReduced() && !isPrintMode) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    }
+
+    function stop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function reset() {
+      stop();
+      parallax.targetX = 0;
+      parallax.targetY = 0;
+      parallax.curX = 0;
+      parallax.curY = 0;
+      applyVars();
+    }
+
+    parallaxCtrl = { stop, reset };
+    applyVars();
+
+    window.addEventListener("pointermove", (e) => {
+      if (prefersReduced() || liteMode || document.hidden || isPrintMode || e.pointerType === "touch") return;
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      parallax.targetX = Math.max(-1, Math.min(1, (e.clientX / vw) * 2 - 1));
+      parallax.targetY = Math.max(-1, Math.min(1, (e.clientY / vh) * 2 - 1));
+      kick();
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", () => {
+      parallax.targetX = 0;
+      parallax.targetY = 0;
+      kick();
+    }, { passive: true });
+  }
+
   function applyLiteMode(enabled, persist = true) {
     liteMode = Boolean(enabled);
     htmlEl.classList.toggle("is-lite", liteMode);
@@ -271,11 +361,15 @@
       hudLite.classList.toggle("is-active", liteMode);
       hudLite.textContent = liteMode ? "안전모드 ON" : "안전모드";
     }
-    if (liteMode) ambientCtrl?.stop();
-    else ambientCtrl?.start();
+    if (liteMode) {
+      ambientCtrl?.stop();
+      parallaxCtrl?.reset();
+    } else {
+      ambientCtrl?.start();
+    }
   }
 
-  // ---------- Ambient Scientific Canvas ----------
+  // ---------- Multi-Depth Ambient Scientific Canvas ----------
   function initAmbientCanvas() {
     const ctx = ambientCanvas.getContext("2d");
     if (!ctx) return;
@@ -285,16 +379,28 @@
     let dpr = 1;
     let rafId = null;
     let tick = 0;
+    let stars = [];
     let nodes = [];
 
-    function createNodes() {
-      const count = w < 900 ? 22 : 42;
+    function createScene() {
+      const starCount = w < 900 ? 34 : 68;
+      stars = Array.from({ length: starCount }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.7 + (i % 3) * 0.5,
+        depth: 0.25 + Math.random() * 0.75,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.012 + Math.random() * 0.022,
+      }));
+
+      const count = w < 900 ? 22 : 40;
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.18,
-        r: 1.4 + (i % 4) * 0.9,
+        vx: (Math.random() - 0.5) * 0.20,
+        vy: (Math.random() - 0.5) * 0.16,
+        r: 1.4 + (i % 4) * 0.85,
+        depth: 0.7 + (i % 3) * 0.28,
         phase: Math.random() * Math.PI * 2,
       }));
     }
@@ -306,7 +412,7 @@
       ambientCanvas.width = Math.floor(w * dpr);
       ambientCanvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createNodes();
+      createScene();
       if (liteMode || prefersReduced()) draw(0);
     }
 
@@ -315,23 +421,39 @@
       ctx.clearRect(0, 0, w, h);
       const isLight = htmlEl.getAttribute("data-theme") === "light";
       const alphaScale = isLight ? 0.45 : 1;
+      const px = parallax.curX;
+      const py = parallax.curY;
 
-      // Subtle drifting orbital curves
+      // Subtle drifting orbital curves (deep layer)
       ctx.save();
-      ctx.translate(w * 0.5, h * 0.5);
-      ctx.rotate(tick * 0.0005);
-      ctx.strokeStyle = `rgba(${palette.a}, ${(0.09 * alphaScale).toFixed(3)})`;
+      ctx.translate(w * 0.5 + px * -10, h * 0.5 + py * -8);
+      ctx.rotate(tick * 0.00045);
+      ctx.strokeStyle = `rgba(${palette.a}, ${(0.095 * alphaScale).toFixed(3)})`;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.ellipse(0, 0, w * 0.44, h * 0.24, -0.25, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, w * 0.45, h * 0.26, -0.25, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.strokeStyle = `rgba(${palette.b}, ${(0.07 * alphaScale).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${palette.b}, ${(0.075 * alphaScale).toFixed(3)})`;
       ctx.beginPath();
-      ctx.ellipse(0, 0, w * 0.36, h * 0.30, 0.35, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, w * 0.37, h * 0.32, 0.35, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      const maxD = w < 900 ? 110 : 155;
+      // Far twinkling starfield (slower parallax)
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const sx = (s.x + px * -14 * s.depth + w) % w;
+        const sy = (s.y + py * -10 * s.depth + h) % h;
+        const tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(tick * s.speed + s.phase));
+        const rgb = isLight ? palette.a : (i % 5 === 0 ? palette.c : i % 3 === 0 ? palette.b : "236, 244, 255");
+        ctx.fillStyle = `rgba(${rgb}, ${(tw * 0.52 * alphaScale).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Mid constellation nodes (stronger parallax)
+      const projected = new Array(nodes.length);
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (!liteMode && !prefersReduced()) {
@@ -342,8 +464,19 @@
           if (n.y < -20) n.y = h + 20;
           if (n.y > h + 20) n.y = -20;
         }
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
+        projected[i] = {
+          x: n.x + px * -24 * n.depth,
+          y: n.y + py * -16 * n.depth,
+          r: n.r,
+          phase: n.phase,
+        };
+      }
+
+      const maxD = w < 900 ? 110 : 155;
+      for (let i = 0; i < projected.length; i++) {
+        const n = projected[i];
+        for (let j = i + 1; j < projected.length; j++) {
+          const m = projected[j];
           const dx = n.x - m.x;
           const dy = n.y - m.y;
           const d2 = dx * dx + dy * dy;
@@ -359,7 +492,7 @@
         }
         const glow = 0.72 + Math.sin(tick * 0.025 + n.phase) * 0.28;
         const rgb = i % 7 === 0 ? palette.c : i % 3 === 0 ? palette.b : palette.a;
-        ctx.fillStyle = `rgba(${rgb}, ${(0.55 * glow * alphaScale).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${rgb}, ${(0.58 * glow * alphaScale).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -390,10 +523,6 @@
     ambientCtrl = { start, stop };
     resize();
     window.addEventListener("resize", resize, { passive: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop();
-      else start();
-    });
     start();
   }
 
@@ -931,7 +1060,9 @@
     }, 350);
   } else {
     updateStageScale();
+    initParallax();
     initAmbientCanvas();
+    syncTabHidden();
     const hashNum = Number(window.location.hash.replace("#", ""));
     const startIdx = Number.isInteger(hashNum) && hashNum >= 1 && hashNum <= slides.length ? hashNum - 1 : 0;
     slides.forEach((s, i) => s.classList.toggle("is-active", i === startIdx));

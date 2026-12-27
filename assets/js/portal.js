@@ -1,10 +1,12 @@
 /* ==========================================================================
-   과학 수업 발표자료실 — Portal Interactive Engine (v3.0)
+   과학 수업 발표자료실 — Portal Interactive Engine (v3.1 Luminous Observatory)
    - Single #liteModeBtn binding (zero duplicate creation)
    - Dark-first cinematic theme with toggle
-   - Ambient hero canvas (auto-paused when off-screen / hidden / lite)
-   - 3D specimen tilt, card tilt, sliding grade pill indicator, search (/)
-   - Overview & authoring guide modals
+   - Background-only smoothed mouse parallax (--px / --py, zero text wobble)
+   - Multi-depth ambient hero canvas (stars + constellation + orbital arcs)
+   - Auto-paused CSS & Canvas animations when tab is hidden / off-screen / lite
+   - 3D specimen tilt, card tilt + glass spotlight (--spot-x / --spot-y)
+   - Sliding grade pill indicator, search (/), overview & authoring modals
    ========================================================================== */
 
 (() => {
@@ -32,6 +34,7 @@
 
   let liteMode = loadLiteMode();
   let heroCanvasController = null;
+  let parallaxController = null;
 
   const state = {
     lessons: [],
@@ -66,6 +69,9 @@
   const modalFooter = document.getElementById("modalFooter");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
 
+  // Shared smoothed background parallax state (read by CSS vars & hero canvas)
+  const parallax = { targetX: 0, targetY: 0, curX: 0, curY: 0 };
+
   function escapeHtml(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -80,6 +86,18 @@
     if (!val || /^(javascript|data|vbscript):/i.test(val)) return "#";
     return val;
   }
+
+  // ---------- Tab Visibility (pause CSS animations when hidden) ----------
+  function syncTabHidden() {
+    htmlEl.classList.toggle("is-tab-hidden", document.hidden);
+    if (document.hidden) {
+      heroCanvasController?.stop();
+      parallaxController?.stop();
+    } else if (!liteMode && !prefersReduced()) {
+      heroCanvasController?.start();
+    }
+  }
+  document.addEventListener("visibilitychange", syncTabHidden);
 
   // ---------- Theme (Dark Default) ----------
   function applyTheme(theme) {
@@ -120,11 +138,86 @@
       liteModeBtn.textContent = liteMode ? "안전모드 ON" : "안전모드";
       liteModeBtn.setAttribute("aria-label", liteMode ? "저사양 안전 모드 끄기" : "저사양 안전 모드 켜기");
     }
-    if (liteMode) heroCanvasController?.stop();
-    else heroCanvasController?.start();
+    if (liteMode) {
+      heroCanvasController?.stop();
+      parallaxController?.reset();
+    } else {
+      heroCanvasController?.start();
+    }
   }
 
   liteModeBtn?.addEventListener("click", () => applyLiteMode(!liteMode));
+
+  // ---------- Background-Only Mouse Parallax (--px / --py) ----------
+  function initParallax() {
+    let rafId = null;
+
+    function applyVars() {
+      htmlEl.style.setProperty("--px", parallax.curX.toFixed(4));
+      htmlEl.style.setProperty("--py", parallax.curY.toFixed(4));
+    }
+
+    function step() {
+      if (document.hidden || liteMode || prefersReduced()) {
+        rafId = null;
+        return;
+      }
+      parallax.curX += (parallax.targetX - parallax.curX) * 0.08;
+      parallax.curY += (parallax.targetY - parallax.curY) * 0.08;
+      applyVars();
+      if (
+        Math.abs(parallax.targetX - parallax.curX) > 0.001 ||
+        Math.abs(parallax.targetY - parallax.curY) > 0.001
+      ) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        parallax.curX = parallax.targetX;
+        parallax.curY = parallax.targetY;
+        applyVars();
+        rafId = null;
+      }
+    }
+
+    function kick() {
+      if (!rafId && !document.hidden && !liteMode && !prefersReduced()) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    }
+
+    function stop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function reset() {
+      stop();
+      parallax.targetX = 0;
+      parallax.targetY = 0;
+      parallax.curX = 0;
+      parallax.curY = 0;
+      applyVars();
+    }
+
+    parallaxController = { stop, reset };
+    applyVars();
+
+    window.addEventListener("pointermove", (e) => {
+      if (prefersReduced() || liteMode || document.hidden || e.pointerType === "touch") return;
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      parallax.targetX = Math.max(-1, Math.min(1, (e.clientX / vw) * 2 - 1));
+      parallax.targetY = Math.max(-1, Math.min(1, (e.clientY / vh) * 2 - 1));
+      kick();
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", () => {
+      parallax.targetX = 0;
+      parallax.targetY = 0;
+      kick();
+    }, { passive: true });
+  }
 
   // ---------- Scroll Progress ----------
   let scrollTicking = false;
@@ -178,7 +271,7 @@
     });
   }
 
-  // ---------- Hero Ambient Canvas ----------
+  // ---------- Multi-Depth Hero Ambient Canvas ----------
   function initHeroCanvas() {
     if (!heroCanvas || !heroEl) return;
     const ctx = heroCanvas.getContext("2d");
@@ -188,17 +281,30 @@
     let isVisible = true;
     let w = 0;
     let h = 0;
+    let stars = [];
     let nodes = [];
     let t = 0;
 
-    function createNodes() {
-      const count = w < 700 ? 22 : 40;
+    function createScene() {
+      const starCount = w < 700 ? 28 : 54;
+      stars = Array.from({ length: starCount }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.7 + (i % 3) * 0.55,
+        depth: 0.3 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.025,
+      }));
+
+      const count = w < 700 ? 20 : 38;
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: (Math.random() - 0.5) * 0.20,
-        r: 1.5 + (i % 4) * 0.85,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.18,
+        r: 1.4 + (i % 4) * 0.85,
+        depth: 0.75 + (i % 3) * 0.25,
+        phase: Math.random() * Math.PI * 2,
       }));
     }
 
@@ -210,7 +316,7 @@
       heroCanvas.width = Math.floor(w * dpr);
       heroCanvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createNodes();
+      createScene();
     }
 
     function draw() {
@@ -219,34 +325,78 @@
       const isDark = htmlEl.getAttribute("data-theme") !== "light";
       const rgb = isDark ? "90, 176, 255" : "20, 88, 214";
       const rgb2 = isDark ? "46, 230, 197" : "10, 143, 126";
+      const rgb3 = isDark ? "253, 224, 71" : "199, 107, 6";
+      const alphaScale = isDark ? 1 : 0.62;
+      const px = parallax.curX;
+      const py = parallax.curY;
 
+      // Subtle drifting orbital curves (deep layer)
+      ctx.save();
+      ctx.translate(w * 0.5 + px * -10, h * 0.5 + py * -8);
+      ctx.rotate(t * 0.00045);
+      ctx.strokeStyle = `rgba(${rgb}, ${(0.10 * alphaScale).toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w * 0.44, h * 0.30, -0.26, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(${rgb2}, ${(0.08 * alphaScale).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w * 0.34, h * 0.22, 0.36, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Far twinkling stars (gentle parallax)
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const sx = (s.x + px * -14 * s.depth + w) % w;
+        const sy = (s.y + py * -10 * s.depth + h) % h;
+        const tw = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        const col = i % 5 === 0 ? rgb3 : i % 3 === 0 ? rgb2 : "235, 244, 255";
+        ctx.fillStyle = `rgba(${isDark ? col : rgb}, ${(tw * (isDark ? 0.58 : 0.28)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Mid constellation nodes (stronger parallax)
+      const projected = new Array(nodes.length);
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         n.x += n.vx;
         n.y += n.vy;
-        if (n.x < -10) n.x = w + 10;
-        if (n.x > w + 10) n.x = -10;
-        if (n.y < -10) n.y = h + 10;
-        if (n.y > h + 10) n.y = -10;
+        if (n.x < -12) n.x = w + 12;
+        if (n.x > w + 12) n.x = -12;
+        if (n.y < -12) n.y = h + 12;
+        if (n.y > h + 12) n.y = -12;
+        projected[i] = {
+          x: n.x + px * -22 * n.depth,
+          y: n.y + py * -16 * n.depth,
+          r: n.r,
+          phase: n.phase,
+        };
+      }
 
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const dx = n.x - m.x;
-          const dy = n.y - m.y;
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+        for (let j = i + 1; j < projected.length; j++) {
+          const q = projected[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 < 140 * 140) {
-            const a = (1 - Math.sqrt(d2) / 140) * (isDark ? 0.22 : 0.14);
+          if (d2 < 142 * 142) {
+            const a = (1 - Math.sqrt(d2) / 142) * (isDark ? 0.22 : 0.14);
             ctx.strokeStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
             ctx.stroke();
           }
         }
-        ctx.fillStyle = `rgba(${i % 3 === 0 ? rgb2 : rgb}, ${isDark ? 0.65 : 0.40})`;
+        const glow = 0.72 + Math.sin(t * 0.025 + p.phase) * 0.28;
+        ctx.fillStyle = `rgba(${i % 3 === 0 ? rgb2 : rgb}, ${((isDark ? 0.72 : 0.42) * glow).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -276,7 +426,6 @@
     heroCanvasController = { start, stop };
     resize();
     window.addEventListener("resize", resize, { passive: true });
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
@@ -343,10 +492,14 @@
     card.addEventListener("pointermove", (e) => {
       if (prefersReduced() || liteMode || e.pointerType === "touch") return;
       const r = card.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
+      const pxPct = ((e.clientX - r.left) / r.width) * 100;
+      const pyPct = ((e.clientY - r.top) / r.height) * 100;
+      const nx = pxPct / 100 - 0.5;
+      const ny = pyPct / 100 - 0.5;
       card.style.setProperty("--cry", `${(nx * 5).toFixed(2)}deg`);
       card.style.setProperty("--crx", `${(-ny * 4).toFixed(2)}deg`);
+      card.style.setProperty("--spot-x", `${pxPct.toFixed(1)}%`);
+      card.style.setProperty("--spot-y", `${pyPct.toFixed(1)}%`);
     }, { passive: true });
     card.addEventListener("pointerleave", () => {
       card.style.setProperty("--crx", "0deg");
@@ -543,10 +696,12 @@ python3 scripts/pages_tool.py validate</pre>
   // Boot
   initTheme();
   applyLiteMode(liteMode, false);
+  initParallax();
   updateScrollProgress();
   initReveals();
   initSpecimenTilt();
   initHeroCanvas();
+  syncTabHidden();
   movePillIndicator();
   loadLessons();
 })();

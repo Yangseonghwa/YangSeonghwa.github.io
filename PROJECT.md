@@ -1,13 +1,16 @@
 # PROJECT.md — 과학 수업 발표자료실
 
-마지막 갱신: 2026-12-26 by gemini
+마지막 갱신: 2026-12-27 by gemini
 
 ## 목적
-중·고등 과학 교사가 교실 스크린에서 별도 프로그램 없이 바로 발표하고 전 슬라이드를 PDF로 배포할 수 있는 **1600×900 풀스크린 16:9 슬라이드 덱 배포 포털 및 뷰어(v3.0)**를 제공합니다.
+중·고등 과학 교사가 교실 스크린에서 별도 프로그램 없이 바로 발표하고 전 슬라이드를 PDF로 배포할 수 있는 **1600×900 풀스크린 16:9 슬라이드 덱 배포 포털 및 뷰어(v3.1 Luminous Observatory)**를 제공합니다.
 
 ## 현재 상태
-- v3.0 클린 재작성으로 `assets/css/slides.css`, `assets/js/slides.js`, 포털(`index.html`, `portal.css`, `portal.js`), 예시 쇼케이스(`lessons/example-guide/index.html`, 12장), 마스터 템플릿(`templates/slide-deck-template.html`, 10장), 규격서(`GUIDELINES.md`), `data/lessons.json`을 전면 재구축했습니다.
-- 상·하단 고정 바를 완전히 삭제하고 `100vw × 100dvh` 풀스크린 무대 + `1600×900` 비례 스케일링 + 자동 숨김 플로팅 HUD(`H`) + `?debug=1` 오버플로 감지기를 도입했습니다.
+- v3.1 Luminous Observatory 디자인 개선:
+  - **포털(`index.html`, `portal.css`, `portal.js`)**: 뷰포트 전체에 이어지는 고정 `.portal-backdrop`(이중 오로라·원근 지평선 격자·비네트), 마우스 반응형 배경 패럴랙스(`--px`/`--py`), 유리 가장자리 하이라이트(`--specular`/`--specular-soft`), 카드 포인터 스포트라이트(`--spot-x`/`--spot-y`) 및 주기적 빛 반사(sheen), 다층 별자리/원경 별 Canvas, `html.is-tab-hidden` 애니메이션 일시정지, 넓은 컨테이너(`max-width: 1320px`).
+  - **발표 뷰어(`slides.css`, `slides.js`)**: 1600×900 무대 바깥까지 끊김 없이 이어지는 이중 오로라·원근 지평선 격자·비네트·다층 Canvas, 배경 전용 패럴랙스(본문 텍스트 고정), 슬라이드·카드·타이머·HUD 유리 가장자리 하이라이트 및 절제된 광택(sheen), `html.is-tab-hidden` 애니메이션 일시정지.
+  - **저사양 교실 PC 최적화**: 배경 레이어의 큰 면적 `filter: blur(...)`를 제거하고 순수 다중 방사형 그라데이션 + `transform`/`opacity` 위주로 전환.
+  - 기존 템플릿(`templates/slide-deck-template.html`) 및 예시 덱(`lessons/example-guide/index.html`)은 공통 `slides.css`/`slides.js`를 통해 자동 적용.
 - 외부 의존성은 Pretendard 웹폰트 CDN 하나만 유지합니다.
 
 ## 실행 방법
