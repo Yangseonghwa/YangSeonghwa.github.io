@@ -319,6 +319,8 @@ html[data-theme="light"] .ambient-grid {
   height: 100dvh;
   z-index: 2;
   display: grid;
+  /* 1600px 무대가 화면보다 커도 트랙이 늘어나지 않아야 가운데에 놓인다 */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
   perspective: 2200px;
