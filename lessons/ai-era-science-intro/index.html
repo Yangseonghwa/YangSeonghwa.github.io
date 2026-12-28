@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI가 다 아는 시대에, 우리는 왜 과학을 배울까? — 과학 수업 발표자료실</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+  <style>
+    /* ======================================================================
+       Lesson-scoped refinements (dark & light theme safe via CSS variables)
+       ====================================================================== */
+    .intro-question-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .intro-eyebrow {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-2);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .intro-big-q {
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.18;
+      margin: 0;
+      max-width: 1220px;
+      word-break: keep-all;
+    }
+
+    .intro-sub-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-card);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    /* Slide 3: Director vs AI Staff diagram */
+    .director-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .role-card {
+      padding: 38px 36px;
+      border-radius: 26px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-height: 410px;
+      justify-content: space-between;
+    }
+
+    .role-card.is-director {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.11), var(--bg-surface));
+    }
+
+    .role-card.is-ai {
+      border-color: rgba(99, 164, 255, 0.38);
+      background: linear-gradient(155deg, rgba(99, 164, 255, 0.10), var(--bg-surface));
+    }
+
+    html[data-theme="light"] .role-card.is-director {
+      background: linear-gradient(155deg, rgba(251, 191, 36, 0.14), rgba(255, 255, 255, 0.92));
+    }
+
+    html[data-theme="light"] .role-card.is-ai {
+      background: linear-gradient(155deg, rgba(20, 88, 214, 0.08), rgba(255, 255, 255, 0.92));
+    }
+
+    .role-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .role-title {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .role-subtitle {
+      margin: 8px 0 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    .role-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .role-card.is-director .role-icon-box {
+      background: var(--accent-3-soft);
+      color: var(--accent-3);
+      border: 1px solid rgba(251, 191, 36, 0.36);
+    }
+
+    .role-card.is-ai .role-icon-box {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(99, 164, 255, 0.36);
+    }
+
+    .role-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .role-points li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+    }
+
+    .role-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .role-card.is-director .role-dot {
+      background: var(--accent-3);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+    }
+
+    .role-card.is-ai .role-dot {
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(99, 164, 255, 0.65);
+    }
+
+    .director-svg-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .director-svg-wrap svg {
+      width: 100%;
+      max-width: 470px;
+      height: auto;
+    }
+
+    .director-bottom-msg {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    /* Slide 4: Mission Contrast Pill */
+    .mission-slot {
+      display: inline-block;
+      padding: 6px 24px 10px;
+      border-radius: 20px;
+      border: 2.5px dashed var(--accent-2);
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      margin: 0 6px;
+      vertical-align: baseline;
+    }
+
+    .lens-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 10px;
+    }
+
+    .lens-chip {
+      padding: 20px 36px;
+      border-radius: 22px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+    }
+
+    .lens-chip.is-old {
+      color: var(--ink-3);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .lens-chip.is-new {
+      color: var(--ink);
+      border-color: rgba(46, 230, 197, 0.5);
+      background: linear-gradient(145deg, rgba(46, 230, 197, 0.14), var(--bg-surface));
+    }
+
+    .lens-arrow {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--accent-2);
+    }
+
+    /* Slide 5: Finger Vote 1·2·3 */
+    .vote-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      align-items: stretch;
+      padding: 18px 0 8px;
+    }
+
+    .vote-card {
+      padding: 40px 34px;
+      border-radius: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .vote-card.is-v1 { border-color: rgba(251, 191, 36, 0.42); }
+    .vote-card.is-v2 { border-color: rgba(99, 164, 255, 0.42); }
+    .vote-card.is-v3 { border-color: rgba(46, 230, 197, 0.42); }
+
+    .vote-num {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .vote-card.is-v1 .vote-num {
+      background: var(--accent-3-soft);
+      color: var(--accent-3);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .vote-card.is-v2 .vote-num {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 2px solid rgba(99, 164, 255, 0.45);
+    }
+
+    .vote-card.is-v3 .vote-num {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border: 2px solid rgba(46, 230, 197, 0.45);
+    }
+
+    .vote-label {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .vote-cue {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-3);
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+    }
+
+    /* Slide 6: 1:Many Relay Dialogue */
+    .relay-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .relay-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .relay-step-card {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      align-items: center;
+      gap: 26px;
+      padding: 28px 34px;
+      border-radius: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .relay-badge-num {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      font-weight: 900;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(99, 164, 255, 0.35);
+    }
+
+    .relay-step-card.is-step-2 .relay-badge-num {
+      background: var(--accent-3-soft);
+      color: var(--accent-3);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .relay-step-card.is-step-3 .relay-badge-num {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border-color: rgba(46, 230, 197, 0.35);
+    }
+
+    .relay-step-title {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .relay-step-desc {
+      margin: 8px 0 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .relay-phrases {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phrase-pill {
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--bg-elev);
+      border: 1.5px solid var(--accent-2);
+    }
+
+    .relay-timer-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .relay-timer-caption {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-3);
+      text-align: center;
+    }
+
+    /* Slide 7: Closing Prompt Box */
+    .closing-frame {
+      margin-top: 10px;
+      padding: 28px 46px;
+      border-radius: 26px;
+      background: var(--bg-surface);
+      border: 1.5px solid rgba(99, 164, 255, 0.4);
+      box-shadow: var(--shadow-card);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink-2);
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+      max-width: 1180px;
+      word-break: keep-all;
+    }
+
+    .closing-blank {
+      display: inline-block;
+      min-width: 170px;
+      border-bottom: 3px solid var(--accent-3);
+      color: var(--accent-3);
+      font-weight: 800;
+      padding: 0 8px;
+      margin: 0 4px;
+    }
+
+    .closing-blank.is-long {
+      min-width: 240px;
+    }
+  </style>
+</head>
+<body data-subject="general" data-home="../../index.html">
+
+  <!-- SLIDE 01: 표지 (morph) -->
+  <section class="slide arch-cover is-active" data-transition="morph" data-note="발화 팁: '오늘은 시험에 나오는 걸 외우는 시간이 아닙니다. 딱 45분, 솔직한 생각 하나씩만 나눠 봅시다.'">
+    <svg class="cover-orbit-svg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+      <g class="cover-orbit-spin">
+        <ellipse cx="300" cy="300" rx="250" ry="96" transform="rotate(-24 300 300)" stroke="rgba(99,164,255,0.42)" stroke-width="2"/>
+        <ellipse cx="300" cy="300" rx="205" ry="78" transform="rotate(34 300 300)" stroke="rgba(46,230,197,0.40)" stroke-width="1.8"/>
+        <ellipse cx="300" cy="300" rx="140" ry="140" stroke="rgba(251,191,36,0.22)" stroke-width="1.4" stroke-dasharray="8 10"/>
+        <circle cx="526" cy="200" r="9" fill="#2ee6c5"/>
+        <circle cx="118" cy="410" r="7" fill="#63a4ff"/>
+      </g>
+      <circle cx="300" cy="300" r="24" fill="rgba(251,191,36,0.18)"/>
+      <circle cx="300" cy="300" r="10" fill="#fbbf24"/>
+    </svg>
+
+    <div class="slide-meta-row" data-stagger style="--stagger-i:0">
+      <span class="badge-pill">중학교 과학 · 공통 1차시 도입 (45분)</span>
+      <span class="slide-num-pill">01 / 07</span>
+    </div>
+
+    <div class="cover-main">
+      <h1 class="cover-title" data-stagger style="--stagger-i:1">
+        AI가 다 아는 시대에,<br>
+        <span class="grad-text">우리는 왜 과학을 배울까?</span>
+      </h1>
+      <p class="cover-lead" data-stagger style="--stagger-i:2">
+        정답 맞히기가 아니라, <strong>내 의도 말하기</strong>
+      </p>
+    </div>
+
+    <div class="slide-foot" data-stagger style="--stagger-i:3">
+      <span>과학 수업 발표자료실 · 공통 오리엔테이션</span>
+      <span>← / → 이동 · N 발표자 노트</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 02: 도발적 질문 (zoom3d) -->
+  <section class="slide arch-divider" data-transition="zoom3d" data-note="발화 팁: '요즘 AI한테 물어보면 1초 만에 다 정리해 주잖아요. 솔직히, 그럼 학교랑 우리는 이제 뭘 해야 할까요?' (5초쯤 침묵을 지켜 주세요.)">
+    <div class="divider-ghost-num" aria-hidden="true">?</div>
+
+    <div class="slide-meta-row" data-stagger style="--stagger-i:0">
+      <span class="badge-pill is-amber">질문</span>
+      <span class="slide-num-pill">02 / 07</span>
+    </div>
+
+    <div class="intro-question-stage">
+      <p class="intro-eyebrow" data-stagger style="--stagger-i:1">
+        지식 전달은 이제 AI가 선생님보다 빠르다
+      </p>
+      <h2 class="intro-big-q" data-stagger style="--stagger-i:2">
+        그럼 인간이 하는<br>
+        <span class="grad-text">마지막 일</span>은 뭘까?
+      </h2>
+      <div class="intro-sub-line" data-stagger style="--stagger-i:3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 4"/>
+          <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>잠깐, 머릿속에 떠오르는 한 단어만 골라 보자</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 03: 핵심 비유 — 영화감독 vs AI(스태프) (morph) -->
+  <section class="slide" data-transition="morph" data-note="발화 팁: '영화 촬영장을 떠올려 보세요. 카메라·조명·CG는 스태프가 끝내주게 해 줍니다. 그런데 감독이 없으면 어떤 영화가 될까요?'">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">핵심 비유</span>
+        <span class="slide-num-pill">03 / 07</span>
+      </div>
+      <h2 class="slide-title">영화감독 <span class="glow-text">vs</span> AI(스태프)</h2>
+    </div>
+
+    <div class="slide-body" style="gap: 24px;">
+      <div class="director-stage">
+        <!-- Left: Human Director -->
+        <article class="role-card is-director" data-stagger style="--stagger-i:0">
+          <div class="role-head">
+            <div>
+              <span class="badge-pill is-amber">인간 · DIRECTOR</span>
+              <h3 class="role-title" style="margin-top: 14px;">영화감독</h3>
+              <p class="role-subtitle">끝까지 남는 두 가지 힘</p>
+            </div>
+            <div class="role-icon-box" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+          </div>
+          <ul class="role-points">
+            <li><span class="role-dot"></span>전체 흐름을 보는 눈 (숲)</li>
+            <li><span class="role-dot"></span>'왜 만드는지' 의도 결정</li>
+            <li><span class="role-dot"></span>명확하게 말로 지시</li>
+          </ul>
+        </article>
+
+        <!-- Center: Inline Animated SVG Diagram -->
+        <div class="director-svg-wrap" data-stagger style="--stagger-i:1">
+          <svg viewBox="0 0 460 360" fill="none" role="img" aria-label="영화감독이 전체 흐름과 의도를 명확하게 말로 지시하면 AI 스태프가 기술 구현을 수행하는 구조도">
+            <defs>
+              <filter id="glowAmber" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Forest / Big picture ring on left -->
+            <circle cx="88" cy="180" r="62" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="8 8"/>
+            <text x="88" y="174" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="900">숲을 보는</text>
+            <text x="88" y="200" text-anchor="middle" fill="#fbbf24" font-size="20" font-weight="900">의도</text>
+
+            <!-- Flow paths from Director to AI outputs -->
+            <path class="svg-draw" d="M 150 180 C 215 180, 235 66, 304 66" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" filter="url(#glowAmber)"/>
+            <path class="svg-draw" d="M 150 180 C 215 180, 235 142, 304 142" stroke="#2ee6c5" stroke-width="4" stroke-linecap="round"/>
+            <path class="svg-draw" d="M 150 180 C 215 180, 235 218, 304 218" stroke="#63a4ff" stroke-width="4" stroke-linecap="round"/>
+            <path class="svg-draw" d="M 150 180 C 215 180, 235 294, 304 294" stroke="#63a4ff" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Speech pulse badge -->
+            <rect x="172" y="156" width="96" height="48" rx="24" fill="rgba(16,28,54,0.92)" stroke="rgba(251,191,36,0.6)" stroke-width="2"/>
+            <text x="220" y="187" text-anchor="middle" fill="#f4f7ff" font-size="18" font-weight="800">말로 지시</text>
+
+            <!-- AI Staff Nodes on right -->
+            <rect x="304" y="40" width="136" height="52" rx="14" fill="rgba(99,164,255,0.16)" stroke="#63a4ff" stroke-width="2"/>
+            <text x="372" y="73" text-anchor="middle" fill="#c5d4ee" font-size="22" font-weight="800">정리</text>
+
+            <rect x="304" y="116" width="136" height="52" rx="14" fill="rgba(46,230,197,0.14)" stroke="#2ee6c5" stroke-width="2"/>
+            <text x="372" y="149" text-anchor="middle" fill="#c5d4ee" font-size="22" font-weight="800">계산</text>
+
+            <rect x="304" y="192" width="136" height="52" rx="14" fill="rgba(99,164,255,0.16)" stroke="#63a4ff" stroke-width="2"/>
+            <text x="372" y="225" text-anchor="middle" fill="#c5d4ee" font-size="22" font-weight="800">그림</text>
+
+            <rect x="304" y="268" width="136" height="52" rx="14" fill="rgba(99,164,255,0.16)" stroke="#63a4ff" stroke-width="2"/>
+            <text x="372" y="301" text-anchor="middle" fill="#c5d4ee" font-size="22" font-weight="800">코드</text>
+
+            <!-- Pulsing origin node -->
+            <circle class="svg-pulse" cx="150" cy="180" r="8" fill="#fbbf24"/>
+          </svg>
+        </div>
+
+        <!-- Right: AI Staff -->
+        <article class="role-card is-ai" data-stagger style="--stagger-i:2">
+          <div class="role-head">
+            <div>
+              <span class="badge-pill">AI · STAFF</span>
+              <h3 class="role-title" style="margin-top: 14px;">스태프</h3>
+              <p class="role-subtitle">압도적으로 빠른 기술 구현</p>
+            </div>
+            <div class="role-icon-box" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="4"/>
+                <rect x="9" y="9" width="6" height="6" rx="1"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>
+              </svg>
+            </div>
+          </div>
+          <ul class="role-points">
+            <li><span class="role-dot"></span>방대한 지식 정리 · 요약</li>
+            <li><span class="role-dot"></span>복잡한 계산 · 분석</li>
+            <li><span class="role-dot"></span>그림 · 코드 · 자료 구현</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="director-bottom-msg" data-stagger style="--stagger-i:3">
+        오늘 과학 시간 = 지식을 외우는 시간이 아니라, <strong>감독처럼 '왜'를 말로 연습하는 첫 시간</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 04: 오늘의 미션 (iris) -->
+  <section class="slide arch-divider" data-transition="iris" data-note="발화 팁: '교과서 속 과학자를 위대한 천재 동상으로 보지 마세요. 밤늦게까지 고민하던 평범한 한 사람으로 떠올려 봅시다.'">
+    <div class="divider-ghost-num" aria-hidden="true">01</div>
+
+    <div class="slide-meta-row" data-stagger style="--stagger-i:0">
+      <span class="badge-pill is-teal">오늘의 미션</span>
+      <span class="slide-num-pill">04 / 07</span>
+    </div>
+
+    <div class="intro-question-stage">
+      <h2 class="intro-big-q" style="font-size: 62px; max-width: 1320px;" data-stagger style="--stagger-i:1">
+        <span class="mission-slot">오늘 다룰 과학자·발견</span>을 만든 사람은<br>
+        도대체 <span class="grad-text">무슨 의도</span>였을까?
+      </h2>
+
+      <div class="lens-row" data-stagger style="--stagger-i:2">
+        <div class="lens-chip is-old">완벽한 위인</div>
+        <span class="lens-arrow" aria-hidden="true">→</span>
+        <div class="lens-chip is-new">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2ee6c5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>'고민하던 사람'으로 보기</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 05: 전원 참여 투표 — 손가락 1·2·3 (flip3d) -->
+  <section class="slide" data-transition="flip3d" data-note="발화 팁: '정답은 없습니다. 하나, 둘, 셋 하면 망설이지 말고 손가락 1·2·3 중 하나를 동시에 들어 주세요! 옆 친구와 달라도 완전 괜찮습니다.'">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">전원 참여 투표 · 손가락 1 · 2 · 3</span>
+        <span class="slide-num-pill">05 / 07</span>
+      </div>
+      <h2 class="slide-title">이 과학자의 <span class="grad-text">진짜 목적</span>은?</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="vote-grid">
+        <article class="vote-card is-v1" data-stagger style="--stagger-i:0">
+          <div class="vote-num">1</div>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 8v8M9.5 10.2c0-1 1.1-1.7 2.5-1.7s2.5.7 2.5 1.7c0 2.3-5 1.3-5 3.6 0 1 1.1 1.7 2.5 1.7s2.5-.7 2.5-1.7"/>
+          </svg>
+          <h3 class="vote-label">돈과 명예</h3>
+          <span class="vote-cue">손가락 1개</span>
+        </article>
+
+        <article class="vote-card is-v2" data-stagger style="--stagger-i:1">
+          <div class="vote-num">2</div>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#63a4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+            <path d="M11 8v6M8 11h6"/>
+          </svg>
+          <h3 class="vote-label">순수한 호기심</h3>
+          <span class="vote-cue">손가락 2개</span>
+        </article>
+
+        <article class="vote-card is-v3" data-stagger style="--stagger-i:2">
+          <div class="vote-num">3</div>
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2ee6c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>
+          </svg>
+          <h3 class="vote-label">사람들을 돕고 싶어서</h3>
+          <span class="vote-cue">손가락 3개</span>
+        </article>
+      </div>
+
+      <p class="director-bottom-msg" style="margin-top: 12px;" data-stagger style="--stagger-i:3">
+        하나 · 둘 · 셋 — <strong>동시에 손가락 들기!</strong> (정답 확인 없음)
+      </p>
+    </div>
+  </section>
+
+  <!-- SLIDE 06: 대화 규칙 — 1:다 릴레이 대화 (mask) -->
+  <section class="slide arch-dialogue" data-transition="mask" data-note="발화 팁: '잘 말하려 하지 마세요. 30초 동안 내 말로 툭 던지고, 다음 친구를 불러 바통만 넘겨 주세요. 첫 타자는 가볍게 시작해 볼까요?'">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">대화 규칙 · 1 : 다 릴레이</span>
+        <span class="slide-num-pill">06 / 07</span>
+      </div>
+      <h2 class="slide-title">정답 없음! <span class="grad-text">바통 터치</span> 릴레이</h2>
+    </div>
+
+    <div class="slide-body">
+      <div class="relay-layout">
+        <div class="relay-steps">
+          <div class="relay-step-card" data-stagger style="--stagger-i:0">
+            <div class="relay-badge-num">01</div>
+            <div>
+              <h3 class="relay-step-title">내 말로 30초 설명</h3>
+              <p class="relay-step-desc">교과서 말투 말고, 왜 그 번호를 골랐는지 내 표현으로 말해 보기</p>
+            </div>
+          </div>
+
+          <div class="relay-step-card is-step-2" data-stagger style="--stagger-i:1">
+            <div class="relay-badge-num">02</div>
+            <div>
+              <h3 class="relay-step-title">짝 · 친구에게 바통 터치</h3>
+              <p class="relay-step-desc">이야기가 끝나면 다음 친구의 이름을 불러 자연스럽게 넘겨 주기</p>
+            </div>
+          </div>
+
+          <div class="relay-step-card is-step-3" data-stagger style="--stagger-i:2">
+            <div class="relay-badge-num">03</div>
+            <div>
+              <h3 class="relay-step-title">이어 말하는 한마디</h3>
+              <div class="relay-phrases">
+                <span class="phrase-pill">“비슷해요”</span>
+                <span class="phrase-pill">“조금 달라요”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relay-timer-col" data-stagger style="--stagger-i:3">
+          <div class="timer-widget" data-timer="30"></div>
+          <span class="relay-timer-caption">1인당 30초<br>편하게 시작하기</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 07: 마무리 질문 (iris) -->
+  <section class="slide arch-cover" data-transition="iris" data-note="발화 팁: 'AI가 아무리 똑똑해도 내가 뭘 원하는지 모르면 아무것도 못 합니다. 오늘 집에 가기 전, 딱 한 줄만 떠올려 봅시다.'">
+    <svg class="cover-orbit-svg" viewBox="0 0 600 600" fill="none" aria-hidden="true" style="opacity: 0.42;">
+      <g class="cover-orbit-spin">
+        <ellipse cx="300" cy="300" rx="240" ry="110" transform="rotate(20 300 300)" stroke="rgba(46,230,197,0.45)" stroke-width="2"/>
+        <ellipse cx="300" cy="300" rx="190" ry="190" stroke="rgba(251,191,36,0.22)" stroke-width="1.5" stroke-dasharray="6 10"/>
+      </g>
+      <circle cx="300" cy="300" r="10" fill="#fbbf24"/>
+    </svg>
+
+    <div class="slide-meta-row" data-stagger style="--stagger-i:0">
+      <span class="badge-pill is-amber">마무리 질문</span>
+      <span class="slide-num-pill">07 / 07</span>
+    </div>
+
+    <div class="intro-question-stage" style="align-items: flex-start; text-align: left;">
+      <h2 class="intro-big-q" style="font-size: 62px; max-width: 1280px;" data-stagger style="--stagger-i:1">
+        너희가 지금 AI에게<br>
+        가장 먼저 시키고 싶은<br>
+        <span class="grad-text">'나의 의도'</span>는 무엇인가?
+      </h2>
+
+      <div class="closing-frame" data-stagger style="--stagger-i:2">
+        “나는 AI에게 <span class="closing-blank">무엇</span>을 시키고 싶다.
+        왜냐하면 <span class="closing-blank is-long">어떤 이유</span>이기 때문이다.”
+      </div>
+
+      <span class="badge-pill is-teal" style="font-size: 20px; padding: 10px 24px;" data-stagger style="--stagger-i:3">
+        한 줄로 말해 보기
+      </span>
+    </div>
+
+    <div class="slide-foot">
+      <span>수고했어요 · 오늘의 한 줄이 여러분의 첫 번째 감독 노트입니다</span>
+      <span>07 / 07</span>
+    </div>
+  </section>
+
+  <script src="../../assets/js/slides.js"></script>
+</body>
+</html>
