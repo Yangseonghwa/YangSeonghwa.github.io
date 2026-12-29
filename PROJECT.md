@@ -24,7 +24,7 @@ node --check assets/js/portal.js
 node --check assets/js/slides.js
 python3 -m json.tool data/lessons.json > /dev/null
 python3 ../../scripts/pages_tool.py check
-python3 ../../scripts/run_tests.py yangseonghwa.github.io
+python3 ../../scripts/pages_tool.py check
 ```
 
 ## 구조

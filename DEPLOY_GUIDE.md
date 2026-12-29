@@ -13,7 +13,7 @@ node --check projects/yangseonghwa.github.io/assets/js/portal.js
 node --check projects/yangseonghwa.github.io/assets/js/slides.js
 python3 -m json.tool projects/yangseonghwa.github.io/data/lessons.json > /dev/null
 python3 scripts/pages_tool.py check
-python3 scripts/run_tests.py yangseonghwa.github.io
+python3 scripts/pages_tool.py check
 ```
 
 ## 3. Git 커밋 및 푸시
