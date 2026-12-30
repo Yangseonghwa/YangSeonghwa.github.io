@@ -17,5 +17,23 @@
       "하버-보슈법",
       "v3.0 5구간"
     ]
+  },
+  {
+    "id": "earth-revolution-constellations",
+    "title": "지구 공전과 별자리",
+    "grade": "공통",
+    "subject": "지구과학",
+    "subjectSkin": "earth",
+    "coverTheme": "cobalt",
+    "slideCount": 8,
+    "updated": "2026-12-30",
+    "url": "lessons/earth-revolution-constellations/index.html",
+    "summary": "계절 따라 바뀌는 밤하늘 별자리, 지구 공전과 태양의 연주 운동 (교과서 p.246~247 참고)",
+    "tags": [
+      "지구과학",
+      "지구 공전",
+      "별자리",
+      "연주 운동"
+    ]
   }
 ]
