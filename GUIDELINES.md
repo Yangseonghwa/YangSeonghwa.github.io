@@ -24,19 +24,21 @@
 
 ---
 
-## 2. `education` v2.0 → 슬라이드 입력 매핑표
+## 2. `education` v3.0 → 슬라이드 입력 매핑표
 
-| v2.0 5구간 | 권장 아키타입 클래스 | 권장 전환 | 글자수 / 줄 수 상한 |
+수업의 목표는 제너럴리스트(개념을 다른 분야로 옮기고 관점을 엮어 문제를 정하는 사람)를 기르는 것입니다.
+
+| v3.0 5구간 | 권장 아키타입 클래스 | 권장 전환 | 글자수 / 줄 수 상한 |
 | :-- | :-- | :-- | :-- |
 | 표지 | `.arch-cover` | `morph` | 제목 18자 이내, 리드 2줄 이내 |
-| ① 개념 탄생 배경 (구간 표지) | `.arch-divider` | `zoom3d` | 제목 2줄 이내, 설명 2줄 이내 |
+| ① 진짜 문제 (구간 표지) | `.arch-divider` | `zoom3d` | 문제 질문 2줄 이내, 설명 2줄 이내 |
 | ① 환경적 압력 vs 과학자의 의도 | `.arch-intent` | `iris` | 카드당 설명 3줄(65자) 이내, 강/중/약 + 추정 배지 필수 |
-| ② 핵심 개념 (원리·도식) | `.arch-diagram` | `morph` / `particle` | SVG 좌측 62% + 콜아웃 3개(각 2줄 이내) |
-| ② 핵심 개념 (오개념 대조) | `.arch-contrast` | `flip3d` | 인용구 2줄 이내, 본문 3줄 이내 |
-| ② 핵심 개념 (관찰 표) | 기본 `.slide` + `.data-table` | `cube3d` | 최대 4열 × 4행 |
-| ③ 수준·역할별 실천 | `.arch-spectrum` | `zoom3d` | 현재 학생→향후 일반인→전문가, 카드당 항목 3줄 이내 |
-| ④ 의도 발휘 대화 토픽 | `.arch-dialogue` | `mask` | 발문 2줄 이내, 힌트 `[data-reveal-step]` 2~3개, 정답 미리 노출 금지 |
-| ⑤ 정리 & E1 미래 의도 기록 | `.arch-bridge` | `iris` | 요약 3줄 + E1 문장틀 1~2줄 |
+| ② 개념 렌즈 (원리·도식) | `.arch-diagram` | `morph` / `particle` | SVG 좌측 62% + 콜아웃 3개(각 2줄 이내), 끝에 한 줄 원리 |
+| ② 개념 렌즈 (오개념 대조) | `.arch-contrast` | `flip3d` | 인용구 2줄 이내, 본문 3줄 이내 |
+| ② 개념 렌즈 (관찰 표) | 기본 `.slide` + `.data-table` | `cube3d` | 최대 4열 × 4행 |
+| ③ 렌즈 바꾸기 | `.arch-spectrum` | `zoom3d` | 분야 3가지 나란히, 카드당 `새로 보이는 것`·`안 풀리는 것` |
+| ④ 옮기기 대화 | `.arch-dialogue` | `mask` | 발문 2줄 이내, 같은 점·다른 점, 힌트 `[data-reveal-step]` 2~3개, 정답 미리 노출 금지 |
+| ⑤ 렌즈 카드 & E1 연결 기록 | `.arch-bridge` | `iris` | 요약 3줄 + E1 문장틀 1~2줄 |
 
 ---
 
@@ -47,19 +49,19 @@
 <section class="slide arch-divider" data-transition="zoom3d">
   <div class="divider-ghost-num" aria-hidden="true">01</div>
   <div class="slide-meta-row">
-    <span class="badge-pill is-amber">STAGE 01 · 개념 탄생 배경</span>
+    <span class="badge-pill is-amber">STAGE 01 · 진짜 문제</span>
     <span class="slide-num-pill">02 / 10</span>
   </div>
   <div class="divider-center">
-    <h2 class="divider-title">왜 이 개념이<br><span class="grad-text">태어났을까?</span></h2>
+    <h2 class="divider-title">과학자는 어떤<br><span class="grad-text">문제 앞에 있었을까?</span></h2>
     <p class="divider-desc">환경적 압력과 과학자의 호기심을 각각 살펴봅니다.</p>
   </div>
   <div class="stage-roadmap">
-    <div class="roadmap-step is-current"><span class="rm-idx">01</span><span>탄생 배경</span></div>
-    <div class="roadmap-step"><span class="rm-idx">02</span><span>핵심 개념</span></div>
-    <div class="roadmap-step"><span class="rm-idx">03</span><span>역할 실천</span></div>
-    <div class="roadmap-step"><span class="rm-idx">04</span><span>대화 토픽</span></div>
-    <div class="roadmap-step"><span class="rm-idx">05</span><span>미래 의도</span></div>
+    <div class="roadmap-step is-current"><span class="rm-idx">01</span><span>진짜 문제</span></div>
+    <div class="roadmap-step"><span class="rm-idx">02</span><span>개념 렌즈</span></div>
+    <div class="roadmap-step"><span class="rm-idx">03</span><span>렌즈 바꾸기</span></div>
+    <div class="roadmap-step"><span class="rm-idx">04</span><span>옮기기</span></div>
+    <div class="roadmap-step"><span class="rm-idx">05</span><span>연결 기록</span></div>
   </div>
 </section>
 ```
@@ -114,15 +116,15 @@
 ### ④ 오개념 vs 과학 개념 대조 (`.arch-contrast`)
 - `.contrast-stage` 안에 `.contrast-card.is-myth`, `.contrast-vs-core > .contrast-vs-badge`, `.contrast-card.is-science`를 배치합니다.
 
-### ⑤ 3단 역할 실천 스펙트럼 (`.arch-spectrum`)
-- `.spectrum-grid` 안에 `.spectrum-card.is-tier-1`(현재 학생), `.is-tier-2`(향후 일반인), `.is-tier-3`(전문가)를 배치합니다.
+### ⑤ 세 가지 렌즈 비교 (`.arch-spectrum`)
+- `.spectrum-grid` 안에 `.spectrum-card.is-tier-1`, `.is-tier-2`, `.is-tier-3`에 서로 다른 분야(예: 환경·경제·역사·윤리)를 하나씩 배치합니다. 순서나 우열은 없습니다.
 
 ### ⑥ 대화 토픽 무대 + 원형 타이머 + 단계 공개 (`.arch-dialogue`)
 - 타이머: `<div class="timer-widget" data-timer="180"></div>` (초 단위)
 - 단계 공개 힌트: `<div class="hint-card" data-reveal-step="1">...</div>` (`R` 키 또는 클릭으로 순차 공개, `?print=1` 인쇄 시 자동 펼침)
 
-### ⑦ 정리 & E1 미래 의도 기록 브릿지 (`.arch-bridge`)
-- 좌측 `.summary-stack`에 `.summary-row` 3개, 우측 `.bridge-panel`에 `E1 미래 의도 기록란` 문장틀(`.bridge-prompt-box`)을 배치합니다.
+### ⑦ 렌즈 카드 & E1 연결 기록 브릿지 (`.arch-bridge`)
+- 좌측 `.summary-stack`에 `.summary-row` 3개, 우측 `.bridge-panel`에 `E1 연결 기록란` 문장틀(`.bridge-prompt-box`)을 배치합니다.
 
 ---
 
@@ -137,14 +139,14 @@
 ## 5. `gemini-helium` 복붙용 차시 생성 프롬프트
 
 ```text
-아래 education v2.0 /시나리오(또는 /슬라이드) 내용을 바탕으로
+아래 education v3.0 /시나리오(또는 /슬라이드) 내용을 바탕으로
 projects/yangseonghwa.github.io/GUIDELINES.md v3.0 규격에 맞춰
 새 수업 발표자료 lessons/<slug>/index.html 을 만들고 data/lessons.json 에 등록해줘.
 
 필수 조건:
 1. templates/slide-deck-template.html 구조를 기반으로 1920×1080 고정 스테이지 안에서 짤림 0%로 작성.
 2. body[data-subject] 를 과목에 맞게 지정(physics|chemistry|biology|earth|general).
-3. v2.0 5구간과 7대 아키타입(.arch-divider, .arch-intent, .arch-diagram, .arch-contrast, .arch-spectrum, .arch-dialogue, .arch-bridge)을 적절히 배분.
+3. v3.0 5구간과 7대 아키타입(.arch-divider, .arch-intent, .arch-diagram, .arch-contrast, .arch-spectrum, .arch-dialogue, .arch-bridge)을 적절히 배분.
 4. 대화 토픽에는 정답 미리 노출 금지, data-timer="180" 및 data-reveal-step 적용.
 5. 완료 후 python3 scripts/pages_tool.py validate 를 통과시키고 ?debug=1 오버플로 0건을 확인.
 ```
