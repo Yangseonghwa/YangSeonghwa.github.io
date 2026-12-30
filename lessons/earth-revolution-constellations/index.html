@@ -671,6 +671,76 @@
       background: rgba(59, 130, 246, 0.55);
       border-color: #ffffff;
     }
+
+    /* Slide 6: Korean & English Constellation Names */
+    .erc-names-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+    }
+    .erc-season-card {
+      padding: 26px 34px;
+      border-radius: 26px;
+      border: 2px solid color-mix(in srgb, var(--sc) 55%, rgba(255, 255, 255, 0.14));
+      border-top: 8px solid var(--sc);
+      background: rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    html[data-theme="light"] .erc-season-card { background: #ffffff; }
+    .erc-season-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid color-mix(in srgb, var(--sc) 30%, transparent);
+    }
+    .erc-season-head h3 {
+      margin: 0;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--sc);
+    }
+    .erc-season-head span {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .erc-name-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+    .erc-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.055);
+    }
+    html[data-theme="light"] .erc-name-row { background: rgba(15, 23, 42, 0.045); }
+    .erc-name-ko {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .erc-name-en {
+      font-size: 32px;
+      font-weight: 700;
+      color: color-mix(in srgb, var(--sc) 82%, #ffffff);
+      letter-spacing: 0.01em;
+    }
+    html[data-theme="light"] .erc-name-en { color: var(--sc); }
   </style>
 </head>
 <body data-subject="earth" data-home="../../index.html">
@@ -683,7 +753,7 @@
         <div class="erc-bg-scrim" aria-hidden="true"></div>
         <div class="erc-topbar">
           <span class="erc-badge">지구 공전</span>
-          <span class="erc-num">01 / 08</span>
+          <span class="erc-num">01 / 09</span>
         </div>
         <div class="erc-cover-grid">
           <div>
@@ -740,7 +810,7 @@
       <section class="slide erc-slide" data-transition="fade" style="--sa:#eab308;">
         <div class="erc-topbar">
           <span class="erc-badge">진짜 문제</span>
-          <span class="erc-num">02 / 08</span>
+          <span class="erc-num">02 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">진짜 문제: 별자리의 변화</h2>
@@ -796,7 +866,7 @@
       <section class="slide erc-slide" data-transition="morph" style="--sa:#ef4444;">
         <div class="erc-topbar">
           <span class="erc-badge">지구 공전</span>
-          <span class="erc-num">03 / 08</span>
+          <span class="erc-num">03 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">개념 1: 지구의 공전</h2>
@@ -851,7 +921,7 @@
       <section class="slide erc-slide" data-transition="morph" style="--sa:#f97316;">
         <div class="erc-topbar">
           <span class="erc-badge">연주 운동</span>
-          <span class="erc-num">04 / 08</span>
+          <span class="erc-num">04 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">개념 2: 태양의 연주 운동</h2>
@@ -912,7 +982,7 @@
       <section class="slide erc-slide" data-transition="morph" style="--sa:#22c55e;">
         <div class="erc-topbar">
           <span class="erc-badge">계절 별자리</span>
-          <span class="erc-num">05 / 08</span>
+          <span class="erc-num">05 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">개념 3: 계절별 별자리</h2>
@@ -946,11 +1016,72 @@
         </div>
       </section>
 
-      <!-- 06. 렌즈 바꾸기: 분야별 비교 (강조색: 보라색) -->
+      <!-- 06. 계절별 대표 별자리 이름 (한글 · 영문) -->
+      <section class="slide erc-slide" data-transition="fade" style="--sa:#2dd4bf;">
+        <div class="erc-topbar">
+          <span class="erc-badge">별자리 이름 · 한글 &amp; 영문</span>
+          <span class="erc-num">06 / 09</span>
+        </div>
+        <div>
+          <h2 class="erc-title">계절별 대표 별자리 (한글 · 영문)</h2>
+          <div class="erc-title-bar"></div>
+        </div>
+        <div class="erc-names-grid">
+          <div class="erc-season-card" style="--sc:#f472b6;">
+            <div class="erc-season-head">
+              <h3>봄철 별자리</h3>
+              <span>Spring</span>
+            </div>
+            <div class="erc-name-list">
+              <div class="erc-name-row"><span class="erc-name-ko">처녀자리</span><span class="erc-name-en">Virgo</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">사자자리</span><span class="erc-name-en">Leo</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">목동자리</span><span class="erc-name-en">Boötes</span></div>
+            </div>
+          </div>
+
+          <div class="erc-season-card" style="--sc:#34d399;">
+            <div class="erc-season-head">
+              <h3>여름철 별자리</h3>
+              <span>Summer</span>
+            </div>
+            <div class="erc-name-list">
+              <div class="erc-name-row"><span class="erc-name-ko">전갈자리</span><span class="erc-name-en">Scorpius</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">거문고자리</span><span class="erc-name-en">Lyra</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">백조자리</span><span class="erc-name-en">Cygnus</span></div>
+            </div>
+          </div>
+
+          <div class="erc-season-card" style="--sc:#fbbf24;">
+            <div class="erc-season-head">
+              <h3>가을철 별자리</h3>
+              <span>Autumn</span>
+            </div>
+            <div class="erc-name-list">
+              <div class="erc-name-row"><span class="erc-name-ko">페가수스자리</span><span class="erc-name-en">Pegasus</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">물고기자리</span><span class="erc-name-en">Pisces</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">양자리</span><span class="erc-name-en">Aries</span></div>
+            </div>
+          </div>
+
+          <div class="erc-season-card" style="--sc:#60a5fa;">
+            <div class="erc-season-head">
+              <h3>겨울철 별자리</h3>
+              <span>Winter</span>
+            </div>
+            <div class="erc-name-list">
+              <div class="erc-name-row"><span class="erc-name-ko">오리온자리</span><span class="erc-name-en">Orion</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">큰개자리</span><span class="erc-name-en">Canis Major</span></div>
+              <div class="erc-name-row"><span class="erc-name-ko">황소자리</span><span class="erc-name-en">Taurus</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. 렌즈 바꾸기: 분야별 비교 (강조색: 보라색) -->
       <section class="slide erc-slide" data-transition="zoom3d" style="--sa:#a855f7;">
         <div class="erc-topbar">
           <span class="erc-badge">렌즈 비교</span>
-          <span class="erc-num">06 / 08</span>
+          <span class="erc-num">07 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">렌즈 바꾸기: 분야별 비교</h2>
@@ -1023,11 +1154,11 @@
         <p class="erc-credit-txt" style="text-align:right;margin-top:-10px;">사진 출처: W.carter (CC0) · Sidney Hall (PD) · Burkhard Mücke (CC BY-SA 4.0)</p>
       </section>
 
-      <!-- 07. 옮기기 대화: 원리 적용 (강조색: 하늘색, 정답 노출 금지, 실시간 판서용 빈 상자) -->
+      <!-- 08. 옮기기 대화: 원리 적용 (강조색: 하늘색, 정답 노출 금지, 실시간 판서용 빈 상자) -->
       <section class="slide erc-slide" data-transition="mask" style="--sa:#38bdf8;">
         <div class="erc-topbar">
           <span class="erc-badge">옮기기 대화</span>
-          <span class="erc-num">07 / 08</span>
+          <span class="erc-num">08 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">옮기기 대화: 원리 적용</h2>
@@ -1066,11 +1197,11 @@
         </div>
       </section>
 
-      <!-- 08. 연결 기록 및 렌즈 카드 (강조색: 황금색) + 별자리 확인 사이트 링크 -->
+      <!-- 09. 연결 기록 및 렌즈 카드 (강조색: 황금색) + 별자리 확인 사이트 링크 -->
       <section class="slide erc-slide" data-transition="morph" style="--sa:#f59e0b;">
         <div class="erc-topbar">
           <span class="erc-badge">렌즈 카드</span>
-          <span class="erc-num">08 / 08</span>
+          <span class="erc-num">09 / 09</span>
         </div>
         <div>
           <h2 class="erc-title">연결 기록 및 렌즈 카드</h2>
