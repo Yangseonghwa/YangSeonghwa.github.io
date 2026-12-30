@@ -1,31 +1,37 @@
 # 과학 수업 발표자료실 (`yangseonghwa.github.io`)
 
-중학교 과학 수업을 위한 **16:9 발표자료 배포 포털 및 뷰어**입니다. 교실에서 웹 브라우저만으로 바로 발표하고, 전 슬라이드를 PDF로 정지 상태 출력·배포할 수 있습니다.
+**education v3.0 연결 중심 5구간** 구조에 맞춰 제작한 16:9(1920×1080) 교실 수업 발표자료 포털입니다. 빌드 단계 없는 순수 HTML/CSS/JS로 동작하며, 외부 의존성은 Pretendard 웹폰트 CDN 하나만 사용합니다.
 
-## 주요 기능
-- **배포 포털 (`index.html`) — v3.1 Luminous Observatory**
-  - **광택·깊이 배경**: 화면 전체로 이어지는 이중 오로라(큰 면적 `blur` 없는 순수 방사형 그라데이션)·원근 지평선 격자·비네트 레이어, 상단/좌측 유리 가장자리 하이라이트, 버튼·제목·카드에 스쳐 지나가는 은은한 광택(sheen), 포인터 반응형 카드 스포트라이트
-  - **히어로 연출**: 다층 깊이 HTML5 Canvas(반짝이는 원경 별·별자리 노드·궤도 곡선) + 마우스 반응형 배경 패럴랙스(`--px`/`--py`, 본문 글자는 고정) + CSS 3D 미리보기 무대
-  - **스크롤·필터 모션**: 스크롤 진행바, 카드 3D 틸트·호버 광택, 학년 필터 슬라이딩 인디케이터, 실시간 검색(`/`), 학년·과목 필터, 개요 모달, 라이트/다크 모드, 키보드 포커스 링, `prefers-reduced-motion` 존중, 360px~1920px 반응형
-  - **저사양 교실 PC 최적화**: `transform`/`opacity` 위주 애니메이션, 큰 면적 animated `blur` 제거, 탭 비활성(`html.is-tab-hidden`)·안전모드(`?lite=1`)·화면 밖 이동 시 CSS/Canvas 애니메이션 자동 정지
-- **16:9 발표 뷰어 (`assets/js/slides.js`, `assets/css/slides.css`) — v3.1**
-  - **확장된 무대 배경**: 1920×1080 무대 바깥 여백까지 이어지는 이중 오로라·원근 지평선 격자·비네트·다층 별자리 Canvas + 배경 전용 패럴랙스
-  - **유리 광택**: 슬라이드·카드·타이머·HUD의 상단/좌측 스페큘러 림, 표지/간지 제목 및 주요 버튼의 은은한 빛 반사
-  - **7종 전환 효과**: 모프(`morph`), 3D 큐브(`cube3d`), 3D 플립(`flip3d`), 마스크 리빌(`mask`), 렌즈 아이리스(`iris`), 파티클 버스트(`particle`), 공간 슬라이드(`zoom3d`/`slide`) + 자동 쇼케이스·즉시 전환
-  - **연타 안전**: 토큰 기반 전환 관리로 키/버튼을 빠르게 연타해도 슬라이드가 겹치거나 깨지지 않음
-  - **요소별 순차 등장**: 슬라이드 입장 시 제목·카드·표 행이 차례대로 등장
-  - **교실 조작**: 방향키·`Space`·터치 스와이프 이동, 단계 공개(`R`), 개요(`O`), 교사용 메모(`N`), 전체화면(`F`), 테마 전환(`T`), HUD 토글(`H`), 오버플로 진단(`?debug=1`), 전 슬라이드 PDF 인쇄(`?print=1` 또는 인쇄 버튼)
-- **단일 외부 의존**: Pretendard 웹폰트 CDN만 사용하며, 외부 이미지·트래커·프레임워크 없이 순수 HTML/CSS/JS로 구성
+## 주요 특징
+- **5구간 수업 구조**: ① 진짜 문제 → ② 개념=렌즈 → ③ 렌즈 바꾸기 → ④ 옮기기 대화 → ⑤ 연결 기록
+- **교실 환경 최적화**: 1920×1080 고정 무대 + 자동 축소(Windows 100%·125% 배율 대응), 다크/라이트 전환, `prefers-reduced-motion` 및 `?lite=1` 저사양 모드
+- **편리한 수업 조작**: 키보드(`←`/`→`/`Space`/`F`/`O`/`R`/`T`/`H`/`P`), 마우스, 터치 스와이프, 원형 토론 타이머, 단계 공개 힌트, A4 가로 PDF 인쇄
 
-## 로컬 미리보기
-`fetch("data/lessons.json")`을 사용하므로 로컬 HTTP 서버로 실행합니다.
+## 디렉터리 구조
+```text
+yangseonghwa.github.io/
+├── index.html                           # 발표자료 포털 (data/lessons.json 연동)
+├── assets/
+│   ├── css/portal.css                   # 포털 스타일
+│   ├── css/slides.css                   # 1920×1080 슬라이드 엔진 스타일
+│   ├── js/portal.js                     # 카탈로그 로드·필터·검색·테마
+│   └── js/slides.js                     # 스케일링·내비게이션·타이머·힌트·진단
+├── data/lessons.json                    # 발표자료 목록
+├── lessons/haber-ammonia/index.html     # 하버의 암모니아 합성 (12장)
+├── templates/slide-deck-template.html   # 새 수업용 5구간 마스터 템플릿
+├── GUIDELINES.md                        # 제작 규격서
+├── PROJECT.md                           # 프로젝트 현황 및 검증 기록
+└── DEPLOY_GUIDE.md                      # GitHub Pages 배포 안내
+```
+
+## 로컬 미리보기 & 검증
 ```bash
+cd projects/yangseonghwa.github.io
 python3 -m http.server 8000
 ```
-브라우저에서 `http://127.0.0.1:8000`으로 접속합니다.
-
-## 새 발표자료 추가 방법
-> **필독**: 수업을 추가하기 전에 단일 기준 문서인 [**GUIDELINES.md**](GUIDELINES.md)를 먼저 읽으세요.
-
-수업 추가 절차(CLI 스캐폴딩·템플릿 복사·`data/lessons.json` 등록·검사·커밋·푸시), 전환 7종, 레이아웃 예시, 품질 기준 및 체크리스트는 모두 [GUIDELINES.md](GUIDELINES.md)에서 관리합니다.  
-구조·검증은 [PROJECT.md](PROJECT.md), 배포 절차는 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)를 참고하세요.
+```bash
+node --check assets/js/portal.js
+node --check assets/js/slides.js
+python3 -m json.tool data/lessons.json > /dev/null
+cd ../.. && python3 scripts/pages_tool.py check
+```

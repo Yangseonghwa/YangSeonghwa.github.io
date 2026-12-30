@@ -3,224 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>과학 수업 발표자료실 — 시네마틱 16:9 슬라이드 배포 포털</title>
-  <meta name="description" content="중·고등 과학 수업을 위한 1920×1080 풀스크린 16:9 발표자료 배포 포털. 7종 시네마틱 전환, v2.0 7대 아키타입, A4 가로 PDF 인쇄를 지원합니다.">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <title>과학 수업 발표자료실 — 연결 중심 5구간 수업 덱</title>
+  <meta name="description" content="education v3.0 연결 중심 5구간 흐름으로 제작한 16:9 교실 발표자료 포털입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/portal.css">
 </head>
 <body>
-  <a class="skip-link" href="#mainContent">본문으로 바로가기</a>
+  <div class="portal-backdrop" aria-hidden="true"></div>
+  <div class="portal-grid-lines" aria-hidden="true"></div>
 
-  <div class="portal-backdrop" aria-hidden="true">
-    <div class="portal-aurora portal-aurora-a"></div>
-    <div class="portal-aurora portal-aurora-b"></div>
-    <div class="portal-horizon-grid"></div>
-    <div class="portal-vignette"></div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-nav">
+    <div class="container site-nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-            <rect x="2" y="4" width="20" height="14" rx="2.5"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="18" x2="12" y2="21"></line>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span>과학 수업 발표자료실</span>
-          <span class="brand-sub">Science Slide Observatory</span>
-        </span>
+        <span class="brand-mark" aria-hidden="true">Λ</span>
+        <span>과학 수업 발표자료실</span>
       </a>
-
-      <div class="header-actions">
-        <button type="button" class="btn btn-sm" id="openGuideBtn">제작 안내</button>
-        <button type="button" class="btn btn-sm" id="liteModeBtn" aria-pressed="false" aria-label="저사양 안전 모드 켜기">안전모드</button>
-        <button type="button" class="btn btn-sm" id="themeToggleBtn" aria-pressed="true" aria-label="라이트 모드로 전환">
-          <span class="theme-label">라이트</span>
-        </button>
+      <div class="nav-actions">
+        <a class="nav-link" href="#flow">5구간 흐름</a>
+        <a class="nav-link" href="#lessons">수업 목록</a>
+        <a class="nav-link" href="#guide">수업 사용법</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="라이트 모드로 전환">☀ 라이트</button>
       </div>
     </div>
-    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <section class="hero" aria-labelledby="heroHeading">
-    <div class="hero-mesh" aria-hidden="true"></div>
-    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-grid-overlay" aria-hidden="true"></div>
-
-    <div class="container hero-inner">
-      <div>
-        <div class="hero-eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>v3.0 Clean Engine · 1920×1080 Fullscreen Stage</span>
-        </div>
-        <h1 class="hero-title" id="heroHeading">
-          교실 스크린을 깨우는<br>
-          <span class="hero-title-accent">시네마틱 과학 슬라이드</span>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span>education v3.0 · 제너럴리스트를 위한 연결 중심 수업</span>
+        </span>
+        <h1 class="hero-title">
+          개념을 외우는 수업에서,<br>
+          <span class="accent-word">세상을 엮는 렌즈</span>를 얻는 수업으로
         </h1>
         <p class="hero-lead">
-          상·하단 고정 바 없이 100vw×100dvh 전체화면 무대에서 발표하세요.
-          어떤 해상도에서도 잘림 없는 1920×1080 비례 스케일링, 7종 시네마틱 전환,
-          education v2.0 7대 아키타입과 원클릭 A4 PDF 인쇄를 제공합니다.
+          교실 스크린에 맞춘 16:9(1920×1080) 고정 무대 발표자료입니다.
+          빌드 없이 바로 열고, 다크·라이트 전환과 PDF 인쇄까지 지원합니다.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="lessons/example-guide/index.html">
-            <span>예시 쇼케이스 발표하기</span>
-          </a>
-          <button type="button" class="btn" id="heroGuideBtn">새 자료 제작 안내</button>
-        </div>
-        <div class="hero-specs">
-          <span class="hero-spec-item"><span class="hero-spec-dot" aria-hidden="true"></span>1920×1080 짤림 0%</span>
-          <span class="hero-spec-item"><span class="hero-spec-dot" aria-hidden="true"></span>7종 전환 · 자동 숨김 HUD</span>
-          <span class="hero-spec-item"><span class="hero-spec-dot" aria-hidden="true"></span>v2.0 5구간 · 7대 아키타입</span>
+          <a class="btn btn-primary" href="#lessons">발표자료 둘러보기 →</a>
+          <a class="btn btn-ghost" href="#flow">5구간 구조 살펴보기</a>
         </div>
       </div>
+    </section>
 
-      <div class="hero-stage" aria-hidden="true">
-        <div class="specimen-3d" id="specimen3d">
-          <div class="specimen-backplate"></div>
-          <div class="float-chip float-chip-1">
-            <span class="chip-dot-teal"></span>
-            <span>7 Cinematic Transitions</span>
-          </div>
-          <div class="float-chip float-chip-2">
-            <span class="chip-dot-amber"></span>
-            <span>Auto-Hide Floating HUD</span>
-          </div>
-          <div class="hero-specimen">
-            <div class="specimen-bar">
-              <div class="specimen-dots"><span></span><span></span><span></span></div>
-              <span>1920×1080 STAGE · SHOWCASE</span>
-            </div>
-            <div class="specimen-slide">
-              <div class="specimen-glow"></div>
-              <svg class="specimen-orbit-svg" viewBox="0 0 260 260" fill="none">
-                <ellipse cx="130" cy="130" rx="108" ry="42" transform="rotate(-28 130 130)" stroke="rgba(90,176,255,0.68)" stroke-width="1.5"/>
-                <ellipse cx="130" cy="130" rx="88" ry="34" transform="rotate(32 130 130)" stroke="rgba(46,230,197,0.62)" stroke-width="1.4"/>
-                <circle cx="130" cy="130" r="9" fill="#fde68a"/>
-                <circle cx="48" cy="174" r="4.5" fill="#93c5fd"/>
-                <circle cx="206" cy="88" r="4" fill="#5eead4"/>
-              </svg>
-              <div class="specimen-top">
-                <span>SLIDE 01 · v2.0</span>
-                <span class="specimen-badge">12장 쇼케이스</span>
-              </div>
-              <div class="specimen-body">
-                <strong>과학자의 의도와<br>핵심 개념 시각화</strong>
-                <span>←/→ · Space · R(공개) · O(개요) · F(전체화면) · H(HUD)</span>
-              </div>
-              <div class="specimen-footer">
-                <span>physics · chemistry · biology · earth</span>
-                <span>01 / 12</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pillars-section" aria-label="발표자료실 핵심 특징">
-    <div class="container">
-      <div class="pillars-grid">
-        <article class="pillar-card reveal reveal-d1">
-          <div class="pillar-icon" aria-hidden="true">01</div>
-          <h2>진짜 풀스크린 1920×1080</h2>
-          <p>고정 헤더·푸터를 없애고 실시간 비례 스케일링으로 어떤 전자칠판·모니터에서도 비율과 줄바꿈을 그대로 유지합니다.</p>
-        </article>
-        <article class="pillar-card reveal reveal-d2">
-          <div class="pillar-icon" aria-hidden="true">02</div>
-          <h2>통합 7종 전환 & 7대 아키타입</h2>
-          <p>단일 엔진 위에서 모프·3D 큐브·3D 플립·아이리스·마스크·파티클·줌 슬라이드와 v2.0 7대 아키타입이 깨짐 없이 동작합니다.</p>
-        </article>
-        <article class="pillar-card reveal reveal-d3">
-          <div class="pillar-icon" aria-hidden="true">03</div>
-          <h2>원클릭 PDF & ?debug=1 감사</h2>
-          <p><code>?print=1</code>은 숨김 단계까지 펼쳐 A4 가로 1:1 출력하며, <code>?debug=1</code>은 오버플로·경계 이탈을 자동 검사합니다.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <main class="main-content" id="mainContent">
-    <div class="container">
-      <div class="section-heading reveal">
-        <div>
-          <h2>발표자료 아카이브</h2>
-          <p>수업 자료를 검색하거나 학년·과목별로 필터링해 바로 전체화면 발표를 시작하세요.</p>
-        </div>
-      </div>
-
-      <section class="toolbar reveal reveal-d1" aria-label="발표자료 검색 및 필터">
-        <div class="toolbar-top">
-          <div class="search-box">
-            <label class="sr-only" for="searchInput">발표자료 검색</label>
-            <input type="search" id="searchInput" class="search-input" placeholder="단원명, 키워드, 학년으로 검색..." autocomplete="off">
-            <span class="search-kbd" aria-hidden="true">/</span>
-          </div>
+    <section class="section" id="flow">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <label class="sr-only" for="subjectSelect">과목 필터</label>
-            <select id="subjectSelect" class="select-field">
-              <option value="all">과목 전체</option>
-            </select>
+            <span class="section-kicker">Lesson Architecture</span>
+            <h2 class="section-title">연결 중심 5구간 수업 흐름</h2>
           </div>
-          <button type="button" class="btn btn-sm" id="resetFiltersBtn">초기화</button>
+          <p class="section-sub">모든 발표자료는 개념을 다른 분야로 옮겨 쓰고, 여러 관점을 엮어 문제를 정하는 다섯 단계로 이어집니다.</p>
         </div>
 
-        <div class="toolbar-bottom">
-          <div class="grade-pills" id="gradePills" role="group" aria-label="학년 필터">
-            <span class="pill-indicator" id="pillIndicator" aria-hidden="true"></span>
-            <button type="button" class="pill-btn" data-grade="all" aria-pressed="true">전체</button>
-            <button type="button" class="pill-btn" data-grade="중1" aria-pressed="false">중1</button>
-            <button type="button" class="pill-btn" data-grade="중2" aria-pressed="false">중2</button>
-            <button type="button" class="pill-btn" data-grade="중3" aria-pressed="false">중3</button>
-            <button type="button" class="pill-btn" data-grade="공통" aria-pressed="false">공통</button>
-          </div>
-          <div class="toolbar-meta">
-            <span id="resultCount" aria-live="polite">총 0개 자료</span>
-          </div>
+        <div class="flow-rail">
+          <article class="flow-step" data-stage="1">
+            <span class="flow-num">01 · 진짜 문제</span>
+            <h3 class="flow-name">문제와 의도</h3>
+            <p class="flow-desc">개념 이름보다 과학자 앞에 놓였던 질문을 먼저 던지고, 환경적 압력과 과학자의 의도를 따로 봅니다.</p>
+          </article>
+          <article class="flow-step" data-stage="2">
+            <span class="flow-num">02 · 개념 = 렌즈</span>
+            <h3 class="flow-name">원리와 도식</h3>
+            <p class="flow-desc">움직이는 도식과 오개념 대조로 핵심 개념을 익히고, 교과 용어 없는 한 줄 원리로 압축합니다.</p>
+          </article>
+          <article class="flow-step" data-stage="3">
+            <span class="flow-num">03 · 렌즈 바꾸기</span>
+            <h3 class="flow-name">세 분야 시선</h3>
+            <p class="flow-desc">환경·경제·역사/윤리처럼 다른 분야로 다시 보며 새로 보이는 것과 안 풀리는 것을 짝지어 봅니다.</p>
+          </article>
+          <article class="flow-step" data-stage="4">
+            <span class="flow-num">04 · 옮기기 대화</span>
+            <h3 class="flow-name">같은 점·다른 점</h3>
+            <p class="flow-desc">정답 없는 발문과 타이머, 단계 공개 힌트로 같은 원리가 또 어디에 있는지 모둠 대화를 엽니다.</p>
+          </article>
+          <article class="flow-step" data-stage="5">
+            <span class="flow-num">05 · 연결 기록</span>
+            <h3 class="flow-name">렌즈 카드 · E1</h3>
+            <p class="flow-desc">한 줄 원리를 렌즈 카드로 남기고, 발언하지 못한 학생도 E1 문장틀로 풀고 싶은 문제를 적습니다.</p>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section aria-label="발표자료 목록">
-        <div class="cards-grid" id="cardsGrid"></div>
-
-        <div class="empty-state" id="emptyState" hidden>
-          <h2 id="emptyTitle">조건에 맞는 발표자료가 없습니다</h2>
-          <p id="emptyDesc">선택한 학년·과목 필터나 검색어를 초기화해 다시 확인해 보세요.</p>
-          <button type="button" class="btn btn-primary btn-sm" id="emptyAction">필터 초기화</button>
-        </div>
-
-        <div class="template-banner reveal">
+    <section class="section" id="lessons">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <h3>새 수업 발표자료 시작하기</h3>
-            <p><code>templates/slide-deck-template.html</code> (v2.0 5구간 10장)을 복사하거나 <code>scripts/pages_tool.py add-lesson</code>으로 즉시 추가하세요.</p>
+            <span class="section-kicker">Deck Catalog</span>
+            <h2 class="section-title">수업 발표자료 목록</h2>
           </div>
-          <a class="btn btn-sm" href="templates/slide-deck-template.html">마스터 템플릿 열기 →</a>
+          <p class="section-sub" id="lessonCount">불러오는 중...</p>
         </div>
-      </section>
-    </div>
+
+        <div class="filter-bar">
+          <div class="filter-chips" role="group" aria-label="과목 필터">
+            <button type="button" class="chip is-active" data-filter="all">전체</button>
+            <button type="button" class="chip" data-filter="chemistry">화학</button>
+            <button type="button" class="chip" data-filter="physics">물리</button>
+            <button type="button" class="chip" data-filter="biology">생명과학</button>
+            <button type="button" class="chip" data-filter="earth">지구과학</button>
+          </div>
+          <input type="search" id="lessonSearch" class="search-input" placeholder="제목·키워드 검색..." aria-label="수업 검색">
+        </div>
+
+        <div class="lesson-grid" id="lessonGrid">
+          <div class="empty-state">수업 목록을 불러오는 중입니다...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Classroom Guide</span>
+            <h2 class="section-title">교실 발표 · 조작 안내</h2>
+          </div>
+          <p class="section-sub">Windows 노트북 100%·125% 화면 배율에서도 16:9 비율 그대로 잘림 없이 맞춰집니다.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-item">
+            <h3>키보드 · 터치 조작</h3>
+            <p><span class="kbd">←</span> <span class="kbd">→</span> <span class="kbd">Space</span> 이동, <span class="kbd">F</span> 전체화면, <span class="kbd">O</span> 목차 보기, <span class="kbd">R</span> 힌트 단계 공개. 터치스크린에서는 좌우 스와이프를 지원합니다.</p>
+          </article>
+          <article class="guide-item">
+            <h3>화면 모드 · 저사양 배려</h3>
+            <p><span class="kbd">T</span> 키로 다크/라이트 테마를 전환합니다. 저사양 교실 PC에서는 주소 뒤에 <code>?lite=1</code>을 붙여 전환 애니메이션을 끌 수 있습니다.</p>
+          </article>
+          <article class="guide-item">
+            <h3>PDF 인쇄 배포</h3>
+            <p><span class="kbd">P</span> 키를 누르거나 <code>?print=1</code>로 열면 숨겨진 힌트까지 모두 펼친 채 A4 가로 비율로 깔끔하게 인쇄·저장됩니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>과학 수업 발표자료실 · 1920×1080 Cinematic Slide Portal</span>
-      <span><a href="templates/slide-deck-template.html">마스터 템플릿</a> · <a href="lessons/example-guide/index.html?debug=1">오버플로 진단</a></span>
+      <span>과학 수업 발표자료실 · education v3.0</span>
+      <span>순수 HTML / CSS / JS · 외부 의존: Pretendard CDN</span>
     </div>
   </footer>
-
-  <div class="modal-backdrop" id="portalModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">자료 개요</h2>
-        <button type="button" class="btn btn-sm" id="modalCloseBtn" aria-label="창 닫기">닫기</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-footer" id="modalFooter"></div>
-    </div>
-  </div>
 
   <script src="assets/js/portal.js"></script>
 </body>

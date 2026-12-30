@@ -1,31 +1,24 @@
-# GitHub Pages 배포 가이드 (`yangseonghwa.github.io`)
+# DEPLOY_GUIDE.md — GitHub Pages 배포 안내
 
-이 문서는 `projects/yangseonghwa.github.io` 정적 웹사이트를 GitHub Pages로 배포하는 절차를 안내합니다.
+`yangseonghwa.github.io`는 빌드 단계가 없는 정적 사이트입니다. `origin main`에 푸시하면 GitHub Pages를 통해 즉시 공개됩니다.
 
-## 1. 유지되는 설정 파일
-- `.nojekyll`: Jekyll 빌드를 건너뛰고 정적 HTML/CSS/JS/JSON을 그대로 서빙합니다.
-- `.gitignore`: `.DS_Store`, `Thumbs.db`, `*.log` 등 불필요한 파일을 제외합니다.
-- `no-windows-build.txt`: Windows 빌드 대상이 아닌 정적 웹 프로젝트임을 표시합니다.
-
-## 2. 배포 전 로컬 검증
+## 1. 배포 전 확인
+저장소 루트에서 아래 검증을 실행합니다.
 ```bash
 node --check projects/yangseonghwa.github.io/assets/js/portal.js
 node --check projects/yangseonghwa.github.io/assets/js/slides.js
 python3 -m json.tool projects/yangseonghwa.github.io/data/lessons.json > /dev/null
 python3 scripts/pages_tool.py check
-python3 scripts/pages_tool.py check
+python3 scripts/pages_tool.py validate
 ```
 
-## 3. Git 커밋 및 푸시
-```bash
-git -C projects/yangseonghwa.github.io status -sb
-git -C projects/yangseonghwa.github.io add -A
-git -C projects/yangseonghwa.github.io commit -m "feat(yangseonghwa.github.io): redesign portal and 7-FX slide viewer [agent:gemini]"
-git -C projects/yangseonghwa.github.io push origin main
-```
-강제 푸시(`--force`)나 훅 우회(`--no-verify`)는 사용하지 않습니다.
+## 2. GitHub Pages 설정
+- Repository: `yangseonghwa.github.io`
+- Source: `Deploy from a branch` (`main` / `/(root)`)
+- `.nojekyll` 파일이 유지되어 Jekyll 빌드 없이 그대로 서빙됩니다.
 
-## 4. 배포 확인
-1. GitHub 저장소 **Settings → Pages**에서 Source가 `Deploy from a branch` (`main` / `/ (root)`)인지 확인합니다.
-2. 푸시 후 1~2분 뒤 `https://yangseonghwa.github.io/` 가 HTTP `200`으로 새 버전을 응답하는지 확인합니다.
-3. 공개 저장소이므로 개인정보·학생 정보·비밀번호·API 키는 절대 포함하지 마세요.
+## 3. 공개 후 점검 체크리스트
+- [ ] 포털(`https://yangseonghwa.github.io/`)에서 `data/lessons.json` 목록이 정상 표시되는지 확인
+- [ ] Windows 노트북 브라우저 100%·125% 배율에서 슬라이드 잘림·넘침이 없는지 확인
+- [ ] `lessons/haber-ammonia/index.html?debug=1`으로 오버플로 0건 확인
+- [ ] `T` 키 다크/라이트 전환, `R` 키 힌트 단계 공개, 타이머 작동, `?print=1` PDF 인쇄 확인
