@@ -13,16 +13,20 @@
 
       <!-- 01. 표지 -->
       <section class="slide arch-cover is-active" data-transition="morph">
+        <!-- 배경 사진 사용 시 class에 has-photo 추가 후 아래 주석 해제
+        <img class="slide-bg-photo" src="../assets/img/<slug>/cover.jpg" alt="한국어 설명">
+        <div class="slide-bg-scrim" aria-hidden="true"></div>
+        -->
         <div class="slide-meta-row">
           <span class="badge-pill">공통 · 과학</span>
-          <span class="slide-num-pill">01 / 07</span>
+          <span class="slide-num-pill">01 / 08</span>
         </div>
         <div class="cover-center">
           <h1 class="cover-title">수업 제목을 입력하세요</h1>
           <p class="cover-lead">수업의 핵심 질문과 연결 중심 흐름을 한두 줄로 소개합니다.</p>
         </div>
         <div class="cover-footer">
-          <span>education v3.0 · 연결 중심 5구간</span>
+          <p class="photo-credit">education v3.0 · 연결 중심 5구간</p>
           <div class="cover-flow-mini">
             <span class="cover-flow-chip">① 진짜 문제</span>
             <span class="cover-flow-chip">② 개념=렌즈</span>
@@ -33,239 +37,176 @@
         </div>
       </section>
 
-      <!-- 02. ① 진짜 문제 (구간 표지) -->
+      <!-- 02. ① 진짜 문제 -->
       <section class="slide arch-divider" data-transition="zoom3d">
-        <div class="divider-ghost-num" aria-hidden="true">01</div>
         <div class="slide-meta-row">
           <span class="badge-pill is-amber">STAGE 01 · 진짜 문제</span>
-          <span class="slide-num-pill">02 / 07</span>
+          <span class="slide-num-pill">02 / 08</span>
         </div>
         <div class="divider-center">
           <h2 class="divider-title">과학자는 어떤<br><span class="grad-text">문제 앞에 있었을까?</span></h2>
           <p class="divider-desc">개념 이름보다 당시 사람들이 마주한 질문을 먼저 던집니다.</p>
         </div>
         <div class="stage-roadmap">
-          <div class="roadmap-step is-current"><span class="rm-idx">01</span><span>진짜 문제</span></div>
-          <div class="roadmap-step"><span class="rm-idx">02</span><span>개념=렌즈</span></div>
-          <div class="roadmap-step"><span class="rm-idx">03</span><span>렌즈 바꾸기</span></div>
-          <div class="roadmap-step"><span class="rm-idx">04</span><span>옮기기 대화</span></div>
-          <div class="roadmap-step"><span class="rm-idx">05</span><span>연결 기록</span></div>
+          <div class="roadmap-step is-current">01 진짜 문제</div>
+          <div class="roadmap-step">02 개념=렌즈</div>
+          <div class="roadmap-step">03 렌즈 바꾸기</div>
+          <div class="roadmap-step">04 옮기기 대화</div>
+          <div class="roadmap-step">05 연결 기록</div>
         </div>
       </section>
 
-      <!-- 03. ① 환경적 압력 vs 과학자의 의도 -->
-      <section class="slide arch-intent" data-transition="iris">
+      <!-- 03. ① 환경적 압력 / 과학자의 의도 (분할 권장) -->
+      <section class="slide" data-transition="iris">
         <div class="slide-head">
           <div class="slide-meta-row">
             <span class="slide-kicker">01 · 압력과 의도</span>
-            <span class="slide-num-pill">03 / 07</span>
+            <span class="slide-num-pill">03 / 08</span>
           </div>
-          <h2 class="slide-title">환경적 압력 vs 과학자의 의도</h2>
+          <h2 class="slide-title">무엇이 이 연구를 이끌었을까?</h2>
         </div>
-        <div class="slide-body">
-          <div class="intent-stage">
-            <div class="intent-card is-pressure">
-              <div>
-                <span class="badge-pill is-amber">환경적 압력</span>
-                <h3 class="intent-card-title">사회·환경의 요구</h3>
-              </div>
-              <p class="intent-card-desc">당시 사회나 자연환경이 어떤 문제를 시급히 해결하도록 요구했는지 적습니다.</p>
-              <div class="intent-meter-row">
-                <span class="intent-meter-label">압력 강도</span>
-                <div class="intent-meter-track"><div class="intent-meter-fill" data-level="high"></div></div>
-                <span class="intent-meter-value">강</span>
-              </div>
-            </div>
-            <div class="intent-arrow-core"><div class="intent-arrow-badge">⇄</div></div>
-            <div class="intent-card is-curiosity">
-              <div>
-                <span class="badge-pill">과학자의 의도</span>
-                <h3 class="intent-card-title">호기심과 탐구 동기</h3>
-              </div>
-              <p class="intent-card-desc">과학자 개인이 궁금해했거나 밝히려 했던 원리를 간결하게 적습니다.</p>
-              <div class="intent-meter-row">
-                <span class="intent-meter-label">의도 강도</span>
-                <div class="intent-meter-track"><div class="intent-meter-fill" data-level="mid"></div></div>
-                <span class="intent-meter-value">중</span>
-              </div>
-            </div>
+        <div class="split-photo-layout">
+          <div class="photo-frame" style="display:grid;place-items:center;padding:40px;text-align:center;">
+            <p class="body-text is-secondary">자유 이용 사진 자리<br>(assets/img/&lt;slug&gt;/)</p>
           </div>
-          <div class="evidence-strip">
-            <span class="badge-pill is-cobalt">근거 구분</span>
-            <span>수업 이해를 돕기 위한 교육적 추정이며, 그렇게 해석한 이유를 한 줄로 덧붙입니다.</span>
+          <div class="content-col">
+            <div class="info-card is-amber">
+              <span class="info-card-label">환경적 압력</span>
+              <p>사회·환경이 어떤 문제를 해결하도록 요구했는지 적습니다.</p>
+            </div>
+            <div class="intent-meter-row">
+              <span class="intent-meter-label">강도</span>
+              <div class="intent-meter-track"><div class="intent-meter-fill is-amber" data-level="high"></div></div>
+              <span class="intent-meter-value">강</span>
+            </div>
+            <div class="evidence-strip">
+              <span class="badge-pill is-cobalt">교육적 추정</span>
+              <span>수업 이해를 돕기 위한 교육적 추정임을 명시합니다.</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 04. ② 개념 = 렌즈 (도식 + 한 줄 원리) -->
+      <!-- 04. ② 개념 = 렌즈 (도식) -->
       <section class="slide arch-diagram" data-transition="morph">
         <div class="slide-head">
           <div class="slide-meta-row">
             <span class="slide-kicker">02 · 개념 = 렌즈</span>
-            <span class="slide-num-pill">04 / 07</span>
+            <span class="slide-num-pill">04 / 08</span>
           </div>
           <h2 class="slide-title">핵심 개념 도식</h2>
         </div>
-        <div class="diagram-layout">
+        <div class="diagram-layout-wide">
           <div class="diagram-canvas">
-            <svg viewBox="0 0 800 480" fill="none" role="img" aria-label="핵심 개념 도식 자리">
-              <rect x="40" y="60" width="720" height="360" rx="24" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="10 10"></rect>
-              <circle cx="240" cy="240" r="76" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="4" class="svg-pulse"></circle>
-              <text x="240" y="248" text-anchor="middle" fill="var(--text-primary)" font-size="28" font-weight="800">원인·조건</text>
-              <path d="M332 240 H468" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" class="svg-draw"></path>
-              <polygon points="468,228 492,240 468,252" fill="var(--accent)"></polygon>
-              <circle cx="576" cy="240" r="76" fill="var(--surface-subtle)" stroke="var(--accent-2)" stroke-width="4" class="svg-pulse"></circle>
-              <text x="576" y="248" text-anchor="middle" fill="var(--text-primary)" font-size="28" font-weight="800">결과·현상</text>
+            <svg viewBox="0 0 840 480" fill="none" role="img" aria-label="핵심 개념 도식 자리">
+              <rect x="40" y="60" width="760" height="360" rx="24" stroke="var(--border-strong)" stroke-width="3" stroke-dasharray="10 10"></rect>
+              <circle cx="240" cy="240" r="82" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="5" class="svg-pulse"></circle>
+              <text x="240" y="250" text-anchor="middle" fill="var(--text-primary)" font-size="30" font-weight="800">원인·조건</text>
+              <path d="M336 240 H482" stroke="var(--accent-2)" stroke-width="6" stroke-linecap="round" class="svg-draw"></path>
+              <polygon points="478,224 508,240 478,256" fill="var(--accent-2)"></polygon>
+              <circle cx="600" cy="240" r="82" fill="var(--surface-subtle)" stroke="var(--accent-2)" stroke-width="5" class="svg-pulse"></circle>
+              <text x="600" y="250" text-anchor="middle" fill="var(--text-primary)" font-size="30" font-weight="800">결과·현상</text>
             </svg>
           </div>
           <div class="diagram-callouts">
             <div class="callout-item">
-              <h3 class="callout-title">핵심 개념 1</h3>
-              <p class="callout-desc">뜻과 원리를 두 줄 이내로 짧고 정확하게 적습니다.</p>
-            </div>
-            <div class="callout-item is-cobalt">
-              <h3 class="callout-title">핵심 개념 2</h3>
-              <p class="callout-desc">조건이 바뀌면 결과가 어떻게 달라지는지 적습니다.</p>
+              <h3 class="callout-title">핵심 개념</h3>
+              <p class="callout-desc">한 슬라이드에 생각 하나씩, 본문은 32px 이상으로 유지합니다.</p>
             </div>
             <div class="callout-item is-amber">
               <h3 class="callout-title">한 줄 원리</h3>
-              <p class="callout-desc">교과 용어를 빼고 누구나 이해할 한 문장으로 정리합니다.</p>
+              <p class="callout-desc">교과 용어 없이 누구나 이해할 한 문장으로 정리합니다.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 05. ③ 렌즈 바꾸기 -->
-      <section class="slide arch-spectrum" data-transition="zoom3d">
+      <!-- 05. ③ 렌즈 바꾸기 (분야별 1장씩 권장) -->
+      <section class="slide" data-transition="zoom3d">
         <div class="slide-head">
           <div class="slide-meta-row">
             <span class="slide-kicker">03 · 렌즈 바꾸기</span>
-            <span class="slide-num-pill">05 / 07</span>
+            <span class="slide-num-pill">05 / 08</span>
           </div>
-          <h2 class="slide-title">같은 문제를 세 분야로 다시 보기</h2>
+          <h2 class="slide-title">다른 분야의 렌즈로 다시 보기</h2>
         </div>
-        <div class="spectrum-grid">
-          <article class="spectrum-card is-lens-env">
-            <div>
-              <span class="badge-pill is-emerald">시선 · 분야 A</span>
-              <h3 class="spectrum-field">환경</h3>
+        <div class="split-photo-layout">
+          <div class="photo-frame" style="display:grid;place-items:center;padding:40px;text-align:center;">
+            <p class="body-text is-secondary">분야 대표 사진 자리</p>
+          </div>
+          <div class="content-col">
+            <div class="info-card is-emerald">
+              <span class="info-card-label">새로 보이는 것</span>
+              <p>이 분야의 눈으로 볼 때 새롭게 드러나는 점을 적습니다.</p>
             </div>
-            <div class="spectrum-block">
-              <span class="spectrum-block-label">새로 보이는 것</span>
-              <p>이 분야의 눈으로 볼 때 새롭게 드러나는 현상을 적습니다.</p>
+            <div class="info-card is-amber">
+              <span class="info-card-label">오늘 개념만으로 안 풀리는 것</span>
+              <p>오늘 배운 원리만으로 결정하기 어려운 질문을 적습니다.</p>
             </div>
-            <div class="spectrum-block is-limit">
-              <span class="spectrum-block-label">오늘 개념만으로 안 풀리는 것</span>
-              <p>오늘 배운 원리만으로는 결정하기 어려운 질문을 적습니다.</p>
-            </div>
-          </article>
-          <article class="spectrum-card is-lens-eco">
-            <div>
-              <span class="badge-pill is-cobalt">시선 · 분야 B</span>
-              <h3 class="spectrum-field">경제</h3>
-            </div>
-            <div class="spectrum-block">
-              <span class="spectrum-block-label">새로 보이는 것</span>
-              <p>비용·효율·접근성 측면에서 드러나는 점을 적습니다.</p>
-            </div>
-            <div class="spectrum-block is-limit">
-              <span class="spectrum-block-label">오늘 개념만으로 안 풀리는 것</span>
-              <p>이익과 부담을 나누는 기준처럼 남는 질문을 적습니다.</p>
-            </div>
-          </article>
-          <article class="spectrum-card is-lens-eth">
-            <div>
-              <span class="badge-pill is-amber">시선 · 분야 C</span>
-              <h3 class="spectrum-field">역사 · 윤리</h3>
-            </div>
-            <div class="spectrum-block">
-              <span class="spectrum-block-label">새로 보이는 것</span>
-              <p>시간 흐름 속 영향과 책임의 문제를 적습니다.</p>
-            </div>
-            <div class="spectrum-block is-limit">
-              <span class="spectrum-block-label">오늘 개념만으로 안 풀리는 것</span>
-              <p>가치 판단과 선택의 기준처럼 남는 질문을 적습니다.</p>
-            </div>
-          </article>
+          </div>
         </div>
       </section>
 
       <!-- 06. ④ 옮기기 대화 -->
-      <section class="slide arch-dialogue" data-transition="mask">
+      <section class="slide" data-transition="mask">
         <div class="slide-head">
           <div class="slide-meta-row">
             <span class="slide-kicker">04 · 옮기기 대화</span>
-            <span class="slide-num-pill">06 / 07</span>
+            <span class="slide-num-pill">06 / 08</span>
           </div>
           <h2 class="slide-title">같은 원리가 또 어디에 있을까?</h2>
         </div>
-        <div class="dialogue-layout">
-          <div class="dialogue-main">
-            <div class="dialogue-prompt-box">
-              <p class="dialogue-q">오늘의 한 줄 원리가 작동하는<br>전혀 다른 상황을 하나 찾아볼까요?</p>
-              <p class="dialogue-sub">정답은 없습니다. 고른 이유와 같은 점·다른 점을 함께 말해 봅시다.</p>
-            </div>
-            <div class="roles-strip">
-              <div class="role-chip"><strong>질문</strong><span>발문 열기</span></div>
-              <div class="role-chip"><strong>연결</strong><span>다른 분야 찾기</span></div>
-              <div class="role-chip"><strong>반박</strong><span>다른 점 짚기</span></div>
-              <div class="role-chip"><strong>정리</strong><span>한 줄 요약</span></div>
-            </div>
-            <div class="hints-stack">
-              <div class="hint-card" data-reveal-step="1">
-                <span class="hint-label">힌트 1</span>
-                <span class="hint-text">두 가지 목표가 서로 부딪히는 일상이나 사회 장면을 떠올려 보세요.</span>
-              </div>
-              <div class="hint-card" data-reveal-step="2">
-                <span class="hint-label">힌트 2</span>
-                <span class="hint-text">오늘 배운 것과 닮은 구조(같은 점)와, 그대로 옮기면 어색한 부분(다른 점)을 나눠 말하세요.</span>
-              </div>
-            </div>
+        <div class="slide-body">
+          <div class="dialogue-prompt-box">
+            <p class="dialogue-q">오늘의 한 줄 원리가 작동하는<br>전혀 다른 상황을 하나 찾아볼까요?</p>
+            <p class="dialogue-sub">정답은 없습니다. 같은 점과 다른 점을 함께 말해 봅시다.</p>
           </div>
-          <div class="dialogue-side">
-            <div class="compare-box">
-              <h3>대화 체크리스트</h3>
-              <div class="compare-row"><strong>같은 점</strong>원리의 구조가 닮은 부분</div>
-              <div class="compare-row"><strong>다른 점</strong>조건이나 결과가 다른 부분</div>
-            </div>
-            <div class="timer-widget" data-timer="180" data-label="모둠 대화 타이머"></div>
+          <div class="roles-strip">
+            <div class="role-chip"><strong>질문</strong><span>발문 열기</span></div>
+            <div class="role-chip"><strong>연결</strong><span>사례 찾기</span></div>
+            <div class="role-chip"><strong>반박</strong><span>다른 점 짚기</span></div>
+            <div class="role-chip"><strong>정리</strong><span>한 줄 요약</span></div>
           </div>
+          <div class="timer-widget" data-timer="180" data-label="모둠 대화 타이머"></div>
         </div>
       </section>
 
       <!-- 07. ⑤ 연결 기록 -->
-      <section class="slide arch-bridge" data-transition="iris">
+      <section class="slide arch-bridge" data-transition="morph">
         <div class="slide-head">
           <div class="slide-meta-row">
-            <span class="slide-kicker">05 · 연결 기록</span>
-            <span class="slide-num-pill">07 / 07</span>
+            <span class="slide-kicker">05 · 연결 기록 · E1</span>
+            <span class="slide-num-pill">07 / 08</span>
           </div>
-          <h2 class="slide-title">렌즈 카드와 E1 연결 기록</h2>
+          <h2 class="slide-title">나만의 연결 기록 남기기</h2>
         </div>
-        <div class="bridge-layout">
-          <div class="summary-stack">
-            <div class="summary-row">
-              <strong>오늘의 개념 이름</strong>
-              <p>수업 핵심 개념을 한 구절로 남깁니다.</p>
-            </div>
-            <div class="summary-row">
-              <strong>교과 용어 없는 한 줄 원리</strong>
-              <p>언제든 다른 분야로 꺼내 쓸 문장으로 저장합니다.</p>
-            </div>
-            <div class="summary-row">
-              <strong>다음 종합 차시로</strong>
-              <p>모아 둔 렌즈 카드 2~3장을 엮어 한 문제를 함께 풉니다.</p>
-            </div>
-          </div>
+        <div class="slide-body">
           <div class="bridge-panel">
             <span class="badge-pill is-emerald">학습지 영역 5 · E1 연결 기록란</span>
             <div class="bridge-prompt-box">
-              “나는 <span class="blank-slot">○○</span>(오늘 개념)과 <span class="blank-slot">△△</span>(다른 분야)를 엮어 <span class="blank-slot">□□</span> 문제를 풀고 싶다.”
+              “나는 <span class="blank-slot">○○</span>(오늘 개념)과<br>
+              <span class="blank-slot">△△</span>(다른 분야)를 엮어<br>
+              <span class="blank-slot">□□</span> 문제를 풀고 싶다.”
             </div>
-            <p class="bridge-guide">
-              대화 시간에 발언하지 못한 친구도 꼭 기록해 주세요.<br>
-              <strong>무엇과 무엇을 · 어떤 문제를 · 왜</strong> 연결하고 싶은지 적으면 됩니다.
-            </p>
+            <p class="bridge-guide">대화 시간에 발언하지 못한 친구도 꼭 적어 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. 사진 출처 -->
+      <section class="slide" data-transition="fade">
+        <div class="slide-head">
+          <div class="slide-meta-row">
+            <span class="slide-kicker">CREDITS · 사진 출처 및 라이선스</span>
+            <span class="slide-num-pill">08 / 08</span>
+          </div>
+          <h2 class="slide-title">사용한 사진 출처</h2>
+        </div>
+        <div class="credits-list">
+          <div class="credit-row">
+            <strong>사진 제목 (파일명.jpg)</strong>
+            작성자 · 라이선스(PD / CC0 / CC BY / CC BY-SA) · 변경 여부<br>
+            <span class="credit-url">commons.wikimedia.org/wiki/File:...</span>
           </div>
         </div>
       </section>

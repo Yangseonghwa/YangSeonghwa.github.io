@@ -101,14 +101,17 @@
       const theme = ['teal', 'cobalt', 'amber', 'slate'].includes(item.coverTheme) ? item.coverTheme : 'teal';
       const tags = Array.isArray(item.tags) ? item.tags.slice(0, 4) : [];
       const tagsHtml = tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('');
+      const coverStyle = item.coverImage
+        ? ` style="background-image: linear-gradient(180deg, rgba(8,12,20,0.52) 0%, rgba(8,12,20,0.82) 100%), url('${escapeHtml(item.coverImage)}'); background-size: cover; background-position: center;"`
+        : '';
       return `
         <a class="lesson-card" href="${escapeHtml(item.url)}">
-          <div class="lesson-cover" data-theme="${theme}">
+          <div class="lesson-cover" data-theme="${theme}"${coverStyle}>
             <div class="cover-top">
               <span class="badge">${escapeHtml(item.grade)} · ${escapeHtml(item.subject)}</span>
               <span class="cover-slides-count">${Number(item.slideCount) || 0}장</span>
             </div>
-            <h3 class="cover-title">${escapeHtml(item.title)}</h3>
+            <h3 class="cover-title" style="color:#f5f7fb;">${escapeHtml(item.title)}</h3>
           </div>
           <div class="lesson-body">
             <p class="lesson-summary">${escapeHtml(item.summary)}</p>

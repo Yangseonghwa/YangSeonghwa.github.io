@@ -6,10 +6,11 @@
     "subject": "화학",
     "subjectSkin": "chemistry",
     "coverTheme": "teal",
-    "slideCount": 12,
+    "coverImage": "assets/img/haber-ammonia/wheat-field.jpg",
+    "slideCount": 20,
     "updated": "2026-12-30",
     "url": "lessons/haber-ammonia/index.html",
-    "summary": "사람은 늘어나는데 땅은 그대로라면? 질소 고정·촉매·반응 조건으로 본 타협의 원리를 환경·경제·역사/윤리 시선으로 연결합니다.",
+    "summary": "사람은 늘어나는데 땅은 그대로라면? 자유 이용 사진과 움직이는 도식으로 질소 고정·촉매·반응 조건을 환경·경제·역사/윤리 시선으로 연결합니다.",
     "tags": [
       "중·고 과학",
       "화학",
