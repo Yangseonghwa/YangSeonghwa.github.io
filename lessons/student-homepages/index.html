@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 반 홈페이지 링크 모음 — 과학 수업 발표자료실</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../../assets/css/slides.css">
+  <style>
+    /* ======================================================================
+       Student Homepages Link Deck — Scoped Styles (Dark & Light Theme Safe)
+       Logical stage: 1600 × 900, safe inner area: 1432 × 764
+       ====================================================================== */
+    .cover-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .cover-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051020;
+      font-size: 20px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      box-shadow: 0 14px 30px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s var(--ease-cinematic), box-shadow 0.2s ease;
+    }
+
+    .cover-jump-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .cover-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink-2);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Compact 3 × 7 Link Grid (fits 21 cards comfortably inside 1432 × 640) */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 12px 16px;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg-surface);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--specular-soft);
+      text-decoration: none;
+      color: var(--ink);
+      overflow: hidden;
+      transition: transform 0.2s var(--ease-cinematic), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    html[data-theme="light"] .link-card {
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--specular);
+    }
+
+    .link-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    .link-card:hover,
+    .link-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--bg-surface-strong);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), 0 0 0 1px var(--accent-soft), inset 0 1px 0 var(--specular);
+      outline: none;
+    }
+
+    html[data-theme="light"] .link-card:hover,
+    html[data-theme="light"] .link-card:focus-visible {
+      box-shadow: 0 12px 28px rgba(20, 88, 214, 0.14), 0 0 0 1px var(--accent-soft);
+    }
+
+    .link-card:hover::before,
+    .link-card:focus-visible::before {
+      opacity: 1;
+    }
+
+    .link-card.is-hidden {
+      display: none;
+    }
+
+    .link-card-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .link-idx {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+    }
+
+    .link-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .link-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-host {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-card:hover .link-host {
+      color: var(--accent-2);
+    }
+
+    .link-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .link-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-2);
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translate(1px, -1px);
+    }
+
+    /* Slide 3: Search toolbar + copy button */
+    .search-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      font-size: 19px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 46px 0 48px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-surface-strong);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .search-count-pill {
+      flex-shrink: 0;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .search-count-pill strong {
+      color: var(--accent-2);
+      font-family: var(--font-mono);
+      font-size: 19px;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 10px 16px;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .dir-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px 8px 16px;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: var(--bg-surface);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20), inset 0 1px 0 var(--specular-soft);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    html[data-theme="light"] .dir-card {
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05), inset 0 1px 0 var(--specular);
+    }
+
+    .dir-card:hover {
+      border-color: var(--accent-2);
+      background: var(--bg-surface-strong);
+      transform: translateY(-1px);
+    }
+
+    .dir-card.is-hidden {
+      display: none;
+    }
+
+    .dir-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .dir-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .dir-host {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dir-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .mini-btn.is-copied {
+      border-color: var(--accent-2);
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 40px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--line-strong);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .empty-state.is-visible {
+      display: flex;
+    }
+
+    /* Slide 4: Nearpod Join Guide */
+    .nearpod-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 28px 36px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft) 55%, var(--bg-surface));
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+
+    .nearpod-hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nearpod-url-link {
+      font-family: var(--font-mono);
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nearpod-url-link:hover {
+      color: var(--accent-2);
+    }
+
+    .nearpod-sub {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .nearpod-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nearpod-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 58px;
+      padding: 0 30px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051020;
+      font-size: 20px;
+      font-weight: 850;
+      text-decoration: none;
+      box-shadow: 0 14px 28px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s var(--ease-cinematic), box-shadow 0.2s ease;
+    }
+
+    .nearpod-open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -10px var(--accent-glow);
+    }
+
+    .nearpod-copy-btn {
+      height: 58px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nearpod-copy-btn:hover {
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    .nearpod-copy-btn.is-copied {
+      border-color: var(--accent-2);
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    .nearpod-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .nearpod-step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .nearpod-step-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .nearpod-step-card.is-step-2::before {
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+    }
+
+    .nearpod-step-card.is-step-3::before {
+      background: linear-gradient(90deg, var(--accent-3), var(--accent));
+    }
+
+    .nearpod-step-num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .nearpod-step-card.is-step-2 .nearpod-step-num { color: var(--accent-2); }
+    .nearpod-step-card.is-step-3 .nearpod-step-num { color: var(--accent-3); }
+
+    .nearpod-step-title {
+      margin: 10px 0 10px;
+      font-size: 29px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .nearpod-step-desc {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.52;
+      color: var(--ink-2);
+      word-break: keep-all;
+    }
+
+    .nearpod-code-mock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--line-strong);
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      color: var(--accent-3);
+    }
+
+    .nearpod-step-hint {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-align: center;
+    }
+
+    .nearpod-tip-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      font-size: 19px;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    @media print {
+      .search-bar-row,
+      .mini-btn.js-copy-btn,
+      .nearpod-copy-btn,
+      .cover-actions {
+        display: none !important;
+      }
+      .link-card,
+      .dir-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-subject="general" data-home="../../index.html">
+
+  <!-- 01. 표지 (morph) -->
+  <section class="slide arch-cover is-active" data-transition="morph" data-note="우리 반 21명의 GitHub Pages 홈페이지를 한눈에 연결하는 링크 모음 발표자료입니다. 다음 슬라이드(→ 또는 버튼)에서 모든 학생의 홈페이지를 바로 열 수 있습니다.">
+    <svg class="cover-orbit-svg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+      <g class="cover-orbit-spin">
+        <ellipse cx="300" cy="300" rx="252" ry="98" transform="rotate(-24 300 300)" stroke="rgba(99,164,255,0.42)" stroke-width="2"/>
+        <ellipse cx="300" cy="300" rx="206" ry="78" transform="rotate(34 300 300)" stroke="rgba(46,230,197,0.40)" stroke-width="1.8"/>
+        <circle cx="518" cy="212" r="7" fill="#63a4ff"/>
+        <circle cx="122" cy="390" r="6" fill="#2ee6c5"/>
+      </g>
+      <circle cx="300" cy="300" r="11" fill="#fbbf24"/>
+    </svg>
+    <div class="slide-meta-row" data-stagger style="--stagger-i:0">
+      <span class="badge-pill is-teal">공통 · 홈페이지 링크 모음</span>
+      <span class="slide-num-pill">01 / 04</span>
+    </div>
+    <div class="cover-main">
+      <h1 class="cover-title" data-stagger style="--stagger-i:1">우리 반 <span class="grad-text">홈페이지</span><br>링크 모음</h1>
+      <p class="cover-lead" data-stagger style="--stagger-i:2">학생 21명의 GitHub Pages 개인 홈페이지를 한곳에 모았습니다.<br>이름 카드를 클릭하면 새 탭에서 바로 이동합니다.</p>
+      <div class="cover-actions" data-stagger style="--stagger-i:3">
+        <button type="button" class="cover-jump-btn" id="jumpToLinksBtn">전체 링크 바로 보기 →</button>
+        <span class="cover-stat-pill">총 21명</span>
+        <span class="cover-stat-pill">새 탭 열기 · 주소 복사 지원</span>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>과학 수업 발표자료실 · 공통 링크 허브</span>
+      <span>← / → 슬라이드 이동 · T 테마 전환 · H HUD</span>
+    </div>
+  </section>
+
+  <!-- 02. 전체 한눈에 보기 (zoom3d) -->
+  <section class="slide" data-transition="zoom3d" data-note="전달받은 명단 순서대로 21명의 홈페이지를 3×7 그리드로 배치했습니다. 카드를 클릭하면 각 학생의 홈페이지가 새 탭으로 열립니다.">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">ALL LINKS · 21 PAGES</span>
+        <span class="slide-num-pill">02 / 04</span>
+      </div>
+      <h2 class="slide-title">우리 반 홈페이지 <span class="grad-text">한눈에 보기</span></h2>
+    </div>
+    <div class="slide-body">
+      <div class="links-grid">
+        <a class="link-card" href="https://26jj33m030-pixel.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:0">
+          <div class="link-card-main"><span class="link-idx">01</span><div class="link-info"><span class="link-name">김시윤</span><span class="link-host">26jj33m030-pixel.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m060-ops.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:0">
+          <div class="link-card-main"><span class="link-idx">02</span><div class="link-info"><span class="link-name">이가현</span><span class="link-host">26jj33m060-ops.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m006-blip.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:0">
+          <div class="link-card-main"><span class="link-idx">03</span><div class="link-info"><span class="link-name">이성은</span><span class="link-host">26jj33m006-blip.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m027-beep.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:1">
+          <div class="link-card-main"><span class="link-idx">04</span><div class="link-info"><span class="link-name">강시우</span><span class="link-host">26jj33m027-beep.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m085-pixel.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:1">
+          <div class="link-card-main"><span class="link-idx">05</span><div class="link-info"><span class="link-name">김무영</span><span class="link-host">26jj33m085-pixel.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m007-cell.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:1">
+          <div class="link-card-main"><span class="link-idx">06</span><div class="link-info"><span class="link-name">박윤정</span><span class="link-host">26jj33m007-cell.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://cowcco5.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:2">
+          <div class="link-card-main"><span class="link-idx">07</span><div class="link-info"><span class="link-name">김민건</span><span class="link-host">cowcco5.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m019-source.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:2">
+          <div class="link-card-main"><span class="link-idx">08</span><div class="link-info"><span class="link-name">오서준</span><span class="link-host">26jj33m019-source.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m074-cmd.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:2">
+          <div class="link-card-main"><span class="link-idx">09</span><div class="link-info"><span class="link-name">이우진</span><span class="link-host">26jj33m074-cmd.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m008-code.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:3">
+          <div class="link-card-main"><span class="link-idx">10</span><div class="link-info"><span class="link-name">정하율</span><span class="link-host">26jj33m008-code.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m057-dotcom.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:3">
+          <div class="link-card-main"><span class="link-idx">11</span><div class="link-info"><span class="link-name">소정민</span><span class="link-host">26jj33m057-dotcom.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m064-crypto.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:3">
+          <div class="link-card-main"><span class="link-idx">12</span><div class="link-info"><span class="link-name">최연아</span><span class="link-host">26jj33m064-crypto.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m055-droid.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:4">
+          <div class="link-card-main"><span class="link-idx">13</span><div class="link-info"><span class="link-name">강승찬</span><span class="link-host">26jj33m055-droid.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m069-ctrl.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:4">
+          <div class="link-card-main"><span class="link-idx">14</span><div class="link-info"><span class="link-name">김시현</span><span class="link-host">26jj33m069-ctrl.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://songyeonwoo3.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:4">
+          <div class="link-card-main"><span class="link-idx">15</span><div class="link-info"><span class="link-name">송연우</span><span class="link-host">songyeonwoo3.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m051-cell.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:5">
+          <div class="link-card-main"><span class="link-idx">16</span><div class="link-info"><span class="link-name">조승우</span><span class="link-host">26jj33m051-cell.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m028-beep.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:5">
+          <div class="link-card-main"><span class="link-idx">17</span><div class="link-info"><span class="link-name">김수지</span><span class="link-host">26jj33m028-beep.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m034-ai.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:5">
+          <div class="link-card-main"><span class="link-idx">18</span><div class="link-info"><span class="link-name">배수아</span><span class="link-host">26jj33m034-ai.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m021-web.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:6">
+          <div class="link-card-main"><span class="link-idx">19</span><div class="link-info"><span class="link-name">이도은</span><span class="link-host">26jj33m021-web.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m082-ctrl.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:6">
+          <div class="link-card-main"><span class="link-idx">20</span><div class="link-info"><span class="link-name">최소연</span><span class="link-host">26jj33m082-ctrl.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://26jj33m011-cell.github.io/" target="_blank" rel="noopener noreferrer" data-stagger style="--stagger-i:6">
+          <div class="link-card-main"><span class="link-idx">21</span><div class="link-info"><span class="link-name">박진우</span><span class="link-host">26jj33m011-cell.github.io</span></div></div>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 가나다순 & 빠른 검색 (iris) -->
+  <section class="slide" data-transition="iris" data-note="가나다순 정렬 목록입니다. 이름이나 GitHub 아이디를 입력해 빠르게 찾고, '복사' 버튼으로 주소를 클립보드에 복사할 수 있습니다.">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">DIRECTORY · SEARCH &amp; COPY</span>
+        <span class="slide-num-pill">03 / 04</span>
+      </div>
+      <h2 class="slide-title">가나다순 &amp; <span class="grad-text">빠른 찾기</span></h2>
+    </div>
+    <div class="slide-body">
+      <div class="search-bar-row">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="studentSearch" class="search-input" placeholder="이름 또는 GitHub 주소를 입력해 빠르게 찾으세요 (예: 김, cowcco5)" autocomplete="off" aria-label="학생 이름 또는 주소 검색">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="검색어 지우기">×</button>
+        </div>
+        <div class="search-count-pill">표시 중 <strong id="visibleCount">21</strong> / 21</div>
+      </div>
+
+      <div class="directory-grid" id="directoryGrid">
+        <div class="dir-card" data-name="강승찬" data-url="https://26jj33m055-droid.github.io/">
+          <a class="dir-link" href="https://26jj33m055-droid.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">강승찬</span><span class="dir-host">26jj33m055-droid.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m055-droid.github.io/">복사</button><a class="mini-btn" href="https://26jj33m055-droid.github.io/" target="_blank" rel="noopener noreferrer" aria-label="강승찬 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="강시우" data-url="https://26jj33m027-beep.github.io/">
+          <a class="dir-link" href="https://26jj33m027-beep.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">강시우</span><span class="dir-host">26jj33m027-beep.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m027-beep.github.io/">복사</button><a class="mini-btn" href="https://26jj33m027-beep.github.io/" target="_blank" rel="noopener noreferrer" aria-label="강시우 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="김무영" data-url="https://26jj33m085-pixel.github.io/">
+          <a class="dir-link" href="https://26jj33m085-pixel.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">김무영</span><span class="dir-host">26jj33m085-pixel.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m085-pixel.github.io/">복사</button><a class="mini-btn" href="https://26jj33m085-pixel.github.io/" target="_blank" rel="noopener noreferrer" aria-label="김무영 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="김민건" data-url="https://cowcco5.github.io/">
+          <a class="dir-link" href="https://cowcco5.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">김민건</span><span class="dir-host">cowcco5.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://cowcco5.github.io/">복사</button><a class="mini-btn" href="https://cowcco5.github.io/" target="_blank" rel="noopener noreferrer" aria-label="김민건 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="김수지" data-url="https://26jj33m028-beep.github.io/">
+          <a class="dir-link" href="https://26jj33m028-beep.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">김수지</span><span class="dir-host">26jj33m028-beep.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m028-beep.github.io/">복사</button><a class="mini-btn" href="https://26jj33m028-beep.github.io/" target="_blank" rel="noopener noreferrer" aria-label="김수지 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="김시윤" data-url="https://26jj33m030-pixel.github.io/">
+          <a class="dir-link" href="https://26jj33m030-pixel.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">김시윤</span><span class="dir-host">26jj33m030-pixel.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m030-pixel.github.io/">복사</button><a class="mini-btn" href="https://26jj33m030-pixel.github.io/" target="_blank" rel="noopener noreferrer" aria-label="김시윤 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="김시현" data-url="https://26jj33m069-ctrl.github.io/">
+          <a class="dir-link" href="https://26jj33m069-ctrl.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">김시현</span><span class="dir-host">26jj33m069-ctrl.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m069-ctrl.github.io/">복사</button><a class="mini-btn" href="https://26jj33m069-ctrl.github.io/" target="_blank" rel="noopener noreferrer" aria-label="김시현 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="박윤정" data-url="https://26jj33m007-cell.github.io/">
+          <a class="dir-link" href="https://26jj33m007-cell.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">박윤정</span><span class="dir-host">26jj33m007-cell.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m007-cell.github.io/">복사</button><a class="mini-btn" href="https://26jj33m007-cell.github.io/" target="_blank" rel="noopener noreferrer" aria-label="박윤정 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="박진우" data-url="https://26jj33m011-cell.github.io/">
+          <a class="dir-link" href="https://26jj33m011-cell.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">박진우</span><span class="dir-host">26jj33m011-cell.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m011-cell.github.io/">복사</button><a class="mini-btn" href="https://26jj33m011-cell.github.io/" target="_blank" rel="noopener noreferrer" aria-label="박진우 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="배수아" data-url="https://26jj33m034-ai.github.io/">
+          <a class="dir-link" href="https://26jj33m034-ai.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">배수아</span><span class="dir-host">26jj33m034-ai.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m034-ai.github.io/">복사</button><a class="mini-btn" href="https://26jj33m034-ai.github.io/" target="_blank" rel="noopener noreferrer" aria-label="배수아 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="소정민" data-url="https://26jj33m057-dotcom.github.io/">
+          <a class="dir-link" href="https://26jj33m057-dotcom.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">소정민</span><span class="dir-host">26jj33m057-dotcom.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m057-dotcom.github.io/">복사</button><a class="mini-btn" href="https://26jj33m057-dotcom.github.io/" target="_blank" rel="noopener noreferrer" aria-label="소정민 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="송연우" data-url="https://songyeonwoo3.github.io/">
+          <a class="dir-link" href="https://songyeonwoo3.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">송연우</span><span class="dir-host">songyeonwoo3.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://songyeonwoo3.github.io/">복사</button><a class="mini-btn" href="https://songyeonwoo3.github.io/" target="_blank" rel="noopener noreferrer" aria-label="송연우 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="오서준" data-url="https://26jj33m019-source.github.io/">
+          <a class="dir-link" href="https://26jj33m019-source.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">오서준</span><span class="dir-host">26jj33m019-source.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m019-source.github.io/">복사</button><a class="mini-btn" href="https://26jj33m019-source.github.io/" target="_blank" rel="noopener noreferrer" aria-label="오서준 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="이가현" data-url="https://26jj33m060-ops.github.io/">
+          <a class="dir-link" href="https://26jj33m060-ops.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">이가현</span><span class="dir-host">26jj33m060-ops.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m060-ops.github.io/">복사</button><a class="mini-btn" href="https://26jj33m060-ops.github.io/" target="_blank" rel="noopener noreferrer" aria-label="이가현 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="이도은" data-url="https://26jj33m021-web.github.io/">
+          <a class="dir-link" href="https://26jj33m021-web.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">이도은</span><span class="dir-host">26jj33m021-web.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m021-web.github.io/">복사</button><a class="mini-btn" href="https://26jj33m021-web.github.io/" target="_blank" rel="noopener noreferrer" aria-label="이도은 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="이성은" data-url="https://26jj33m006-blip.github.io/">
+          <a class="dir-link" href="https://26jj33m006-blip.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">이성은</span><span class="dir-host">26jj33m006-blip.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m006-blip.github.io/">복사</button><a class="mini-btn" href="https://26jj33m006-blip.github.io/" target="_blank" rel="noopener noreferrer" aria-label="이성은 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="이우진" data-url="https://26jj33m074-cmd.github.io/">
+          <a class="dir-link" href="https://26jj33m074-cmd.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">이우진</span><span class="dir-host">26jj33m074-cmd.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m074-cmd.github.io/">복사</button><a class="mini-btn" href="https://26jj33m074-cmd.github.io/" target="_blank" rel="noopener noreferrer" aria-label="이우진 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="정하율" data-url="https://26jj33m008-code.github.io/">
+          <a class="dir-link" href="https://26jj33m008-code.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">정하율</span><span class="dir-host">26jj33m008-code.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m008-code.github.io/">복사</button><a class="mini-btn" href="https://26jj33m008-code.github.io/" target="_blank" rel="noopener noreferrer" aria-label="정하율 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="조승우" data-url="https://26jj33m051-cell.github.io/">
+          <a class="dir-link" href="https://26jj33m051-cell.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">조승우</span><span class="dir-host">26jj33m051-cell.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m051-cell.github.io/">복사</button><a class="mini-btn" href="https://26jj33m051-cell.github.io/" target="_blank" rel="noopener noreferrer" aria-label="조승우 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="최소연" data-url="https://26jj33m082-ctrl.github.io/">
+          <a class="dir-link" href="https://26jj33m082-ctrl.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">최소연</span><span class="dir-host">26jj33m082-ctrl.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m082-ctrl.github.io/">복사</button><a class="mini-btn" href="https://26jj33m082-ctrl.github.io/" target="_blank" rel="noopener noreferrer" aria-label="최소연 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="dir-card" data-name="최연아" data-url="https://26jj33m064-crypto.github.io/">
+          <a class="dir-link" href="https://26jj33m064-crypto.github.io/" target="_blank" rel="noopener noreferrer"><span class="dir-name">최연아</span><span class="dir-host">26jj33m064-crypto.github.io</span></a>
+          <div class="dir-btns"><button type="button" class="mini-btn js-copy-btn" data-copy="https://26jj33m064-crypto.github.io/">복사</button><a class="mini-btn" href="https://26jj33m064-crypto.github.io/" target="_blank" rel="noopener noreferrer" aria-label="최연아 홈페이지 열기">열기 ↗</a></div>
+        </div>
+        <div class="empty-state" id="emptyState">일치하는 학생이 없습니다. 다른 이름이나 주소를 입력해 보세요.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Nearpod 수업 참여 안내 (cube3d) -->
+  <section class="slide" data-transition="cube3d" data-note="Nearpod 수업은 별도 로그인 없이 join.nearpod.com에 접속해 선생님이 안내하는 5자리 영문·숫자 코드를 입력하면 바로 참여할 수 있습니다.">
+    <div class="slide-head">
+      <div class="slide-meta-row">
+        <span class="slide-kicker">NEARPOD · JOIN WITH CODE</span>
+        <span class="slide-num-pill">04 / 04</span>
+      </div>
+      <h2 class="slide-title"><span class="grad-text">Nearpod</span> 수업 코드로 참여하기</h2>
+    </div>
+    <div class="slide-body">
+      <div class="nearpod-hero" data-stagger style="--stagger-i:0">
+        <div class="nearpod-hero-text">
+          <span class="badge-pill is-teal">학생 참여 주소</span>
+          <a class="nearpod-url-link" href="https://join.nearpod.com" target="_blank" rel="noopener noreferrer">join.nearpod.com</a>
+          <p class="nearpod-sub">별도 회원가입·로그인 없이 수업 코드만 입력하면 바로 입장됩니다.</p>
+        </div>
+        <div class="nearpod-hero-actions">
+          <button type="button" class="nearpod-copy-btn js-copy-btn" data-copy="https://join.nearpod.com" data-default-label="주소 복사">주소 복사</button>
+          <a class="nearpod-open-btn" href="https://join.nearpod.com" target="_blank" rel="noopener noreferrer">Nearpod 열기 ↗</a>
+        </div>
+      </div>
+
+      <div class="nearpod-steps">
+        <article class="nearpod-step-card is-step-1" data-stagger style="--stagger-i:1">
+          <div>
+            <span class="nearpod-step-num">STEP 01</span>
+            <h3 class="nearpod-step-title">참여 페이지 접속</h3>
+            <p class="nearpod-step-desc">위 <strong>Nearpod 열기</strong> 버튼을 누르거나 브라우저 주소창에 <strong>join.nearpod.com</strong>을 입력합니다.</p>
+          </div>
+          <div class="nearpod-step-hint">https://join.nearpod.com</div>
+        </article>
+
+        <article class="nearpod-step-card is-step-2" data-stagger style="--stagger-i:2">
+          <div>
+            <span class="nearpod-step-num">STEP 02</span>
+            <h3 class="nearpod-step-title">수업 코드 5자리 입력</h3>
+            <p class="nearpod-step-desc">선생님이 칠판·화면에 안내하는 <strong>영문·숫자 5자리 코드</strong>를 입력하고 <strong>Join</strong> 버튼을 누릅니다.</p>
+          </div>
+          <div class="nearpod-code-mock" aria-label="5자리 수업 코드 예시">A B 1 2 C</div>
+        </article>
+
+        <article class="nearpod-step-card is-step-3" data-stagger style="--stagger-i:3">
+          <div>
+            <span class="nearpod-step-num">STEP 03</span>
+            <h3 class="nearpod-step-title">이름 입력 후 입장</h3>
+            <p class="nearpod-step-desc"><strong>Name(이름)</strong> 칸에 본인의 <strong>학번·이름</strong>을 적고 <strong>Join Lesson</strong>을 누르면 수업에 참여됩니다.</p>
+          </div>
+          <div class="nearpod-step-hint">예: 10301 김시윤 → Join Lesson</div>
+        </article>
+      </div>
+
+      <div class="nearpod-tip-strip" data-stagger style="--stagger-i:4">
+        <span class="badge-pill is-amber">참여 팁</span>
+        <span>PC·태블릿·스마트폰 브라우저 어디서나 접속 가능 · 코드가 맞지 않으면 영문 대/소문자보다 <strong>철자·숫자</strong>를 다시 확인하세요 · 메인 사이트: <strong>nearpod.com</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <script src="../../assets/js/slides.js"></script>
+  <script>
+    (() => {
+      const jumpBtn = document.getElementById("jumpToLinksBtn");
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", () => {
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        });
+      }
+
+      const input = document.getElementById("studentSearch");
+      const clearBtn = document.getElementById("searchClearBtn");
+      const countEl = document.getElementById("visibleCount");
+      const emptyEl = document.getElementById("emptyState");
+      const cards = Array.from(document.querySelectorAll("#directoryGrid .dir-card"));
+
+      function applyFilter() {
+        const q = (input.value || "").trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const name = (card.dataset.name || "").toLowerCase();
+          const url = (card.dataset.url || "").toLowerCase();
+          const match = !q || name.includes(q) || url.includes(q);
+          card.classList.toggle("is-hidden", !match);
+          if (match) visible += 1;
+        });
+        countEl.textContent = String(visible);
+        clearBtn.classList.toggle("is-visible", q.length > 0);
+        emptyEl.classList.toggle("is-visible", visible === 0);
+      }
+
+      if (input) {
+        input.addEventListener("input", applyFilter);
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          input.value = "";
+          applyFilter();
+          input.focus();
+        });
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll(".js-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const url = btn.dataset.copy || "";
+          if (!url) return;
+          try {
+            await copyText(url);
+            btn.classList.add("is-copied");
+            btn.textContent = "복사됨";
+            setTimeout(() => {
+              btn.classList.remove("is-copied");
+              btn.textContent = btn.dataset.defaultLabel || "복사";
+            }, 1400);
+          } catch (_) {
+            btn.textContent = "실패";
+            setTimeout(() => { btn.textContent = btn.dataset.defaultLabel || "복사"; }, 1200);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
