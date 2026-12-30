@@ -10,8 +10,8 @@
     "slideCount": 12,
     "updated": "2026-12-26",
     "url": "lessons/example-guide/index.html",
-    "summary": "1600×900 풀스크린 무대, 자동 숨김 플로팅 HUD, 7종 시네마틱 전환(morph·cube3d·flip3d·iris·mask·particle·zoom3d)과 education v2.0 7대 아키타입·인라인 SVG 애니메이션 도식 2종을 모두 체험하는 완성형 쇼케이스입니다.",
-    "tags": ["예시자료", "v3.0쇼케이스", "7대아키타입", "1600×900"],
+    "summary": "1920×1080 풀스크린 무대, 자동 숨김 플로팅 HUD, 7종 시네마틱 전환(morph·cube3d·flip3d·iris·mask·particle·zoom3d)과 education v2.0 7대 아키타입·인라인 SVG 애니메이션 도식 2종을 모두 체험하는 완성형 쇼케이스입니다.",
+    "tags": ["예시자료", "v3.0쇼케이스", "7대아키타입", "1920×1080"],
     "objectives": [
       "상·하단 고정 바 없는 풀스크린 무대와 자동 숨김 플로팅 HUD(H)를 체험한다.",
       "7종 시네마틱 전환 효과와 단축키(←/→, Space, R, O, N, T, F, H)를 익힌다.",
@@ -31,7 +31,7 @@
       "아키타입 ⑥ — 대화 토픽 무대 · 원형 타이머 · 단계 공개 (mask)",
       "아키타입 ⑦ — 핵심 정리 및 E1 미래 의도 기록 브릿지 (iris)"
     ],
-    "teacherTip": "URL 뒤에 ?debug=1을 붙이면 1600×900 경계 이탈과 카드 오버플로를 자동 검사하며, ?print=1을 붙이면 숨김 단계까지 펼쳐 A4 가로 PDF로 출력됩니다."
+    "teacherTip": "URL 뒤에 ?debug=1을 붙이면 1920×1080 경계 이탈과 카드 오버플로를 자동 검사하며, ?print=1을 붙이면 숨김 단계까지 펼쳐 A4 가로 PDF로 출력됩니다."
   },
   {
     "id": "ai-era-science-intro",

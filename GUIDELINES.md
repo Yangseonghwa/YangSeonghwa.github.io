@@ -1,6 +1,6 @@
 # GUIDELINES.md — 과학 수업 발표자료실 v3.0 제작 규격서
 
-이 문서는 **`gemini-helium` 에이전트와 교사**가 `projects/education`의 `/시나리오`·`/슬라이드` 원문을 받아 **`yangseonghwa.github.io` v3.0 풀스크린 엔진(1600×900 고정 스테이지)** 으로 짤림 없고 화려한 수업 발표자료를 제작하기 위한 단일 기준 문서입니다.
+이 문서는 **`gemini-helium` 에이전트와 교사**가 `projects/education`의 `/시나리오`·`/슬라이드` 원문을 받아 **`yangseonghwa.github.io` v3.0 풀스크린 엔진(1920×1080 고정 스테이지)** 으로 짤림 없고 화려한 수업 발표자료를 제작하기 위한 단일 기준 문서입니다.
 
 > **단방향 격리 원칙**: `projects/education`은 읽기 전용으로만 참조하며 어떤 파일도 수정·생성·삭제하지 않습니다.
 
@@ -8,8 +8,8 @@
 
 ## 1. 엔진 핵심 규격 (v3.0 Clean Rewrite)
 
-- **논리 좌표계**: 모든 `<section class="slide">`는 정확히 `width: 1600px; height: 900px;`이며 내부 안전 여백은 `padding: 68px 84px`입니다(**안전 영역 `1432 × 764px`**).
-- **자동 스케일링**: `assets/js/slides.js`가 뷰포트 크기에 맞춰 `Math.min(vw / 1600, vh / 900)` 배율을 실시간 계산해 중앙 정렬(`transform: scale`)합니다.
+- **논리 좌표계**: 모든 `<section class="slide">`는 정확히 `width: 1920px; height: 1080px;`이며 내부 안전 여백은 `padding: 82px 101px`입니다(**안전 영역 `1718 × 916px`**).
+- **자동 스케일링**: `assets/js/slides.js`가 뷰포트 크기에 맞춰 `Math.min(vw / 1920, vh / 1080)` 배율을 실시간 계산해 중앙 정렬(`transform: scale`)합니다.
 - **고정 바 없음**: 상·하단 고정 헤더/푸터를 두지 않습니다. 기본 상태에서는 최하단 `3px` 글로우 진행바만 노출되며, 마우스 이동 또는 `H` 키 입력 시 플로팅 글래스 HUD가 나타났다가 2.2초 뒤 자동 숨김됩니다.
 - **기본 테마 & 과목 스킨**:
   - 기본 테마: `<html lang="ko" data-theme="dark">` (시네마틱 다크, `T` 키로 라이트 전환)
@@ -17,7 +17,7 @@
 - **전환 효과 7종 + `none`**:
   `morph` · `cube3d` · `flip3d` · `iris` · `mask` · `particle` · `zoom3d` (구버전 `slide`는 자동으로 `zoom3d`로 매핑)
 - **진단 · 인쇄 URL 파라미터**:
-  - `?debug=1`: 전 슬라이드 및 주요 카드의 `scrollHeight/Width` 오버플로와 `1600×900` 경계 이탈을 자동 검사해 배지 및 콘솔 리포트 출력
+  - `?debug=1`: 전 슬라이드 및 주요 카드의 `scrollHeight/Width` 오버플로와 `1920×1080` 경계 이탈을 자동 검사해 배지 및 콘솔 리포트 출력
   - `?print=1`: 숨김 단계(`[data-reveal-step]`)를 모두 펼치고 A4 가로(`297mm × 210mm`) 1:1 인쇄 레이아웃으로 표시
   - `?lite=1`: 저사양 교실 PC 안전 모드(Canvas·파티클·애니메이션 비활성화)
   - `?t=cube3d`: URL로 전환 효과 강제 지정
@@ -142,7 +142,7 @@ projects/yangseonghwa.github.io/GUIDELINES.md v3.0 규격에 맞춰
 새 수업 발표자료 lessons/<slug>/index.html 을 만들고 data/lessons.json 에 등록해줘.
 
 필수 조건:
-1. templates/slide-deck-template.html 구조를 기반으로 1600×900 고정 스테이지 안에서 짤림 0%로 작성.
+1. templates/slide-deck-template.html 구조를 기반으로 1920×1080 고정 스테이지 안에서 짤림 0%로 작성.
 2. body[data-subject] 를 과목에 맞게 지정(physics|chemistry|biology|earth|general).
 3. v2.0 5구간과 7대 아키타입(.arch-divider, .arch-intent, .arch-diagram, .arch-contrast, .arch-spectrum, .arch-dialogue, .arch-bridge)을 적절히 배분.
 4. 대화 토픽에는 정답 미리 노출 금지, data-timer="180" 및 data-reveal-step 적용.

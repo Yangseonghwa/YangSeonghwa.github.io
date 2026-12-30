@@ -541,7 +541,7 @@
             </div>
             <div class="cover-title-preview">${escapeHtml(item.title)}</div>
             <div class="cover-bottom">
-              <span class="cover-count">1600×900 STAGE</span>
+              <span class="cover-count">1920×1080 STAGE</span>
               <span class="cover-count">열기 →</span>
             </div>
           </a>
@@ -646,7 +646,7 @@
 python3 scripts/pages_tool.py validate</pre>
       </div>
       <div class="modal-tip">
-        <strong>오버플로 진단:</strong> 어떤 발표자료든 URL 뒤에 <code>?debug=1</code>을 붙이면 1600×900 경계 이탈과 카드 넘침을 즉시 검사합니다.
+        <strong>오버플로 진단:</strong> 어떤 발표자료든 URL 뒤에 <code>?debug=1</code>을 붙이면 1920×1080 경계 이탈과 카드 넘침을 즉시 검사합니다.
       </div>`;
     openModal(
       "새 발표자료 제작 안내",

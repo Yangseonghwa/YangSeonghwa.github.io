@@ -1,7 +1,7 @@
 /* ==========================================================================
    과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (v3.1 Luminous Observatory)
-   Logical Stage: 1600 × 900 (scaled proportionally via transform: scale)
-   Safe Inner Area: 1432 × 764 (padding: 68px 84px)
+   Logical Stage: 1920 × 1080 (scaled proportionally via transform: scale)
+   Safe Inner Area: 1718 × 916 (padding: 82px 101px)
    External Dependency: Pretendard webfont CDN only.
    ========================================================================== */
 
@@ -9,10 +9,10 @@
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --stage-w: 1600px;
-  --stage-h: 900px;
-  --pad-y: 68px;
-  --pad-x: 84px;
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --pad-y: 82px;
+  --pad-x: 101px;
   --px: 0;
   --py: 0;
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
@@ -310,7 +310,7 @@ html[data-theme="light"] .ambient-grid {
 }
 
 /* ==========================================================================
-   Fixed 1600×900 Logical Stage Viewport (Zero Overflow Guarantee)
+   Fixed 1920×1080 Logical Stage Viewport (Zero Overflow Guarantee)
    ========================================================================== */
 .stage-viewport {
   position: fixed;
@@ -319,11 +319,11 @@ html[data-theme="light"] .ambient-grid {
   height: 100dvh;
   z-index: 2;
   display: grid;
-  /* 1600px 무대가 화면보다 커도 트랙이 늘어나지 않아야 가운데에 놓인다 */
+  /* 1920px 무대가 화면보다 커도 트랙이 늘어나지 않아야 가운데에 놓인다 */
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
-  perspective: 2200px;
+  perspective: 2640px;
 }
 
 .stage-shell {
@@ -333,7 +333,6 @@ html[data-theme="light"] .ambient-grid {
   transform: scale(var(--stage-scale, 1));
   transform-origin: center center;
   flex-shrink: 0;
-  will-change: transform;
 }
 
 .deck-stage {
@@ -345,7 +344,7 @@ html[data-theme="light"] .ambient-grid {
   perspective: 2000px;
 }
 
-/* Individual 1600×900 Slide */
+/* Individual 1920×1080 Slide */
 .slide {
   position: absolute;
   inset: 0;
@@ -354,14 +353,14 @@ html[data-theme="light"] .ambient-grid {
   padding: var(--pad-y) var(--pad-x);
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  border-radius: 26px;
+  gap: 29px;
+  border-radius: 31px;
   border: 1px solid var(--line);
   background: var(--bg-stage);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow:
-    0 38px 104px rgba(0, 0, 0, 0.48),
+    0 46px 125px rgba(0, 0, 0, 0.48),
     0 0 0 1px rgba(255, 255, 255, 0.04),
     inset 0 1px 0 var(--specular),
     inset 1px 0 0 var(--specular-soft);
@@ -376,7 +375,7 @@ html[data-theme="light"] .ambient-grid {
 
 html[data-theme="light"] .slide {
   box-shadow:
-    0 30px 80px rgba(15, 23, 42, 0.14),
+    0 36px 96px rgba(15, 23, 42, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
     inset 1px 0 0 rgba(255, 255, 255, 0.72);
 }
@@ -458,7 +457,7 @@ html[data-theme="light"] .arch-cover::after {
 .slide-head {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
   position: relative;
   z-index: 2;
@@ -468,14 +467,14 @@ html[data-theme="light"] .arch-cover::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 19px;
 }
 
 .slide-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 16px;
+  gap: 12px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.10em;
   text-transform: uppercase;
@@ -484,7 +483,7 @@ html[data-theme="light"] .arch-cover::after {
 
 .slide-kicker::before {
   content: "";
-  width: 26px;
+  width: 31px;
   height: 3px;
   border-radius: 99px;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
@@ -492,10 +491,10 @@ html[data-theme="light"] .arch-cover::after {
 
 .slide-num-pill {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--ink-3);
-  padding: 5px 14px;
+  padding: 5px 17px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
   background: var(--bg-elev);
@@ -504,7 +503,7 @@ html[data-theme="light"] .arch-cover::after {
 
 .slide-title {
   margin: 0;
-  font-size: 50px;
+  font-size: 60px;
   font-weight: 900;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -513,7 +512,7 @@ html[data-theme="light"] .arch-cover::after {
 
 .slide-subtitle {
   margin: 0;
-  font-size: 23px;
+  font-size: 28px;
   font-weight: 500;
   line-height: 1.42;
   color: var(--ink-2);
@@ -526,7 +525,7 @@ html[data-theme="light"] .arch-cover::after {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 20px;
+  gap: 24px;
   position: relative;
   z-index: 2;
 }
@@ -535,11 +534,11 @@ html[data-theme="light"] .arch-cover::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 19px;
   flex-shrink: 0;
-  padding-top: 14px;
+  padding-top: 17px;
   border-top: 1px solid var(--line);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--ink-3);
   position: relative;
@@ -568,7 +567,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .glow-text {
   color: var(--accent-3);
-  text-shadow: 0 0 28px rgba(251, 191, 36, 0.35);
+  text-shadow: 0 0 34px rgba(251, 191, 36, 0.35);
 }
 
 /* ==========================================================================
@@ -576,7 +575,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
    ========================================================================== */
 .slide [data-stagger] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 26px, 0);
 }
 
 .slide.is-active [data-stagger],
@@ -588,7 +587,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 @keyframes stagger-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.985);
+    transform: translate3d(0, 26px, 0) scale(0.985);
   }
   to {
     opacity: 1;
@@ -597,7 +596,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 }
 
 /* ==========================================================================
-   7 Cinematic Transitions (1600×900 Unified Stage)
+   7 Cinematic Transitions (1920×1080 Unified Stage)
    ========================================================================== */
 /* 1. morph */
 .tr-morph-out { animation: tr-morph-out 0.62s var(--ease-cinematic) both; }
@@ -618,18 +617,18 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .tr-cube3d-in-rev { transform-origin: 100% 50%; animation: tr-cube-in-rev 0.68s var(--ease-cinematic) both; }
 @keyframes tr-cube-out-fwd {
   from { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
-  to { opacity: 0.15; transform: translate3d(-48%, 0, -280px) rotateY(-58deg); }
+  to { opacity: 0.15; transform: translate3d(-48%, 0, -336px) rotateY(-58deg); }
 }
 @keyframes tr-cube-in-fwd {
-  from { opacity: 0.15; transform: translate3d(48%, 0, -280px) rotateY(58deg); }
+  from { opacity: 0.15; transform: translate3d(48%, 0, -336px) rotateY(58deg); }
   to { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
 }
 @keyframes tr-cube-out-rev {
   from { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
-  to { opacity: 0.15; transform: translate3d(48%, 0, -280px) rotateY(58deg); }
+  to { opacity: 0.15; transform: translate3d(48%, 0, -336px) rotateY(58deg); }
 }
 @keyframes tr-cube-in-rev {
-  from { opacity: 0.15; transform: translate3d(-48%, 0, -280px) rotateY(-58deg); }
+  from { opacity: 0.15; transform: translate3d(-48%, 0, -336px) rotateY(-58deg); }
   to { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg); }
 }
 
@@ -639,24 +638,24 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .tr-flip3d-out-rev { animation: tr-flip-out-rev 0.68s var(--ease-cinematic) both; }
 .tr-flip3d-in-rev { animation: tr-flip-in-rev 0.68s var(--ease-cinematic) both; }
 @keyframes tr-flip-out-fwd {
-  0% { opacity: 1; transform: perspective(2000px) rotateY(0deg) scale(1); }
-  50% { opacity: 0; transform: perspective(2000px) rotateY(-88deg) scale(0.92); }
-  100% { opacity: 0; transform: perspective(2000px) rotateY(-95deg) scale(0.9); }
+  0% { opacity: 1; transform: perspective(2400px) rotateY(0deg) scale(1); }
+  50% { opacity: 0; transform: perspective(2400px) rotateY(-88deg) scale(0.92); }
+  100% { opacity: 0; transform: perspective(2400px) rotateY(-95deg) scale(0.9); }
 }
 @keyframes tr-flip-in-fwd {
-  0% { opacity: 0; transform: perspective(2000px) rotateY(95deg) scale(0.9); }
+  0% { opacity: 0; transform: perspective(2400px) rotateY(95deg) scale(0.9); }
   45% { opacity: 0; }
-  100% { opacity: 1; transform: perspective(2000px) rotateY(0deg) scale(1); }
+  100% { opacity: 1; transform: perspective(2400px) rotateY(0deg) scale(1); }
 }
 @keyframes tr-flip-out-rev {
-  0% { opacity: 1; transform: perspective(2000px) rotateY(0deg) scale(1); }
-  50% { opacity: 0; transform: perspective(2000px) rotateY(88deg) scale(0.92); }
-  100% { opacity: 0; transform: perspective(2000px) rotateY(95deg) scale(0.9); }
+  0% { opacity: 1; transform: perspective(2400px) rotateY(0deg) scale(1); }
+  50% { opacity: 0; transform: perspective(2400px) rotateY(88deg) scale(0.92); }
+  100% { opacity: 0; transform: perspective(2400px) rotateY(95deg) scale(0.9); }
 }
 @keyframes tr-flip-in-rev {
-  0% { opacity: 0; transform: perspective(2000px) rotateY(-95deg) scale(0.9); }
+  0% { opacity: 0; transform: perspective(2400px) rotateY(-95deg) scale(0.9); }
   45% { opacity: 0; }
-  100% { opacity: 1; transform: perspective(2000px) rotateY(0deg) scale(1); }
+  100% { opacity: 1; transform: perspective(2400px) rotateY(0deg) scale(1); }
 }
 
 /* 4. iris */
@@ -707,7 +706,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .tr-zoom3d-in-rev { animation: tr-zoom3d-in-rev 0.58s var(--ease-cinematic) both; }
 @keyframes tr-zoom3d-out-fwd {
   from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  to { opacity: 0; transform: translate3d(-18%, 0, -220px) scale(0.9); }
+  to { opacity: 0; transform: translate3d(-18%, 0, -264px) scale(0.9); }
 }
 @keyframes tr-zoom3d-in-fwd {
   from { opacity: 0; transform: translate3d(20%, 0, 0) scale(0.92); }
@@ -715,7 +714,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 }
 @keyframes tr-zoom3d-out-rev {
   from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  to { opacity: 0; transform: translate3d(18%, 0, -220px) scale(0.9); }
+  to { opacity: 0; transform: translate3d(18%, 0, -264px) scale(0.9); }
 }
 @keyframes tr-zoom3d-in-rev {
   from { opacity: 0; transform: translate3d(-20%, 0, 0) scale(0.92); }
@@ -730,7 +729,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   position: relative;
   min-width: 0;
   min-height: 0;
-  padding: 26px 28px;
+  padding: 31px 34px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--bg-surface);
@@ -738,7 +737,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .glass-card::after,
@@ -772,7 +771,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .glass-card h3,
 .card h3 {
   margin: 0;
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -782,7 +781,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .glass-card p,
 .card p {
   margin: 0;
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -790,27 +789,27 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 29px;
   min-height: 0;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 26px;
   min-height: 0;
 }
 
 .badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
+  gap: 10px;
+  padding: 8px 19px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.02em;
   width: fit-content;
@@ -838,12 +837,12 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
+  min-width: 48px;
+  height: 43px;
+  padding: 0 14px;
+  border-radius: 12px;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 800;
   background: var(--bg-elev);
   border: 1px solid var(--line-strong);
@@ -853,11 +852,11 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .clean-list {
   margin: 0;
-  padding-left: 24px;
+  padding-left: 29px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 21px;
+  gap: 12px;
+  font-size: 25px;
   line-height: 1.48;
   color: var(--ink-2);
 }
@@ -878,18 +877,18 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 20px;
+  font-size: 24px;
 }
 
 .data-table th,
 .data-table td {
-  padding: 18px 24px;
+  padding: 22px 29px;
   text-align: left;
   border-bottom: 1px solid var(--line);
 }
 
 .data-table th {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.03em;
   color: var(--accent);
@@ -917,18 +916,18 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .cover-orbit-svg {
   position: absolute;
-  right: -60px;
+  right: -72px;
   top: 50%;
   transform: translateY(-50%);
-  width: 680px;
-  height: 680px;
+  width: 816px;
+  height: 816px;
   opacity: 0.56;
   pointer-events: none;
   z-index: 1;
 }
 
 .cover-orbit-spin {
-  transform-origin: 300px 300px;
+  transform-origin: 360px 360px;
   animation: slow-spin 38s linear infinite;
 }
 
@@ -940,16 +939,16 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .cover-main {
   position: relative;
   z-index: 2;
-  max-width: 980px;
+  max-width: 1176px;
   margin: auto 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 29px;
 }
 
 .cover-title {
   margin: 0;
-  font-size: 76px;
+  font-size: 91px;
   font-weight: 900;
   line-height: 1.09;
   letter-spacing: -0.04em;
@@ -958,24 +957,24 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .cover-lead {
   margin: 0;
-  font-size: 27px;
+  font-size: 32px;
   line-height: 1.48;
   color: var(--ink-2);
-  max-width: 820px;
+  max-width: 984px;
 }
 
 .cover-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 14px;
+  margin-top: 10px;
 }
 
 .cover-meta {
   display: flex;
   align-items: center;
-  gap: 26px;
-  font-size: 18px;
+  gap: 31px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -993,9 +992,9 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .divider-ghost-num {
   position: absolute;
-  right: 76px;
-  top: 24px;
-  font-size: 380px;
+  right: 91px;
+  top: 29px;
+  font-size: 456px;
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.06em;
@@ -1011,15 +1010,15 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   position: relative;
   z-index: 2;
   margin: auto 0;
-  max-width: 1080px;
+  max-width: 1296px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 29px;
 }
 
 .divider-title {
   margin: 0;
-  font-size: 82px;
+  font-size: 98px;
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -1027,10 +1026,10 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .divider-desc {
   margin: 0;
-  font-size: 28px;
+  font-size: 34px;
   line-height: 1.45;
   color: var(--ink-2);
-  max-width: 860px;
+  max-width: 1032px;
 }
 
 .stage-roadmap {
@@ -1038,20 +1037,20 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 20px;
+  gap: 17px;
+  padding-top: 24px;
   border-top: 1px solid var(--line);
 }
 
 .roadmap-step {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 12px;
+  padding: 14px 19px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--bg-elev);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--ink-3);
 }
@@ -1060,12 +1059,12 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--ink);
-  box-shadow: 0 0 24px var(--accent-glow);
+  box-shadow: 0 0 29px var(--accent-glow);
 }
 
 .roadmap-step .rm-idx {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 18px;
   color: var(--accent);
   font-weight: 800;
 }
@@ -1075,8 +1074,8 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
    ========================================================================== */
 .intent-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 115px minmax(0, 1fr);
+  gap: 24px;
   align-items: stretch;
   flex: 1 1 0;
   min-height: 0;
@@ -1084,7 +1083,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .intent-card {
   position: relative;
-  padding: 30px 32px;
+  padding: 36px 38px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
   background: var(--bg-surface);
@@ -1092,7 +1091,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 22px;
   min-height: 0;
   overflow: hidden;
 }
@@ -1109,14 +1108,14 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .intent-card-title {
   margin: 0;
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 900;
   letter-spacing: -0.025em;
 }
 
 .intent-card-desc {
   margin: 0;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -1128,26 +1127,26 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 }
 
 .intent-arrow-badge {
-  width: 72px;
-  height: 72px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, var(--accent-3), var(--accent));
   color: #06101e;
-  box-shadow: 0 0 36px var(--accent-glow);
+  box-shadow: 0 0 43px var(--accent-glow);
 }
 
 .intent-meter-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-top: 14px;
+  gap: 19px;
+  padding-top: 17px;
   border-top: 1px solid var(--line);
 }
 
 .intent-meter-label {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 800;
   color: var(--ink-3);
   white-space: nowrap;
@@ -1155,7 +1154,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 
 .intent-meter-track {
   flex: 1;
-  height: 16px;
+  height: 19px;
   border-radius: var(--radius-pill);
   background: var(--bg-elev);
   border: 1px solid var(--line);
@@ -1180,9 +1179,9 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .slide.is-active .intent-meter-fill[data-level="low"] { width: 26%; }
 
 .intent-meter-value {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 900;
-  min-width: 34px;
+  min-width: 41px;
   text-align: right;
   color: var(--ink);
 }
@@ -1190,12 +1189,12 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .evidence-strip {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 24px;
+  gap: 19px;
+  padding: 19px 29px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--bg-elev);
-  font-size: 19px;
+  font-size: 23px;
   color: var(--ink-2);
   flex-shrink: 0;
 }
@@ -1206,7 +1205,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
 .diagram-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
-  gap: 28px;
+  gap: 34px;
   flex: 1 1 0;
   min-height: 0;
   align-items: stretch;
@@ -1218,7 +1217,7 @@ html[data-theme="light"] .arch-divider .divider-title .grad-text {
   border: 1px solid var(--line-strong);
   background: linear-gradient(155deg, rgba(10, 20, 42, 0.85), rgba(6, 12, 26, 0.92));
   box-shadow: var(--shadow-card);
-  padding: 20px;
+  padding: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1266,12 +1265,12 @@ html[data-theme="light"] .diagram-canvas {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
+  gap: 19px;
   min-height: 0;
 }
 
 .diagram-callout {
-  padding: 20px 24px;
+  padding: 24px 29px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
@@ -1279,7 +1278,7 @@ html[data-theme="light"] .diagram-canvas {
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   min-height: 0;
 }
 
@@ -1288,7 +1287,7 @@ html[data-theme="light"] .diagram-canvas {
 
 .diagram-callout-num {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--accent);
@@ -1299,14 +1298,14 @@ html[data-theme="light"] .diagram-canvas {
 
 .diagram-callout h3 {
   margin: 0;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 800;
   color: var(--ink);
 }
 
 .diagram-callout p {
   margin: 0;
-  font-size: 19px;
+  font-size: 23px;
   line-height: 1.44;
   color: var(--ink-2);
 }
@@ -1317,15 +1316,15 @@ html[data-theme="light"] .diagram-canvas {
 .contrast-stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 86px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) 103px minmax(0, 1fr);
+  gap: 19px;
   align-items: stretch;
   flex: 1 1 0;
   min-height: 0;
 }
 
 .contrast-card {
-  padding: 32px 34px;
+  padding: 38px 41px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
   background: var(--bg-surface);
@@ -1333,7 +1332,7 @@ html[data-theme="light"] .diagram-canvas {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 22px;
   min-height: 0;
 }
 
@@ -1349,7 +1348,7 @@ html[data-theme="light"] .diagram-canvas {
 
 .contrast-quote {
   margin: 0;
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 850;
   line-height: 1.28;
   letter-spacing: -0.025em;
@@ -1358,17 +1357,17 @@ html[data-theme="light"] .diagram-canvas {
 
 .contrast-body {
   margin: 0;
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.5;
   color: var(--ink-2);
 }
 
 .contrast-note {
-  padding: 16px 20px;
+  padding: 19px 24px;
   border-radius: var(--radius-sm);
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  font-size: 19px;
+  font-size: 23px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -1380,16 +1379,16 @@ html[data-theme="light"] .diagram-canvas {
 }
 
 .contrast-vs-badge {
-  width: 72px;
-  height: 72px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 900;
   background: linear-gradient(135deg, var(--accent-danger), var(--accent-2));
   color: #ffffff;
-  box-shadow: 0 0 36px rgba(46, 230, 197, 0.35);
+  box-shadow: 0 0 43px rgba(46, 230, 197, 0.35);
 }
 
 /* ==========================================================================
@@ -1398,15 +1397,15 @@ html[data-theme="light"] .diagram-canvas {
 .spectrum-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 29px;
   align-items: end;
   flex: 1 1 0;
   min-height: 0;
-  padding-top: 12px;
+  padding-top: 14px;
 }
 
 .spectrum-card {
-  padding: 28px 30px;
+  padding: 34px 36px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
   background: var(--bg-surface);
@@ -1414,7 +1413,7 @@ html[data-theme="light"] .diagram-canvas {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 19px;
   min-height: 0;
   overflow: hidden;
 }
@@ -1433,11 +1432,11 @@ html[data-theme="light"] .diagram-canvas {
   height: 100%;
   border-top: 5px solid var(--accent-3);
   background: linear-gradient(165deg, rgba(251, 191, 36, 0.12), var(--bg-surface) 60%);
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.48), 0 0 36px rgba(251, 191, 36, 0.18), inset 0 1px 0 var(--specular);
+  box-shadow: 0 31px 77px rgba(0, 0, 0, 0.48), 0 0 43px rgba(251, 191, 36, 0.18), inset 0 1px 0 var(--specular);
 }
 
 .spectrum-role {
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 900;
   margin: 0;
   letter-spacing: -0.025em;
@@ -1445,21 +1444,21 @@ html[data-theme="light"] .diagram-canvas {
 
 .spectrum-list {
   margin: 0;
-  padding-left: 22px;
+  padding-left: 26px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 20px;
+  gap: 12px;
+  font-size: 24px;
   line-height: 1.45;
   color: var(--ink-2);
 }
 
 .spectrum-tag {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--ink-3);
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--line);
 }
 
@@ -1468,8 +1467,8 @@ html[data-theme="light"] .diagram-canvas {
    ========================================================================== */
 .dialogue-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) 360px;
-  gap: 30px;
+  grid-template-columns: minmax(0, 1.55fr) 432px;
+  gap: 36px;
   align-items: center;
   flex: 1 1 0;
   min-height: 0;
@@ -1478,24 +1477,24 @@ html[data-theme="light"] .diagram-canvas {
 .dialogue-main {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   min-height: 0;
 }
 
 .dialogue-prompt-card {
-  padding: 34px 38px;
+  padding: 41px 46px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
   background: linear-gradient(145deg, var(--accent-soft), var(--bg-surface) 62%);
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 17px;
 }
 
 .dialogue-question {
   margin: 0;
-  font-size: 38px;
+  font-size: 46px;
   font-weight: 900;
   line-height: 1.28;
   letter-spacing: -0.03em;
@@ -1504,19 +1503,19 @@ html[data-theme="light"] .diagram-canvas {
 
 .dialogue-sub {
   margin: 0;
-  font-size: 21px;
+  font-size: 25px;
   color: var(--ink-2);
 }
 
 .reveal-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 [data-reveal-step] {
   opacity: 0.18;
-  transform: translate3d(0, 10px, 0);
+  transform: translate3d(0, 12px, 0);
   filter: blur(4px);
   transition: opacity 0.45s var(--ease-cinematic), transform 0.45s var(--ease-cinematic), filter 0.45s ease;
   cursor: pointer;
@@ -1529,16 +1528,16 @@ html[data-theme="light"] .diagram-canvas {
 }
 
 .hint-card {
-  padding: 18px 24px;
+  padding: 22px 29px;
   border-radius: var(--radius-md);
   border: 1px dashed var(--line-strong);
   background: var(--bg-surface);
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1.42;
   color: var(--ink);
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 17px;
 }
 
 .hint-card.is-revealed {
@@ -1550,9 +1549,9 @@ html[data-theme="light"] .diagram-canvas {
 .hint-badge {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
   background: var(--bg-elev);
   color: var(--accent-2);
@@ -1560,7 +1559,7 @@ html[data-theme="light"] .diagram-canvas {
 
 /* Circular SVG Timer Widget */
 .timer-widget {
-  padding: 28px;
+  padding: 34px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
   background: var(--bg-surface);
@@ -1568,13 +1567,13 @@ html[data-theme="light"] .diagram-canvas {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
 }
 
 .timer-ring-box {
   position: relative;
-  width: 224px;
-  height: 224px;
+  width: 269px;
+  height: 269px;
   display: grid;
   place-items: center;
 }
@@ -1606,7 +1605,7 @@ html[data-theme="light"] .diagram-canvas {
 .timer-digits {
   position: absolute;
   font-family: var(--font-mono);
-  font-size: 54px;
+  font-size: 65px;
   font-weight: 900;
   letter-spacing: -0.04em;
   color: var(--ink);
@@ -1614,18 +1613,18 @@ html[data-theme="light"] .diagram-canvas {
 
 .timer-actions {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
 }
 
 .timer-btn {
   flex: 1;
-  height: 44px;
+  height: 53px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--bg-elev);
   color: var(--ink);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -1642,7 +1641,7 @@ html[data-theme="light"] .diagram-canvas {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   border-color: transparent;
   color: #051020;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 20px -8px var(--accent-glow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px -10px var(--accent-glow);
 }
 
 .timer-btn.is-primary::after {
@@ -1661,7 +1660,7 @@ html[data-theme="light"] .diagram-canvas {
 .bridge-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 28px;
+  gap: 34px;
   flex: 1 1 0;
   min-height: 0;
   align-items: stretch;
@@ -1671,15 +1670,15 @@ html[data-theme="light"] .diagram-canvas {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
+  gap: 19px;
   min-height: 0;
 }
 
 .summary-row {
   display: flex;
   align-items: flex-start;
-  gap: 18px;
-  padding: 20px 24px;
+  gap: 22px;
+  padding: 24px 29px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
   background: var(--bg-surface);
@@ -1689,13 +1688,13 @@ html[data-theme="light"] .diagram-canvas {
 
 .summary-num {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 53px;
+  height: 53px;
+  border-radius: 17px;
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 900;
   background: var(--accent-soft);
   color: var(--accent);
@@ -1703,19 +1702,19 @@ html[data-theme="light"] .diagram-canvas {
 
 .summary-row h3 {
   margin: 0 0 4px;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 800;
 }
 
 .summary-row p {
   margin: 0;
-  font-size: 19px;
+  font-size: 23px;
   line-height: 1.44;
   color: var(--ink-2);
 }
 
 .bridge-panel {
-  padding: 32px 34px;
+  padding: 38px 41px;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(251, 191, 36, 0.45);
   background: linear-gradient(155deg, rgba(251, 191, 36, 0.14), rgba(90, 176, 255, 0.10) 55%, var(--bg-surface));
@@ -1723,16 +1722,16 @@ html[data-theme="light"] .diagram-canvas {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 22px;
   min-height: 0;
 }
 
 .bridge-prompt-box {
-  padding: 20px 22px;
+  padding: 24px 26px;
   border-radius: var(--radius-md);
   border: 1px dashed var(--line-strong);
   background: rgba(0, 0, 0, 0.16);
-  font-size: 21px;
+  font-size: 25px;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -2229,16 +2228,16 @@ html.is-print .intent-meter-fill[data-level="low"] { width: 26% !important; }
 
   .slide {
     position: relative !important;
-    width: 1600px !important;
-    height: 900px !important;
+    width: 1920px !important;
+    height: 1080px !important;
     margin: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
-    /* Exact 297mm / 1600px ratio ~= 0.7016 */
-    zoom: 0.7016;
+    /* Exact 297mm / 1920px ratio ~= 0.5846 */
+    zoom: 0.5846;
     page-break-after: always !important;
     break-after: page !important;
     page-break-inside: avoid !important;

@@ -1,6 +1,6 @@
 /* ==========================================================================
    과학 수업 발표자료실 — Cinematic Fullscreen Slide Engine (v3.1 Luminous Observatory)
-   - Fixed 1600×900 logical stage with live viewport proportional scaling
+   - Fixed 1920×1080 logical stage with live viewport proportional scaling
    - Full-bleed dual aurora + perspective horizon grid + vignette backdrop
    - Background-only smoothed mouse parallax (--px / --py, zero text wobble)
    - Multi-depth ambient Canvas (stars + constellation + orbital arcs) + FX burst
@@ -14,8 +14,8 @@
 (() => {
   "use strict";
 
-  const STAGE_W = 1600;
-  const STAGE_H = 900;
+  const STAGE_W = 1920;
+  const STAGE_H = 1080;
   const HUD_IDLE_MS = 2200;
   const THEME_KEY = "science-deck-theme";
   const LITE_KEY = "science-deck-lite";
@@ -228,13 +228,13 @@
     hudTransition.value = forcedTransition;
   }
 
-  // ---------- Stage Auto-Scaling (Exact 1600×900 Logical Canvas) ----------
+  // ---------- Stage Auto-Scaling (Exact 1920×1080 Logical Canvas) ----------
   function updateStageScale() {
     if (isPrintMode) return;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const scale = Math.min(vw / STAGE_W, vh / STAGE_H);
-    htmlEl.style.setProperty("--stage-scale", scale.toFixed(5));
+    htmlEl.style.setProperty("--stage-scale", Math.abs(scale - 1) < 0.001 ? "1" : scale.toFixed(5));
   }
 
   window.addEventListener("resize", updateStageScale, { passive: true });
@@ -408,7 +408,7 @@
     function resize() {
       w = Math.max(1, window.innerWidth);
       h = Math.max(1, window.innerHeight);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       ambientCanvas.width = Math.floor(w * dpr);
       ambientCanvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -534,7 +534,7 @@
 
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     fxCanvas.width = Math.floor(w * dpr);
     fxCanvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -937,7 +937,7 @@
     bodyEl.appendChild(badge);
 
     if (issues.length) console.warn("[SLIDE DEBUG] Overflow/Boundary issues:", issues);
-    else console.info("[SLIDE DEBUG] All slides passed 1600x900 boundary audit.", window.__SLIDE_DEBUG_REPORT__);
+    else console.info("[SLIDE DEBUG] All slides passed 1920x1080 boundary audit.", window.__SLIDE_DEBUG_REPORT__);
 
     currentIndex = savedIndex;
   }
