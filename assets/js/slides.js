@@ -205,6 +205,12 @@
         el.classList.toggle('is-current', idx === current);
       });
     }
+    try {
+      const targetHash = `#${current + 1}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', targetHash);
+      }
+    } catch (_) {}
   }
 
   function toggleOverview(force) {
@@ -352,7 +358,10 @@
   /* ---------- Input Handling ---------- */
   function bindInputs() {
     document.addEventListener('keydown', (e) => {
-      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.target && (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable)) {
+        if (e.key === 'Escape') e.target.blur?.();
+        return;
+      }
       if (overviewEl && overviewEl.classList.contains('is-open')) {
         if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') toggleOverview(false);
         return;
@@ -443,10 +452,16 @@
     slides = Array.from(stage.querySelectorAll('section.slide'));
     if (!slides.length) return;
 
+    const hashMatch = window.location.hash.match(/^#(?:slide=)?(\d+)$/);
+    const startIdx = hashMatch
+      ? Math.max(0, Math.min(slides.length - 1, parseInt(hashMatch[1], 10) - 1))
+      : 0;
+    current = startIdx;
+
     slides.forEach((s, i) => {
       const trans = forcedTransition || s.getAttribute('data-transition') || 'morph';
       s.setAttribute('data-anim', trans === 'slide' ? 'zoom3d' : trans);
-      if (i === 0) s.classList.add('is-active');
+      if (i === startIdx) s.classList.add('is-active');
       else s.classList.remove('is-active');
     });
 

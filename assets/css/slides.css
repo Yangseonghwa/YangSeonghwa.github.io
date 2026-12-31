@@ -1172,4 +1172,309 @@ html[data-theme="light"] .slide-bg-scrim.is-soft {
   .intent-meter-fill[data-level="high"] { width: 92% !important; }
   .intent-meter-fill[data-level="mid"]  { width: 58% !important; }
   .intent-meter-fill[data-level="low"]  { width: 26% !important; }
+  .pi-bar-fill[data-level="high"] { width: 92% !important; }
+  .pi-bar-fill[data-level="mid"]  { width: 58% !important; }
+  .pi-bar-fill[data-level="low"]  { width: 26% !important; }
+  .board-blank-box,
+  .live-input-slot { border-style: solid !important; }
+}
+
+/* ==========================================================================
+   education v3.0 Prompt-to-Deck Pipeline Components
+   Matches /슬라이드 · /슬라이드-수정 · /슬라이드-외부 structured outputs
+   ========================================================================== */
+
+/* ---------- ① Dual Pressure vs Intent Visual Comparison ---------- */
+.pressure-intent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.pi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px 44px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-elevated);
+}
+
+.pi-card.is-pressure { border-top: 8px solid var(--accent-amber); }
+.pi-card.is-intent   { border-top: 8px solid var(--accent); }
+
+.pi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pi-label {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.pi-card.is-pressure .pi-label { color: var(--accent-amber); }
+.pi-card.is-intent   .pi-label { color: var(--accent); }
+
+.pi-level-badge {
+  padding: 8px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 34px;
+  font-weight: 800;
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-strong);
+}
+
+.pi-card.is-pressure .pi-level-badge { color: var(--accent-amber); border-color: color-mix(in srgb, var(--accent-amber) 55%, transparent); }
+.pi-card.is-intent   .pi-level-badge { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+
+.pi-scale-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.pi-bar-track {
+  position: relative;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.pi-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.pi-card.is-pressure .pi-bar-fill { background: linear-gradient(90deg, var(--accent-amber), #fb923c); }
+.pi-card.is-intent   .pi-bar-fill { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+.slide.is-active .pi-bar-fill[data-level="high"] { width: 92%; }
+.slide.is-active .pi-bar-fill[data-level="mid"]  { width: 58%; }
+.slide.is-active .pi-bar-fill[data-level="low"]  { width: 26%; }
+
+.pi-reason {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.46;
+  color: var(--text-primary);
+}
+
+/* ---------- ③ Equal 3-Lens Comparison Grid ---------- */
+.lens-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.lens-trio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 36px 34px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-elevated);
+  border-top: 7px solid var(--accent);
+}
+
+.lens-trio-card.is-emerald { border-top-color: var(--accent-emerald); }
+.lens-trio-card.is-amber   { border-top-color: var(--accent-amber); }
+.lens-trio-card.is-cobalt  { border-top-color: var(--accent-2); }
+.lens-trio-card.is-rose    { border-top-color: var(--accent-rose); }
+
+.lens-trio-title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.lens-trio-card.is-emerald .lens-trio-title { color: var(--accent-emerald); }
+.lens-trio-card.is-amber   .lens-trio-title { color: var(--accent-amber); }
+.lens-trio-card.is-cobalt  .lens-trio-title { color: var(--accent-2); }
+.lens-trio-card.is-rose    .lens-trio-title { color: var(--accent-rose); }
+
+.lens-trio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  flex: 1;
+}
+
+.lens-trio-block strong {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.lens-trio-block p {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+/* ---------- ④ Transfer Dialogue Topic Cards (No Answer Spoiler) ---------- */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 0;
+}
+
+.topic-grid.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 32px 34px;
+  border-radius: var(--radius-md);
+  border: 2px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  background: var(--surface);
+  box-shadow: var(--shadow-elevated);
+}
+
+.topic-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.topic-title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--text-primary);
+}
+
+.topic-question {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.topic-compare-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.topic-tag {
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 24px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+}
+
+/* ---------- Live Editable Blank Board Box (실시간 입력·빈칸 판서용) ---------- */
+.board-blank-box,
+.live-input-slot {
+  min-height: 140px;
+  padding: 26px 32px;
+  border-radius: var(--radius-md);
+  border: 3px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--stage-bg) 52%, var(--surface-subtle));
+  color: var(--text-primary);
+  font-size: 36px;
+  line-height: 1.45;
+  font-weight: 600;
+  outline: none;
+  cursor: text;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.board-blank-box:focus,
+.live-input-slot:focus {
+  border-style: solid;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--stage-bg) 42%, var(--accent-soft));
+}
+
+.board-blank-box:empty::before,
+.live-input-slot:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---------- Textbook Page & [제안] Reference Pills ---------- */
+.source-ref-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.source-ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.source-ref-pill.is-proposal {
+  border-color: color-mix(in srgb, var(--accent-2) 55%, transparent);
+  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  color: var(--accent-2);
+}
+
+/* ---------- Staggered Vivid Entrance (disabled under .is-lite / reduced-motion) ---------- */
+@keyframes stageRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide.is-active .stagger-in > * {
+  animation: stageRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.slide.is-active .stagger-in > *:nth-child(1) { animation-delay: 0.05s; }
+.slide.is-active .stagger-in > *:nth-child(2) { animation-delay: 0.14s; }
+.slide.is-active .stagger-in > *:nth-child(3) { animation-delay: 0.23s; }
+.slide.is-active .stagger-in > *:nth-child(4) { animation-delay: 0.32s; }
+
+html.is-lite .slide.is-active .stagger-in > * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
