@@ -8,6 +8,7 @@
   const STAGE_W = 1920;
   const STAGE_H = 1080;
   const THEME_KEY = 'ys-slides-theme';
+  const FOCUS_KEY = 'ys-slides-pointer-focus';
 
   const params = new URLSearchParams(window.location.search);
   const isDebug = params.get('debug') === '1';
@@ -30,6 +31,111 @@
   let overviewEl = null;
   let overviewGrid = null;
   let hudLocked = false;
+  let pointerFocusOn = true;
+
+  /* ---------- Pointer Text Highlight (미려한 포인터 텍스트 강조) ---------- */
+  function applyPointerFocus(on) {
+    pointerFocusOn = !!on;
+    html.classList.toggle('pointer-focus-on', pointerFocusOn && !isPrint);
+    try { localStorage.setItem(FOCUS_KEY, pointerFocusOn ? '1' : '0'); } catch (_) {}
+    const btn = hud && hud.querySelector('[data-act="focus"]');
+    if (btn) {
+      btn.classList.toggle('is-on', pointerFocusOn);
+      btn.setAttribute('aria-pressed', String(pointerFocusOn));
+    }
+  }
+
+  function togglePointerFocus() {
+    applyPointerFocus(!pointerFocusOn);
+    showHud(true);
+  }
+
+  function wrapHeadingTextRuns(el) {
+    if (!el || el.querySelector('.text-focus-inline')) return;
+    Array.from(el.childNodes).forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+        const span = document.createElement('span');
+        span.className = 'text-focus-inline';
+        span.textContent = node.textContent;
+        el.replaceChild(span, node);
+      }
+    });
+  }
+
+  function initPointerFocus() {
+    if (isPrint) return;
+    let saved = null;
+    try { saved = localStorage.getItem(FOCUS_KEY); } catch (_) {}
+    applyPointerFocus(saved !== '0');
+
+    // 1) Wrap heading text runs for luminous underline sweep
+    const headingSelector = '.slide-title, .cover-title, .divider-title, .principle-quote, .frame-card-principle, .lens-card-principle, .dialogue-q';
+    stage.querySelectorAll(headingSelector).forEach((el) => {
+      if (el.closest('[contenteditable="true"]')) return;
+      wrapHeadingTextRuns(el);
+    });
+
+    // 2) Tag readable text blocks for graceful focus rail + luminous veil
+    const blockSelector = [
+      '.slide p',
+      '.slide li',
+      '.slide h3',
+      '.slide .callout-desc',
+      '.slide .pi-reason',
+      '.slide .resp-text',
+      '.slide .claim-quote',
+      '.slide .contrast-quote',
+      '.slide .contrast-body',
+      '.slide .topic-question',
+      '.slide .data-table td',
+      '.slide .frame-tag-box span',
+      '.slide .lens-tag-box span',
+      '.slide .checkpoint-box',
+      '.slide .intent-statement-box',
+      '.slide .bridge-prompt-box',
+    ].join(', ');
+
+    const skipClosest = [
+      '.slide-meta-row',
+      '.photo-caption-bar',
+      '.timer-widget',
+      '.credits-list',
+      '[contenteditable="true"]',
+      'button',
+      '.evidence-strip',
+    ].join(', ');
+
+    stage.querySelectorAll(blockSelector).forEach((el) => {
+      if (el.closest(skipClosest)) return;
+      if (el.classList.contains('photo-credit')) return;
+      if (el.classList.contains('principle-quote')) return;
+      el.classList.add('text-focus-block');
+    });
+
+    // 3) Smooth ambient pointer spotlight following stage coordinates
+    if (!isLite) {
+      let raf = 0;
+      let nextX = 50;
+      let nextY = 50;
+      stage.addEventListener('pointermove', (e) => {
+        if (!pointerFocusOn) return;
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        nextX = ((e.clientX - rect.left) / rect.width) * 100;
+        nextY = ((e.clientY - rect.top) / rect.height) * 100;
+        stage.classList.add('is-pointer-in');
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          stage.style.setProperty('--mx', `${nextX.toFixed(2)}%`);
+          stage.style.setProperty('--my', `${nextY.toFixed(2)}%`);
+          raf = 0;
+        });
+      }, { passive: true });
+      stage.addEventListener('pointerleave', () => {
+        stage.classList.remove('is-pointer-in');
+      }, { passive: true });
+    }
+  }
 
   /* ---------- Theme ---------- */
   function applyTheme(theme) {
@@ -104,6 +210,7 @@
       <span class="hud-sep"></span>
       <button type="button" class="hud-btn" data-act="overview" title="개요 (O)">목차</button>
       <button type="button" class="hud-btn" data-act="reveal" title="힌트 공개 (R)">힌트</button>
+      <button type="button" class="hud-btn" data-act="focus" title="포인터 텍스트 강조 (G)">강조</button>
       <button type="button" class="hud-btn" data-act="theme" title="테마 전환 (T)">☀</button>
       <button type="button" class="hud-btn" data-act="fullscreen" title="전체화면 (F)">⛶</button>
       <button type="button" class="hud-btn" data-act="print" title="PDF 인쇄 (P)">PDF</button>
@@ -121,6 +228,7 @@
       else if (act === 'next') go(current + 1);
       else if (act === 'overview') toggleOverview();
       else if (act === 'reveal') revealNextHint();
+      else if (act === 'focus') togglePointerFocus();
       else if (act === 'theme') applyTheme(html.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
       else if (act === 'fullscreen') toggleFullscreen();
       else if (act === 'print') window.print();
@@ -158,8 +266,9 @@
     });
     body.appendChild(overviewEl);
 
-    // Sync initial theme icon
+    // Sync initial theme icon & pointer focus state
     applyTheme(html.getAttribute('data-theme') || 'dark');
+    applyPointerFocus(pointerFocusOn);
   }
 
   /* ---------- Navigation ---------- */
@@ -402,6 +511,10 @@
         case 'R':
           revealNextHint();
           break;
+        case 'g':
+        case 'G':
+          togglePointerFocus();
+          break;
         case 'h':
         case 'H':
           if (hud) hud.classList.toggle('is-visible');
@@ -468,6 +581,7 @@
     initTheme();
     initHints();
     initTimers();
+    initPointerFocus();
     if (!isPrint) {
       buildChrome();
       bindResize();

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   과학 수업 발표자료실 — Portal Design System (education v3.0)
+   과학 수업 발표자료실 — Portal Design System (education v4.0)
    Theme: Prism Atlas (Editorial Obsidian / Warm Ivory)
    Zero heavy blur filters · Smooth on low-spec classroom PCs
    ========================================================================== */
@@ -368,10 +368,10 @@ html[data-theme="light"] .portal-grid-lines {
   word-break: keep-all;
 }
 
-/* ---------- 5-Stage Flow Rail (Editorial, not cliché boxes) ---------- */
+/* ---------- 4-Stage Flow Rail (education v4.0) ---------- */
 .flow-rail {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
@@ -421,9 +421,23 @@ html[data-theme="light"] .portal-grid-lines {
 
 .flow-step[data-stage="1"] { --step-color: var(--accent-amber); }
 .flow-step[data-stage="2"] { --step-color: var(--accent); }
-.flow-step[data-stage="3"] { --step-color: var(--accent-2); }
-.flow-step[data-stage="4"] { --step-color: var(--accent-rose); }
-.flow-step[data-stage="5"] { --step-color: var(--accent-emerald); }
+.flow-step[data-stage="3"] { --step-color: var(--accent-rose); }
+.flow-step[data-stage="4"] { --step-color: var(--accent-emerald); }
+
+.flow-step:hover .flow-name {
+  color: var(--step-color, var(--accent));
+}
+.flow-name {
+  transition: color 0.22s ease;
+}
+
+.flow-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
 
 /* ---------- Filter Bar ---------- */
 .filter-bar {
